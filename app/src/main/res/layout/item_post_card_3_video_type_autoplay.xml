@@ -23,6 +23,7 @@
             android:layout_height="wrap_content">
 
             <androidx.media3.ui.AspectRatioFrameLayout
+                android:layout_gravity="center_horizontal"
                 android:id="@+id/aspect_ratio_frame_layout_item_post_card_3_video_type_autoplay"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"

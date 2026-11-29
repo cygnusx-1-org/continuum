@@ -414,7 +414,6 @@ Appuyez pour réessayer."</string>
     <string name="settigns_video_title">"Vidéo"</string>
     <string name="settings_video_autoplay_title">"Lire les vidéos automatiquement"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limite de lecture automatique simultanée"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Couper le son des vidéos se lisant automatiquement"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Lecture automatique NSFW Vidéos"</string>
     <string name="settings_autoplay_comment_gif_title">"GIF à lecture automatique dans les commentaires"</string>
     <string name="settings_autoplay_comment_gif_summary">"Lorsqu'elle est désactivée, les GIF dans les commentaires affichent une image fixe ; appuyez pour les voir animés"</string>
@@ -433,7 +432,6 @@ Appuyez pour réessayer."</string>
     <string name="settings_confirm_to_exit">"Confirmer pour quitter"</string>
     <string name="settings_open_navigation_drawer">"Ouvrir le tiroir de navigation"</string>
     <string name="settings_category_comment_title">"Commentaires"</string>
-    <string name="settings_show_top_level_comments_first_title">"Afficher d'abord les Commentaires de Haut Niveau"</string>
     <string name="settings_show_comment_divider_title">"Afficher le séparateur de commentaires"</string>
     <string name="settings_show_comment_top_padding_title">"Afficher le commentaire Remplissage supérieur"</string>
     <string name="settings_show_comment_top_padding_summary">"Augmenter le remplissage au-dessus du nom d'utilisateur et entre l'en-tête et le corps du commentaire"</string>
@@ -1552,8 +1550,6 @@ Cliquez pour réessayer."</string>
     <string name="content_description_download">"Télécharger"</string>
     <string name="content_description_share">"Partager"</string>
     <string name="content_description_set_as_wallpaper">"Définir comme fond d'écran"</string>
-    <string name="content_description_rotate_right">"Rotation de 90 degrés dans le sens des aiguilles d'une montre"</string>
-    <string name="content_description_rotate_left">"Rotation de 90 degrés dans le sens inverse des aiguilles d'une montre"</string>
     <string name="content_description_previous_result">"Aller au résultat précédent"</string>
     <string name="content_description_next_result">"Aller au résultat suivant"</string>
     <string name="content_description_close_search_panel">"Fermer le panneau de recherche"</string>

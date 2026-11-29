@@ -32,6 +32,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.view.ScaleGestureDetector;
@@ -105,6 +106,7 @@ import ml.docilealligator.infinityforreddit.font.FontFamily;
 import ml.docilealligator.infinityforreddit.font.FontStyle;
 import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
 import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
+import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeLaunchExtras;
@@ -113,6 +115,7 @@ import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.services.DownloadRedditVideoService;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
+import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
@@ -212,6 +215,10 @@ public class ViewVideoActivity extends AppCompatActivity
     private float positionY = 0f;
     private float lastTouchX;
     private float lastTouchY;
+    @Nullable
+    private GestureDetector doubleTapDetector;
+    @Nullable
+    private MotionEvent secondTapDown; // Set while the second tap of a double tap is in progress
     private int originalVideoWidth = 0; // Video dimensions (with embedded rotation applied)
     private int originalVideoHeight = 0;
 
@@ -243,6 +250,9 @@ public class ViewVideoActivity extends AppCompatActivity
     @Inject
     @Named("redgifs")
     Retrofit mRedgifsRetrofit;
+
+    @Inject
+    VideoMuteManager mVideoMuteManager;
 
     @Inject
     @Named("vReddIt")
@@ -369,8 +379,7 @@ public class ViewVideoActivity extends AppCompatActivity
             changePlaybackSpeed();
         });
 
-        binding.getRotateLeftButton().setOnClickListener(view -> rotateLeft());
-        binding.getRotateRightButton().setOnClickListener(view -> rotateRight());
+        RotateButton.bind(binding.getRotateButton(), this::rotateRight, this::rotateLeft);
 
         LinearLayout controllerLinearLayout = findViewById(R.id.linear_layout_exo_playback_control_view);
         // Used when the platform reports no gesture inset (e.g. 3-button nav): still keep a small
@@ -736,6 +745,7 @@ public class ViewVideoActivity extends AppCompatActivity
                                         player.setVolume(0f);
                                         binding.getMuteButton().setIconResource(R.drawable.ic_mute_24dp);
                                     }
+                                    mVideoMuteManager.setMuted(viewVideoViewModel.isMute());
                                 });
                             }
                             break;
@@ -973,8 +983,6 @@ public class ViewVideoActivity extends AppCompatActivity
         player.setPlayWhenReady(true);
         viewVideoViewModel.setWasPlaying(true);
 
-        boolean muteVideo = mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false);
-
         if (savedInstanceState != null) {
             if (viewVideoViewModel.isMute()) {
                 player.setVolume(0f);
@@ -983,7 +991,7 @@ public class ViewVideoActivity extends AppCompatActivity
                 player.setVolume(1f);
                 binding.getMuteButton().setIconResource(R.drawable.ic_unmute_24dp);
             }
-        } else if (muteVideo) {
+        } else if (mVideoMuteManager.startsMuted()) {
             viewVideoViewModel.setMute(true);
             player.setVolume(0f);
             binding.getMuteButton().setIconResource(R.drawable.ic_mute_24dp);
@@ -1101,6 +1109,41 @@ public class ViewVideoActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * A double tap on the picture goes back to where the video was opened from. The second tap is
+     * kept from everything else on the screen; one on the controls is left to them.
+     */
+    private boolean handleDoubleTapToExit(MotionEvent ev) {
+        if (doubleTapDetector == null) {
+            doubleTapDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+                @Override
+                public boolean onDoubleTap(@NonNull MotionEvent e) {
+                    if (!isTouchInsideControls(e)) {
+                        secondTapDown = MotionEvent.obtain(e);
+                    }
+                    return true;
+                }
+            });
+        }
+        boolean wasSecondTap = secondTapDown != null;
+        doubleTapDetector.onTouchEvent(ev);
+        MotionEvent down = secondTapDown;
+        if (down == null) {
+            return false;
+        }
+        if (wasSecondTap && (ev.getActionMasked() == MotionEvent.ACTION_UP
+                || ev.getActionMasked() == MotionEvent.ACTION_CANCEL)) {
+            float slop = ViewConfiguration.get(this).getScaledTouchSlop();
+            if (ev.getActionMasked() == MotionEvent.ACTION_UP
+                    && Math.abs(ev.getX() - down.getX()) <= slop && Math.abs(ev.getY() - down.getY()) <= slop) {
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+            down.recycle();
+            secondTapDown = null;
+        }
+        return true;
+    }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         // Gesture routing for the video frame:
@@ -1109,6 +1152,9 @@ public class ViewVideoActivity extends AppCompatActivity
         //  - One finger horizontal drag while not zoomed -> scrub the timeline.
         //  - One finger vertical drag while not zoomed -> HaulerView swipe-to-dismiss/scroll.
         //  - A clean tap -> toggle the playback controls.
+        if (handleDoubleTapToExit(ev)) {
+            return true;
+        }
         if (videoFrame != null && scaleGestureDetector != null) {
             scaleGestureDetector.onTouchEvent(ev);
             boolean scaling = scaleGestureDetector.isInProgress();

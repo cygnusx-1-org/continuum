@@ -419,7 +419,6 @@ Apasă pentru reîncărcare."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Redare video automată"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limită de redare automată simultană"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Amuțirea videoclipurilor redate automat"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Redare automată NSFW Videoclipuri"</string>
     <string name="settings_autoplay_comment_gif_title">"Redare automată GIF-uri în comentarii"</string>
     <string name="settings_autoplay_comment_gif_summary">"Când sunt dezactivate, GIF-urile din comentarii arată un cadru fix; atinge pentru a le vizualiza animate"</string>
@@ -438,7 +437,6 @@ Apasă pentru reîncărcare."</string>
     <string name="settings_confirm_to_exit">"Confirmare ieșire"</string>
     <string name="settings_open_navigation_drawer">"Deschide Panoul de Navigare"</string>
     <string name="settings_category_comment_title">"Comentarii"</string>
-    <string name="settings_show_top_level_comments_first_title">"Afișează comentariile de top mai întâi"</string>
     <string name="settings_show_comment_divider_title">"Afișează separatorul de comentarii"</string>
     <string name="settings_show_comment_top_padding_title">"Afișează comentariul Top Padding"</string>
     <string name="settings_show_comment_top_padding_summary">"Mărește umplutura deasupra numelui de utilizator și între antet și corpul comentariului"</string>
@@ -1565,8 +1563,6 @@ Nu e bolnavă sau ceva de genul, dar cu siguranță ar putea să se facă bine."
     <string name="content_description_download">"Descarcăre"</string>
     <string name="content_description_share">"Distribuire"</string>
     <string name="content_description_set_as_wallpaper">"Setează ca fundal"</string>
-    <string name="content_description_rotate_right">"Rotește cu 90 de grade în sensul acelor de ceasornic"</string>
-    <string name="content_description_rotate_left">"Rotește cu 90 de grade în sens invers acelor de ceasornic"</string>
     <string name="content_description_previous_result">"Accesează rezultatul anterior"</string>
     <string name="content_description_next_result">"Mergi la rezultatul următor"</string>
     <string name="content_description_close_search_panel">"Închide panoul de căutare"</string>

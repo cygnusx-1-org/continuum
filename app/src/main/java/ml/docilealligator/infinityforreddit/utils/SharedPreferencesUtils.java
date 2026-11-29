@@ -113,7 +113,8 @@ public class SharedPreferencesUtils {
     public static final String POST_COMPACT_THUMBNAIL_SIZE_DEFAULT_VALUE = "112";
     public static final String SWIPE_RIGHT_TO_GO_BACK = "swipe_to_go_back_from_post_detail";
     public static final String SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA = "swipe_vertically_to_go_back_from_media";
-    public static final String MUTE_VIDEO = "mute_video";
+    /** What the full-screen player's own mute switch stored, read once by VideoMuteManager. */
+    public static final String LEGACY_MUTE_FULLSCREEN_VIDEOS = "mute_video";
     public static final String LINK_HANDLER = "link_handler";
     public static final String LINK_HANDLER_BASE = "_link_handler";
     public static final String EPHEMERAL_CUSTOM_TAB_PACKAGE = "ephemeral_custom_tab_package";
@@ -134,7 +135,7 @@ public class SharedPreferencesUtils {
     public static final String VIDEO_AUTOPLAY_VALUE_ON_WIFI = "1";
     public static final String VIDEO_AUTOPLAY_VALUE_NEVER = "0";
     public static final String SIMULTANEOUS_AUTOPLAY_LIMIT = "simultaneous_autoplay_limit";
-    public static final String MUTE_AUTOPLAYING_VIDEOS = "mute_autoplaying_videos";
+    public static final String MUTE_VIDEOS = "mute_autoplaying_videos";
     public static final String AUTOPLAY_NSFW_VIDEOS = "autoplay_nsfw_videos";
     public static final String AUTOPLAY_COMMENT_GIF = "autoplay_comment_gif";
     public static final String LOCK_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON = "lock_jump_to_next_top_level_comment_button";

@@ -419,7 +419,6 @@ Toca para reintentar."</string>
     <string name="settigns_video_title">"Vídeo"</string>
     <string name="settings_video_autoplay_title">"Reproducción automática de Vídeo"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Límite de reproducción automática simultánea"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Silenciar videos reproducidos automáticamente"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Reproducción automática NSFW Vídeos"</string>
     <string name="settings_autoplay_comment_gif_title">"Reproducción automática de GIF en comentarios"</string>
     <string name="settings_autoplay_comment_gif_summary">"Cuando está desactivado, los GIF en los comentarios muestran un cuadro fijo; toca para verlos animados"</string>
@@ -438,7 +437,6 @@ Toca para reintentar."</string>
     <string name="settings_confirm_to_exit">"Confirmar para salir"</string>
     <string name="settings_open_navigation_drawer">"Abrir cajón de navegación"</string>
     <string name="settings_category_comment_title">"Comentarios"</string>
-    <string name="settings_show_top_level_comments_first_title">"Mostrar el comentario más alto primero"</string>
     <string name="settings_show_comment_divider_title">"Mostrar divisor en los comentarios"</string>
     <string name="settings_show_comment_top_padding_title">"Mostrar comentario Relleno superior"</string>
     <string name="settings_show_comment_top_padding_summary">"Aumentar el relleno encima del nombre de usuario y entre el encabezado y el cuerpo del comentario"</string>
@@ -1564,8 +1562,6 @@ No está enferma ni nada, pero definitivamente podría mejorar."</string>
     <string name="content_description_download">"Descargar"</string>
     <string name="content_description_share">"Compartir"</string>
     <string name="content_description_set_as_wallpaper">"Definir como fondo de pantalla"</string>
-    <string name="content_description_rotate_right">"Girar 90 grados en el sentido de las agujas del reloj."</string>
-    <string name="content_description_rotate_left">"Girar 90 grados en sentido antihorario"</string>
     <string name="content_description_previous_result">"Ir al resultado anterior"</string>
     <string name="content_description_next_result">"Ir al siguiente resultado"</string>
     <string name="content_description_close_search_panel">"Cerrar panel de búsqueda"</string>

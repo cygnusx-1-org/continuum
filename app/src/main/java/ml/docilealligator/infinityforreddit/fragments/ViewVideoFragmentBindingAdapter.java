@@ -19,8 +19,7 @@ abstract class ViewVideoFragmentBindingAdapter {
     private ImageView downloadButton;
     private ImageView shareButton;
     private ImageView playbackSpeedButton;
-    private ImageView rotateLeftButton;
-    private ImageView rotateRightButton;
+    private ImageView rotateButton;
     private ImageView downloadAllButton;
 
     ViewVideoFragmentBindingAdapter(View root, PlayerView playerView) {
@@ -33,8 +32,7 @@ abstract class ViewVideoFragmentBindingAdapter {
         downloadButton = root.findViewById(R.id.download_image_view_exo_playback_control_view);
         shareButton = root.findViewById(R.id.share_image_view_exo_playback_control_view);
         playbackSpeedButton = root.findViewById(R.id.playback_speed_image_view_exo_playback_control_view);
-        rotateLeftButton = root.findViewById(R.id.rotate_left_image_view_exo_playback_control_view);
-        rotateRightButton = root.findViewById(R.id.rotate_right_image_view_exo_playback_control_view);
+        rotateButton = root.findViewById(R.id.rotate_image_view_exo_playback_control_view);
         downloadAllButton = root.findViewById(R.id.download_all_image_view_exo_playback_control_view);
     }
 
@@ -74,12 +72,8 @@ abstract class ViewVideoFragmentBindingAdapter {
         return playbackSpeedButton;
     }
 
-    ImageView getRotateLeftButton() {
-        return rotateLeftButton;
-    }
-
-    ImageView getRotateRightButton() {
-        return rotateRightButton;
+    ImageView getRotateButton() {
+        return rotateButton;
     }
 
     ImageView getDownloadAllButton() {

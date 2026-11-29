@@ -13,6 +13,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -41,6 +42,7 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
+import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
 import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
@@ -133,6 +135,10 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     private Handler handler;
     private ActivityViewImgurMediaBinding binding;
     ViewGalleryViewModel viewGalleryViewModel;
+
+    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
+            () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
+    private boolean swipeAtStart;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -463,6 +469,24 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     @Override
     public void restoreResumeState(@NonNull Bundle state) {
         resumePage = state.getInt(STATE_RESUME_PAGE, -1);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        swipeDetector.onTouchEvent(ev);
+        return super.dispatchTouchEvent(ev);
+    }
+
+    private void noteSwipeStart() {
+        swipeAtStart = binding.viewPagerViewImgurMediaActivity.getCurrentItem() == 0;
+    }
+
+    /** A swipe right with nothing before the current item closes the album. */
+    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
+        if (swipeAtStart && direction == MediaSwipeDetector.Direction.RIGHT && !isFinishing()) {
+            finish();
+            overridePendingTransition(0, R.anim.slide_out_right);
+        }
     }
 
     @Override

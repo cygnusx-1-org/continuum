@@ -20,6 +20,7 @@ import android.text.Html;
 import android.text.Spanned;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -60,6 +61,7 @@ import ml.docilealligator.infinityforreddit.asynctasks.CopyImageFile;
 import ml.docilealligator.infinityforreddit.asynctasks.SaveGIFToFile;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.SetAsWallpaperBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory;
+import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.customviews.slidr.Slidr;
 import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrConfig;
 import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrPosition;
@@ -75,6 +77,8 @@ import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
+import ml.docilealligator.infinityforreddit.utils.PostComments;
+import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import org.greenrobot.eventbus.EventBus;
@@ -91,6 +95,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     public static final String EXTRA_FILE_NAME_KEY = "EFNK";
     public static final String EXTRA_SUBREDDIT_OR_USERNAME_KEY = "ESOUK";
     public static final String EXTRA_POST_TITLE_KEY = "EPTK";
+    /** The post to show the comments of on a swipe up; left out when there is no post. */
+    public static final String EXTRA_COMMENTS_POST_ID_KEY = "ECPIK";
     public static final String EXTRA_POST_ID_KEY = "EPIK";
     public static final String EXTRA_COMMENT_ID_KEY = "ECIK";
     public static final String EXTRA_IS_NSFW = "EIN";
@@ -118,6 +124,9 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     private Handler handler;
     private ActivityViewImageOrGifBinding binding;
     private int currentRotation = 0; // Track current rotation in degrees (0, 90, 180, 270)
+
+    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
+            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -159,7 +168,11 @@ public class ViewImageOrGifActivity extends AppCompatActivity
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
 
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
-            Slidr.attach(this, new SlidrConfig.Builder().position(SlidrPosition.VERTICAL).distanceThreshold(0.125f).build());
+            // With a post behind the picture a swipe up goes to its comments, so only a swipe down
+            // is left to dismiss.
+            SlidrPosition position = getIntent().hasExtra(EXTRA_COMMENTS_POST_ID_KEY)
+                    ? SlidrPosition.TOP : SlidrPosition.VERTICAL;
+            Slidr.attach(this, new SlidrConfig.Builder().position(position).distanceThreshold(0.125f).build());
         }
 
         glide = Glide.with(this);
@@ -231,8 +244,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         binding.wallpaperImageViewViewImageOrGifActivity.setOnClickListener(view -> {
             setWallpaper();
         });
-        binding.rotateLeftImageViewViewImageOrGifActivity.setOnClickListener(view -> rotateLeft());
-        binding.rotateRightImageViewViewImageOrGifActivity.setOnClickListener(view -> rotateRight());
+        RotateButton.bind(binding.rotateImageViewViewImageOrGifActivity,
+                this::rotateRight, this::rotateLeft);
 
         binding.loadImageErrorLinearLayoutViewImageOrGifActivity.setOnClickListener(view -> {
             binding.progressBarViewImageOrGifActivity.setVisibility(View.VISIBLE);
@@ -374,6 +387,25 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         } else {
             binding.progressBarViewImageOrGifActivity.setVisibility(View.GONE);
             binding.loadImageErrorLinearLayoutViewImageOrGifActivity.setVisibility(View.VISIBLE);
+        }
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        swipeDetector.onTouchEvent(ev);
+        return super.dispatchTouchEvent(ev);
+    }
+
+    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
+        if (isFinishing()) {
+            return;
+        }
+        String postId = getIntent().getStringExtra(EXTRA_COMMENTS_POST_ID_KEY);
+        if (direction == MediaSwipeDetector.Direction.RIGHT) {
+            finish();
+            overridePendingTransition(0, R.anim.slide_out_right);
+        } else if (direction == MediaSwipeDetector.Direction.UP && postId != null) {
+            PostComments.show(this, postId, null);
         }
     }
 

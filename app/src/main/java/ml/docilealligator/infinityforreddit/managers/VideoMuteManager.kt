@@ -4,11 +4,11 @@ import android.content.SharedPreferences
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 
 /**
- * Decides whether an inline (feed or post detail) video starts silent:
+ * Decides whether a video starts silent, in the feed, in a post and in the full-screen players:
  *
  * 1. **Remember Mute**, when on, lets the reader's last tap on any mute button decide.
- * 2. Otherwise the starting state is muted if **Mute Videos** or **Mute Autoplaying Videos** says
- *    so. With Remember Mute on they also set the state before the first tap.
+ * 2. Otherwise **Mute Videos** decides, which is on until switched off. With Remember Mute on it
+ *    also sets the state before the first tap.
  *
  * Mute Videos is a starting state, not a lock: it would otherwise silence a video the reader had
  * just unmuted the next time it came back on screen, which defeats Remember Mute.
@@ -19,19 +19,30 @@ import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
  */
 class VideoMuteManager(private val sharedPreferences: SharedPreferences) {
 
-    /** Where an unremembered video starts: "Mute Autoplaying Videos" or "Mute Videos". */
-    private val mutesAutoplayByDefault: Boolean
-        get() = sharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true) ||
-            sharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false)
+    /** Where an unremembered video starts: "Mute Videos". */
+    private val mutesByDefault: Boolean
+        get() {
+            // There used to be two switches, one for the full-screen player (off by default) and
+            // one for autoplay (on by default). Someone who had switched the first on wanted
+            // everything quiet, so that carries over to the one switch that is left.
+            if (sharedPreferences.getBoolean(SharedPreferencesUtils.LEGACY_MUTE_FULLSCREEN_VIDEOS, false)) {
+                sharedPreferences.edit()
+                    .putBoolean(SharedPreferencesUtils.MUTE_VIDEOS, true)
+                    .remove(SharedPreferencesUtils.LEGACY_MUTE_FULLSCREEN_VIDEOS)
+                    .apply()
+                return true
+            }
+            return sharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEOS, true)
+        }
 
     /**
      * The reader's last mute choice. Kept under a key of its own: it used to be written over the
-     * "Mute Autoplaying Videos" setting, so a tap on a mute button silently flipped a switch in
+     * mute setting, so a tap on a mute button silently flipped a switch in
      * Settings > Video. Until there has been a tap it is the starting state.
      */
     var isMuted: Boolean
         get() = sharedPreferences.getBoolean(
-            SharedPreferencesUtils.REMEMBERED_MUTE_STATE, mutesAutoplayByDefault)
+            SharedPreferencesUtils.REMEMBERED_MUTE_STATE, mutesByDefault)
         set(value) {
             // The post detail's mute button calls this on every tap, unlike the feed, which asks
             // first. Nothing is lost by skipping it with the option off: every read of isMuted is
@@ -55,12 +66,12 @@ class VideoMuteManager(private val sharedPreferences: SharedPreferences) {
                 .apply()
         }
 
-    /** Drops the remembered choice, so [isMuted] follows "Mute Autoplaying Videos" again. */
+    /** Drops the remembered choice, so [isMuted] follows "Mute Videos" again. */
     fun forgetRememberedMute() {
         sharedPreferences.edit().remove(SharedPreferencesUtils.REMEMBERED_MUTE_STATE).apply()
     }
 
     fun getMasterMutingOption(): Boolean? = if (rememberMuteOption) isMuted else null
 
-    fun startsMuted(): Boolean = getMasterMutingOption() ?: mutesAutoplayByDefault
+    fun startsMuted(): Boolean = getMasterMutingOption() ?: mutesByDefault
 }

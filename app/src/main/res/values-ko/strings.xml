@@ -419,7 +419,6 @@
     <string name="settigns_video_title">"둥영상"</string>
     <string name="settings_video_autoplay_title">"둥영상 자동 재생"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"동시 자동 재생 제한"</string>
-    <string name="settings_mute_autoplaying_videos_title">"자동 재생된 둥영상 음소거"</string>
     <string name="settings_autoplay_nsfw_videos_title">"자동재생 NSFW 동영상"</string>
     <string name="settings_autoplay_comment_gif_title">"댓글에서 GIF 자동재생"</string>
     <string name="settings_autoplay_comment_gif_summary">"꺼져 있으면 댓글의 GIF에 스틸 프레임이 표시됩니다. 애니메이션을 보려면 탭하세요."</string>
@@ -438,7 +437,6 @@
     <string name="settings_confirm_to_exit">"나갈 때 확인"</string>
     <string name="settings_open_navigation_drawer">"네비게이션 드로어 열기"</string>
     <string name="settings_category_comment_title">"댓글"</string>
-    <string name="settings_show_top_level_comments_first_title">"가장 높은 댓글 우선 표시"</string>
     <string name="settings_show_comment_divider_title">"코멘트 구분선 표시"</string>
     <string name="settings_show_comment_top_padding_title">"코멘트 상단 패딩 표시"</string>
     <string name="settings_show_comment_top_padding_summary">"사용자 이름 위, 헤더와 주석 본문 사이의 패딩을 늘립니다."</string>
@@ -1549,8 +1547,6 @@
     <string name="content_description_download">"다운로드"</string>
     <string name="content_description_share">"공유"</string>
     <string name="content_description_set_as_wallpaper">"배경화면으로 설정"</string>
-    <string name="content_description_rotate_right">"시계 방향으로 90도 회전"</string>
-    <string name="content_description_rotate_left">"시계 반대 방향으로 90도 회전"</string>
     <string name="content_description_previous_result">"이전 결과로 이동"</string>
     <string name="content_description_next_result">"다음 결과로 이동"</string>
     <string name="content_description_close_search_panel">"검색 패널 닫기"</string>

@@ -32,8 +32,7 @@ public class ViewVideoActivityBindingAdapter {
     private final ImageView downloadButton;
     private final ImageView shareButton;
     private final ImageView playbackSpeedButton;
-    private final ImageView rotateLeftButton;
-    private final ImageView rotateRightButton;
+    private final ImageView rotateButton;
 
     public ViewVideoActivityBindingAdapter(ActivityViewVideoBinding binding) {
         this.binding = binding;
@@ -47,8 +46,7 @@ public class ViewVideoActivityBindingAdapter {
         downloadButton = binding.getRoot().findViewById(R.id.download_image_view_exo_playback_control_view);
         shareButton = binding.getRoot().findViewById(R.id.share_image_view_exo_playback_control_view);
         playbackSpeedButton = binding.getRoot().findViewById(R.id.playback_speed_image_view_exo_playback_control_view);
-        rotateLeftButton = binding.getRoot().findViewById(R.id.rotate_left_image_view_exo_playback_control_view);
-        rotateRightButton = binding.getRoot().findViewById(R.id.rotate_right_image_view_exo_playback_control_view);
+        rotateButton = binding.getRoot().findViewById(R.id.rotate_image_view_exo_playback_control_view);
     }
 
     public ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding binding) {
@@ -63,8 +61,7 @@ public class ViewVideoActivityBindingAdapter {
         downloadButton = binding.getRoot().findViewById(R.id.download_image_view_exo_playback_control_view);
         shareButton = binding.getRoot().findViewById(R.id.share_image_view_exo_playback_control_view);
         playbackSpeedButton = binding.getRoot().findViewById(R.id.playback_speed_image_view_exo_playback_control_view);
-        rotateLeftButton = binding.getRoot().findViewById(R.id.rotate_left_image_view_exo_playback_control_view);
-        rotateRightButton = binding.getRoot().findViewById(R.id.rotate_right_image_view_exo_playback_control_view);
+        rotateButton = binding.getRoot().findViewById(R.id.rotate_image_view_exo_playback_control_view);
     }
 
     public HaulerView getHaulerView() {
@@ -123,12 +120,8 @@ public class ViewVideoActivityBindingAdapter {
         return playbackSpeedButton;
     }
 
-    public ImageView getRotateLeftButton() {
-        return rotateLeftButton;
-    }
-
-    public ImageView getRotateRightButton() {
-        return rotateRightButton;
+    public ImageView getRotateButton() {
+        return rotateButton;
     }
 
     public LockableNestedScrollView getNestedScrollView() {

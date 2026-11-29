@@ -15,7 +15,6 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -46,6 +45,8 @@ import app.futured.hauler.DragDirection;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.Target;
 import com.google.gson.Gson;
+import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedGson;
 import com.google.gson.JsonSyntaxException;
 import java.util.ArrayList;
@@ -129,10 +130,14 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     // The rows whose clip is playing: the most visible few, so a screenful of gifs does not mean a
     // screenful of decoders.
     private final Set<GalleryListViewHolder> playingRows = new LinkedHashSet<>();
-    // Set when a swipe left or right means something here: left closes the gallery, right opens the
-    // post. Null when the gallery pages sideways, where those swipes belong to the pager.
-    @Nullable
-    private GestureDetector sideSwipeDetector;
+    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
+            () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
+    // Whether dragging the pager up or down is handled by the view that drags the screen away.
+    private boolean haulerDismisses;
+    // Where things stood when a finger went down. By the time it lifts, the swipe itself has paged
+    // or scrolled, and arriving at an end must not count as going past it.
+    private boolean swipeAtStart;
+    private boolean swipeAtEnd;
     // Enabled while the pager is open over the list, so back returns to the list instead of leaving.
     private final OnBackPressedCallback backToList = new OnBackPressedCallback(false) {
         @Override
@@ -267,15 +272,18 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         boolean scrollList = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_SCROLLING_LIST, false);
         showImageNumbers = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_IMAGE_NUMBERS, true);
         if (scrollList) {
-            // An up or down drag scrolls the list, so it cannot also close the gallery; a swipe left
-            // does that.
+            // An up or down drag scrolls the list, so it cannot also close the gallery; a swipe
+            // right does that.
             binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
-            sideSwipeDetector = new GestureDetector(this, new SideSwipeListener());
         } else if (sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
+            haulerDismisses = true;
             binding.haulerViewViewRedditGalleryActivity.setOnDragDismissedListener(dragDirection -> {
-                int slide = dragDirection == DragDirection.UP ? R.anim.slide_out_up : R.anim.slide_out_down;
-                finish();
-                overridePendingTransition(0, slide);
+                if (dragDirection == DragDirection.UP) {
+                    showComments();
+                } else {
+                    finish();
+                    overridePendingTransition(0, R.anim.slide_out_down);
+                }
             });
         } else {
             binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
@@ -294,37 +302,52 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (sideSwipeDetector != null) {
-            sideSwipeDetector.onTouchEvent(ev);
-        }
+        swipeDetector.onTouchEvent(ev);
         return super.dispatchTouchEvent(ev);
     }
 
+    private void noteSwipeStart() {
+        if (showingList) {
+            swipeAtStart = true;
+            swipeAtEnd = !binding.recyclerViewViewRedditGalleryActivity.canScrollVertically(1);
+        } else {
+            int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
+            swipeAtStart = page == 0;
+            swipeAtEnd = gallery != null && page == gallery.size() - 1;
+        }
+    }
+
     /**
-     * A swipe left goes back to the posts and a swipe right opens the post and its comments,
-     * wherever the swipe is on the screen. Only on the list: the pager pages sideways itself.
+     * A swipe right closes the gallery, and going on past its last item opens the comments: a swipe
+     * left on the last page of the pager, or a swipe up at the bottom of the list. On the list a
+     * swipe left opens them from anywhere.
      */
-    private class SideSwipeListener extends GestureDetector.SimpleOnGestureListener {
-        @Override
-        public boolean onFling(@Nullable MotionEvent down, @NonNull MotionEvent up, float velocityX, float velocityY) {
-            if (down == null || !showingList) {
-                return false;
-            }
-            float distanceX = up.getX() - down.getX();
-            float distanceY = up.getY() - down.getY();
-            float minimumDistance = 100 * getResources().getDisplayMetrics().density;
-            if (Math.abs(distanceX) < minimumDistance || Math.abs(distanceX) < 2 * Math.abs(distanceY)) {
-                return false;
-            }
-            if (distanceX > 0) {
+    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
+        if (isFinishing()) {
+            return;
+        }
+        if (direction == MediaSwipeDetector.Direction.RIGHT) {
+            if (swipeAtStart) {
                 finish();
-            } else {
-                Intent intent = new Intent(ViewRedditGalleryActivity.this, ViewPostDetailActivity.class);
-                intent.putExtra(ViewPostDetailActivity.EXTRA_POST_DATA, post);
-                startActivity(intent);
-                finish();
+                overridePendingTransition(0, R.anim.slide_out_right);
             }
-            return true;
+        } else if (direction == MediaSwipeDetector.Direction.LEFT) {
+            if (showingList || swipeAtEnd) {
+                showComments();
+            }
+        } else if (showingList) {
+            if (swipeAtEnd) {
+                showComments();
+            }
+        } else if (!haulerDismisses) {
+            // Otherwise the drag-to-dismiss view has the swipe, and reports it itself.
+            showComments();
+        }
+    }
+
+    private void showComments() {
+        if (post != null && !isFinishing()) {
+            PostComments.show(this, post.getId(), post);
         }
     }
 
@@ -497,10 +520,12 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         player.setMediaItem(MediaItem.fromUri(clip));
         player.setPlayWhenReady(true);
         player.prepare();
+        row.binding.getRoot().setKeepScreenOn(true);
     }
 
     private void stopPlaying(GalleryListViewHolder row) {
         playingRows.remove(row);
+        row.binding.getRoot().setKeepScreenOn(false);
         row.binding.playerViewItemGalleryListEntry.setPlayer(null);
         row.binding.playerViewItemGalleryListEntry.setVisibility(View.GONE);
         if (row.player != null) {

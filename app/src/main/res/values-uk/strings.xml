@@ -419,7 +419,6 @@
     <string name="settigns_video_title">"Відео"</string>
     <string name="settings_video_autoplay_title">"Самовідтворення відео"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Ліміт одночасного автовідтворення"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Глушити самовідтворювані відео"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Автоматичне відтворення NSFW відео"</string>
     <string name="settings_autoplay_comment_gif_title">"Автоматичне відтворення GIF-файлів у коментарях"</string>
     <string name="settings_autoplay_comment_gif_summary">"Якщо вимкнено, GIF-файли в коментарях показують нерухомий кадр; торкнись, щоб переглянути їх анімованими"</string>
@@ -438,7 +437,6 @@
     <string name="settings_confirm_to_exit">"Підтверджувати вихід"</string>
     <string name="settings_open_navigation_drawer">"Відкрити шторку переходів"</string>
     <string name="settings_category_comment_title">"Коментар"</string>
-    <string name="settings_show_top_level_comments_first_title">"Показувати коментарі верхнього рівня спочатку"</string>
     <string name="settings_show_comment_divider_title">"Показувати роздільник коментарів"</string>
     <string name="settings_show_comment_top_padding_title">"Показати коментар Верхнє відступ"</string>
     <string name="settings_show_comment_top_padding_summary">"Збільшити відступ над іменем користувача та між заголовком і тілом коментаря"</string>
@@ -1567,8 +1565,6 @@ https://play.google.com/store/"</string>
     <string name="content_description_download">"Завантажити"</string>
     <string name="content_description_share">"Поширити"</string>
     <string name="content_description_set_as_wallpaper">"Зробити шпалерами"</string>
-    <string name="content_description_rotate_right">"Поверни на 90 градусів за годинниковою стрілкою"</string>
-    <string name="content_description_rotate_left">"Поверни на 90 градусів проти годинникової стрілки"</string>
     <string name="content_description_previous_result">"Перейти до попереднього результату"</string>
     <string name="content_description_next_result">"Перейти до наступного результату"</string>
     <string name="content_description_close_search_panel">"Закрити панель пошуку"</string>

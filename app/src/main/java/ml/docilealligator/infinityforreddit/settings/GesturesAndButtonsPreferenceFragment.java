@@ -13,7 +13,6 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.events.ChangeEnableCommentSwipeActionSwitchEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeDisableSwipingBetweenTabsEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeEnableSwipeActionSwitchEvent;
 import ml.docilealligator.infinityforreddit.events.ChangePullToRefreshEvent;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SwipeActionPreferences;
@@ -75,13 +74,12 @@ public class GesturesAndButtonsPreferenceFragment extends CustomFontPreferenceFr
         swipeBetweenPostsSwitch = findPreference(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS);
         if (swipeBetweenPostsSwitch != null) {
             swipeBetweenPostsSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                // Swipe Between Posts and the swipe actions both consume a horizontal swipe on a
-                // post, so only one of them can be on. Each side switches the other off rather
-                // than silently overriding it, which is what left a screen of settings that
-                // looked available and did nothing.
+                // Swipe Between Posts and the comment swipe actions both consume a horizontal swipe
+                // on the post screen, so only one of them can be on. Each side switches the other
+                // off rather than silently overriding it, which is what left a screen of settings
+                // that looked available and did nothing.
                 if ((Boolean) newValue) {
-                    SwipeActionPreferences.turnOffSwipeActions(sharedPreferences);
-                    EventBus.getDefault().post(new ChangeEnableSwipeActionSwitchEvent(false));
+                    SwipeActionPreferences.turnOffCommentSwipeActions(sharedPreferences);
                     EventBus.getDefault().post(new ChangeEnableCommentSwipeActionSwitchEvent(false));
                 }
                 return true;
@@ -97,7 +95,7 @@ public class GesturesAndButtonsPreferenceFragment extends CustomFontPreferenceFr
         // when this screen was built.
         if (swipeBetweenPostsSwitch != null) {
             swipeBetweenPostsSwitch.setChecked(
-                    sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, false));
+                    sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, true));
         }
     }
 }

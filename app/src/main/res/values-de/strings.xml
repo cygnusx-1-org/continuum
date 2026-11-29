@@ -419,7 +419,6 @@ Tippen für Neuversuch."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Videos automatisch abspielen"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Simultanes Autoplay-Limit"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Automatisch abgespielte Videos stummschalten"</string>
     <string name="settings_autoplay_nsfw_videos_title">"NSFW-Videos automatisch abspielen"</string>
     <string name="settings_autoplay_comment_gif_title">"Automatische Wiedergabe von GIFs in Kommentaren"</string>
     <string name="settings_autoplay_comment_gif_summary">"Wenn diese Option deaktiviert ist, zeigen GIFs in Kommentaren ein Standbild; tippe, um sie animiert anzuzeigen"</string>
@@ -438,7 +437,6 @@ Tippen für Neuversuch."</string>
     <string name="settings_confirm_to_exit">"Verlassen bestätigen"</string>
     <string name="settings_open_navigation_drawer">"Navigationsleiste öffnen"</string>
     <string name="settings_category_comment_title">"Kommentar"</string>
-    <string name="settings_show_top_level_comments_first_title">"Top-Level-Kommentare zuerst anzeigen"</string>
     <string name="settings_show_comment_divider_title">"Kommentar-Trennleiste anzeigen"</string>
     <string name="settings_show_comment_top_padding_title">"Oberen Abstand bei Kommentaren anzeigen"</string>
     <string name="settings_show_comment_top_padding_summary">"Den Abstand über dem Benutzernamen und zwischen Kopfzeile und Kommentartext vergrößern"</string>
@@ -1563,8 +1561,6 @@ Tippe zum Wiederholen."</string>
     <string name="content_description_download">"Herunterladen"</string>
     <string name="content_description_share">"Teilen"</string>
     <string name="content_description_set_as_wallpaper">"Als Hintergrundbild einstellen"</string>
-    <string name="content_description_rotate_right">"Um 90 Grad im Uhrzeigersinn drehen"</string>
-    <string name="content_description_rotate_left">"Um 90 Grad gegen den Uhrzeigersinn drehen"</string>
     <string name="content_description_previous_result">"Zum vorherigen Ergebnis gehen"</string>
     <string name="content_description_next_result">"Zum nächsten Ergebnis gehen"</string>
     <string name="content_description_close_search_panel">"Suchfeld schließen"</string>

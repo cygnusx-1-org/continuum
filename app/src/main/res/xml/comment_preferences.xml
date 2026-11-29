@@ -5,7 +5,8 @@
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="show_top_level_comments_first"
-        app:title="@string/settings_show_top_level_comments_first_title" />
+        app:summary="@string/settings_show_only_parent_comments_summary"
+        app:title="@string/settings_show_only_parent_comments_title" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
         app:defaultValue="false"

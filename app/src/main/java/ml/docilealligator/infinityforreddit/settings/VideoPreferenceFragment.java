@@ -16,8 +16,7 @@ import ml.docilealligator.infinityforreddit.events.ChangeAutoplayCommentGifEvent
 import ml.docilealligator.infinityforreddit.events.ChangeAutoplayNsfwVideosEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeAutoplayVideoControllerUIEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeEasierToWatchInFullScreenEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeMuteAutoplayingVideosEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeMuteVideoEvent;
+import ml.docilealligator.infinityforreddit.events.ChangeMuteVideosEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeRememberMutingOptionInPostFeedEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeStartAutoplayVisibleAreaOffsetEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeVideoAutoplayEvent;
@@ -37,9 +36,8 @@ public class VideoPreferenceFragment extends CustomFontPreferenceFragmentCompat 
         ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
 
         ListPreference videoAutoplayListPreference = findPreference(SharedPreferencesUtils.VIDEO_AUTOPLAY);
-        SwitchPreference muteAutoplayingVideosSwitchPreference = findPreference(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS);
         SwitchPreference rememberMutingOptionInPostFeedSwitchPreference = findPreference(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED);
-        SwitchPreference muteVideosSwitchPreference = findPreference(SharedPreferencesUtils.MUTE_VIDEO);
+        SwitchPreference muteVideosSwitchPreference = findPreference(SharedPreferencesUtils.MUTE_VIDEOS);
         SwitchPreference autoplayNsfwVideosSwitchPreference = findPreference(SharedPreferencesUtils.AUTOPLAY_NSFW_VIDEOS);
         SwitchPreference autoplayCommentGifSwitchPreference = findPreference(SharedPreferencesUtils.AUTOPLAY_COMMENT_GIF);
         SwitchPreference easierToWatchInFullScreenSwitchPreference = findPreference(SharedPreferencesUtils.EASIER_TO_WATCH_IN_FULL_SCREEN);
@@ -82,14 +80,7 @@ public class VideoPreferenceFragment extends CustomFontPreferenceFragmentCompat 
 
         if (muteVideosSwitchPreference != null) {
             muteVideosSwitchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeMuteVideoEvent((Boolean) newValue));
-                return true;
-            });
-        }
-
-        if (muteAutoplayingVideosSwitchPreference != null) {
-            muteAutoplayingVideosSwitchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeMuteAutoplayingVideosEvent((Boolean) newValue));
+                EventBus.getDefault().post(new ChangeMuteVideosEvent((Boolean) newValue));
                 return true;
             });
         }

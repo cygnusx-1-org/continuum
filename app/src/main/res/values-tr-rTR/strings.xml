@@ -420,7 +420,6 @@ Tekrar denemek için tıklayın."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Otomatik Video Oynatma"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Eşzamanlı Otomatik Oynatma Sınırı"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Otomatik Oynatılan Videoları Sessize Al"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Otomatik Oynatma NSFW Videolar"</string>
     <string name="settings_autoplay_comment_gif_title">"Yorumlardaki GIF'leri Otomatik Oynat"</string>
     <string name="settings_autoplay_comment_gif_summary">"Kapalıyken, yorumlardaki GIF'ler sabit bir çerçeve gösterir; onları animasyonlu olarak görüntülemek için dokunun"</string>
@@ -439,7 +438,6 @@ Tekrar denemek için tıklayın."</string>
     <string name="settings_confirm_to_exit">"Çıkışı Doğrula"</string>
     <string name="settings_open_navigation_drawer">"Navigasyon Çekmecesini Aç"</string>
     <string name="settings_category_comment_title">"Yorum"</string>
-    <string name="settings_show_top_level_comments_first_title">"Önce En İyi Yorumları Göster"</string>
     <string name="settings_show_comment_divider_title">"Yorum Bölücüsünü Göster"</string>
     <string name="settings_show_comment_top_padding_title">"Yorumu Göster Üst Dolgu"</string>
     <string name="settings_show_comment_top_padding_summary">"Kullanıcı adının üzerindeki ve başlık ile yorum gövdesi arasındaki dolguyu artırın"</string>
@@ -1560,8 +1558,6 @@ Tekrar denemek için dokun."</string>
     <string name="content_description_download">"İndir"</string>
     <string name="content_description_share">"Paylaş"</string>
     <string name="content_description_set_as_wallpaper">"Duvar Kağıdı Yap"</string>
-    <string name="content_description_rotate_right">"Saat yönünde 90 derece döndürün"</string>
-    <string name="content_description_rotate_left">"Saat yönünün tersine 90 derece döndürün"</string>
     <string name="content_description_previous_result">"Önceki sonuca git"</string>
     <string name="content_description_next_result">"Sonraki sonuca git"</string>
     <string name="content_description_close_search_panel">"Arama panelini kapat"</string>

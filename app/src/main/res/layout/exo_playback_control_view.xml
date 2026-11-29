@@ -193,18 +193,7 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:id="@+id/rotate_left_image_view_exo_playback_control_view"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="12dp"
-                android:scaleType="center"
-                android:src="@drawable/ic_rotate_left_white_24dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/content_description_rotate_left" />
-
-            <ImageView
-                android:id="@+id/rotate_right_image_view_exo_playback_control_view"
+                android:id="@+id/rotate_image_view_exo_playback_control_view"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -212,7 +201,7 @@
                 android:scaleType="center"
                 android:src="@drawable/ic_rotate_right_white_24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/content_description_rotate_right" />
+                android:contentDescription="@string/content_description_rotate" />
 
             <ImageView
                 android:id="@+id/download_image_view_exo_playback_control_view"
@@ -224,17 +213,6 @@
                 android:src="@drawable/ic_file_download_toolbar_white_24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/content_description_download" />
-
-            <ImageView
-                android:id="@+id/share_image_view_exo_playback_control_view"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="12dp"
-                android:scaleType="center"
-                android:src="@drawable/ic_share_toolbar_white_24dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/content_description_share" />
 
             <ImageView
                 android:id="@+id/playback_speed_image_view_exo_playback_control_view"
@@ -258,6 +236,17 @@
                 android:src="@drawable/ic_download_all_white_24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/action_download_all_gallery_media" />
+
+            <ImageView
+                android:id="@+id/share_image_view_exo_playback_control_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="12dp"
+                android:scaleType="center"
+                android:src="@drawable/ic_share_toolbar_white_24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/content_description_share" />
 
         </LinearLayout>
 

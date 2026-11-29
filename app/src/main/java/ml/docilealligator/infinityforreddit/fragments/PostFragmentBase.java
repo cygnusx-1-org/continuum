@@ -71,8 +71,7 @@ import ml.docilealligator.infinityforreddit.events.ChangeHideTextPostContent;
 import ml.docilealligator.infinityforreddit.events.ChangeHideTheNumberOfCommentsEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeHideTheNumberOfVotesEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeLongPressToHideToolbarInCompactLayoutEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeMuteAutoplayingVideosEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeMuteVideoEvent;
+import ml.docilealligator.infinityforreddit.events.ChangeMuteVideosEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNSFWBlurEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNetworkStatusEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeOnlyDisablePreviewInVideoAndGifPostsEvent;
@@ -392,6 +391,7 @@ public abstract class PostFragmentBase extends Fragment {
     public void onResume() {
         super.onResume();
         scrollToPostSwipedToInPostDetail();
+        followRememberedMute();
     }
 
     @Override
@@ -542,6 +542,15 @@ public abstract class PostFragmentBase extends Fragment {
     }
 
     public abstract void changePostLayout(int postLayout, boolean temporary);
+
+    /** The mute button of the full-screen player may have been tapped while the feed was away. */
+    private void followRememberedMute() {
+        Boolean mute = mVideoMuteManager.getMasterMutingOption();
+        PostRecyclerViewAdapter adapter = getPostAdapter();
+        if (mute != null && adapter != null) {
+            adapter.applyMuteToVideos(getPostRecyclerView(), mute);
+        }
+    }
 
     @Nullable
     public final Boolean getMasterMutingOption() {
@@ -1151,7 +1160,7 @@ public abstract class PostFragmentBase extends Fragment {
     }
 
     @Subscribe
-    public void onChangeMuteAutoplayingVideosEvent(ChangeMuteAutoplayingVideosEvent changeMuteAutoplayingVideosEvent) {
+    public void onChangeMuteVideosEvent(ChangeMuteVideosEvent changeMuteVideosEvent) {
         // The setting is the starting state again, so a choice remembered from a tap is dropped.
         mVideoMuteManager.forgetRememberedMute();
         if (getPostAdapter() != null) {
@@ -1162,13 +1171,6 @@ public abstract class PostFragmentBase extends Fragment {
     @Subscribe
     public void onChangeRememberMutingOptionInPostFeedEvent(ChangeRememberMutingOptionInPostFeedEvent event) {
         mVideoMuteManager.setRememberMuteOption(event.rememberMutingOptionInPostFeedEvent);
-        if (getPostAdapter() != null) {
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeMuteVideoEvent(ChangeMuteVideoEvent event) {
         if (getPostAdapter() != null) {
             refreshAdapter();
         }

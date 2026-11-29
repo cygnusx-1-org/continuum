@@ -409,7 +409,6 @@
     <string name="settigns_video_title">"Fiidiyow"</string>
     <string name="settings_video_autoplay_title">"Fiidiyow Autoplay ah"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Xadka Ciyaarta Tooska ah ee isku mar ah"</string>
-    <string name="settings_mute_autoplaying_videos_title">"aamusi Fiidiyowyada Atoota ah"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Autoplay NSFW Muuqaalo"</string>
     <string name="settings_autoplay_comment_gif_title">"Autoplay GIFs ee faallooyinka"</string>
     <string name="settings_autoplay_comment_gif_summary">"Marka la damiyo, GIF-yada faallooyinka waxay muujinayaan qaab weli; taabo si aad u aragto iyaga oo nool"</string>
@@ -428,7 +427,6 @@
     <string name="settings_confirm_to_exit">"Xaqiiji inaad ka baxdo"</string>
     <string name="settings_open_navigation_drawer">"Fur khaanada dhexsocodka"</string>
     <string name="settings_category_comment_title">"Faallo"</string>
-    <string name="settings_show_top_level_comments_first_title">"Muuji Faallooyinka Heerka Sare Marka hore"</string>
     <string name="settings_show_comment_divider_title">"Show Qaybiyaha Faallada"</string>
     <string name="settings_show_comment_top_padding_title">"Muuji Faallooyinka Sare"</string>
     <string name="settings_show_comment_top_padding_summary">"Kordhi suufka ka sarreeya magaca isticmaalaha iyo inta u dhaxaysa madaxa iyo jidhka faallooyinka"</string>
@@ -1541,8 +1539,6 @@
     <string name="content_description_download">"Daji"</string>
     <string name="content_description_share">"La wadaag"</string>
     <string name="content_description_set_as_wallpaper">"U dhig sida gidaarka"</string>
-    <string name="content_description_rotate_right">"U rog 90 darajo saacada dhinac"</string>
-    <string name="content_description_rotate_left">"U rog 90 darajo ka soo horjeeda saacada"</string>
     <string name="content_description_previous_result">"U gudub natiijadii hore"</string>
     <string name="content_description_next_result">"U gudub natiijada xigta"</string>
     <string name="content_description_close_search_panel">"Xidh guddiga raadinta"</string>

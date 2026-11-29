@@ -419,7 +419,6 @@
     <string name="settigns_video_title">"视频"</string>
     <string name="settings_video_autoplay_title">"自动播放视频"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"同时自动播放限制"</string>
-    <string name="settings_mute_autoplaying_videos_title">"静音自动播放的视频"</string>
     <string name="settings_autoplay_nsfw_videos_title">"自动播放 NSFW 视频"</string>
     <string name="settings_autoplay_comment_gif_title">"评论中的 自动播放 GIF"</string>
     <string name="settings_autoplay_comment_gif_summary">"关闭时，注释中的 GIF 显示静止帧；点击即可观看动画"</string>
@@ -438,7 +437,6 @@
     <string name="settings_confirm_to_exit">"确认退出"</string>
     <string name="settings_open_navigation_drawer">"打开导航抽屉"</string>
     <string name="settings_category_comment_title">"评论"</string>
-    <string name="settings_show_top_level_comments_first_title">"优先显示顶层评论"</string>
     <string name="settings_show_comment_divider_title">"显示评论分隔线"</string>
     <string name="settings_show_comment_top_padding_title">"显示评论 顶部填充"</string>
     <string name="settings_show_comment_top_padding_summary">"增加用户名上方以及标题和评论正文之间的填充"</string>
@@ -1558,8 +1556,6 @@ Reddit 视频分辨率较低。
     <string name="content_description_download">"下载"</string>
     <string name="content_description_share">"分享"</string>
     <string name="content_description_set_as_wallpaper">"设为壁纸"</string>
-    <string name="content_description_rotate_right">"顺时针旋转90度"</string>
-    <string name="content_description_rotate_left">"逆时针旋转90度"</string>
     <string name="content_description_previous_result">"转到上一个结果"</string>
     <string name="content_description_next_result">"转到下一个结果"</string>
     <string name="content_description_close_search_panel">"关闭搜索面板"</string>

@@ -412,7 +412,6 @@ Naciśnij, aby spróbować ponownie."</string>
     <string name="settigns_video_title">"Wideo"</string>
     <string name="settings_video_autoplay_title">"Autoodtwarzanie filmów"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limit jednoczesnej gry automatycznej"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Wycisz autoodtwarzane filmy"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Automatyczne odtwarzanie NSFW Filmy"</string>
     <string name="settings_autoplay_comment_gif_title">"Automatyczne odtwarzanie GIF-ów w komentarzach"</string>
     <string name="settings_autoplay_comment_gif_summary">"Gdy opcja jest wyłączona, GIF-y w komentarzach pokazują nieruchomą klatkę; dotknij, aby wyświetlić je animowane"</string>
@@ -431,7 +430,6 @@ Naciśnij, aby spróbować ponownie."</string>
     <string name="settings_confirm_to_exit">"Potwierdź aby wyjść"</string>
     <string name="settings_open_navigation_drawer">"Otwórz pasek nawigacji"</string>
     <string name="settings_category_comment_title">"Komentarz"</string>
-    <string name="settings_show_top_level_comments_first_title">"Pokazuj topowe komentarze jako pierwsze"</string>
     <string name="settings_show_comment_divider_title">"Pokaż rozdzielacz komentarzy"</string>
     <string name="settings_show_comment_top_padding_title">"Pokaż komentarz Górne wypełnienie"</string>
     <string name="settings_show_comment_top_padding_summary">"Zwiększ dopełnienie nad nazwą użytkownika oraz pomiędzy nagłówkiem a treścią komentarza"</string>
@@ -1559,8 +1557,6 @@ Nie jest chora ani nic, ale na pewno może stać się lepsza."</string>
     <string name="content_description_download">"Pobierz"</string>
     <string name="content_description_share">"Udostępnij"</string>
     <string name="content_description_set_as_wallpaper">"Ustaw jako tapetę"</string>
-    <string name="content_description_rotate_right">"Obróć o 90 stopni w prawo"</string>
-    <string name="content_description_rotate_left">"Obróć o 90 stopni w lewo"</string>
     <string name="content_description_previous_result">"Przejdź do poprzedniego wyniku"</string>
     <string name="content_description_next_result">"Przejdź do następnego wyniku"</string>
     <string name="content_description_close_search_panel">"Zamknij panel wyszukiwania"</string>

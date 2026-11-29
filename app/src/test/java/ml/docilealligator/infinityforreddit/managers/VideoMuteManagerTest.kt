@@ -13,7 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The ranking of the mute settings: a remembered tap first, then Mute Videos or Mute Autoplaying as the start. */
+/** The ranking of the mute settings: a remembered tap first, then Mute Videos as the start. */
 @RunWith(RobolectricTestRunner::class)
 class VideoMuteManagerTest {
 
@@ -31,35 +31,37 @@ class VideoMuteManagerTest {
     private fun set(key: String, value: Boolean) = prefs.edit().putBoolean(key, value).commit()
 
     @Test
-    fun `autoplay starts muted by default and follows its setting`() {
+    fun `videos start muted by default and follow the setting`() {
         assertTrue(manager.startsMuted())
-        set(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, false)
+        set(SharedPreferencesUtils.MUTE_VIDEOS, false)
         assertFalse(manager.startsMuted())
     }
 
     @Test
-    fun `Mute Videos starts autoplay muted whatever Mute Autoplaying says`() {
-        set(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, false)
-        set(SharedPreferencesUtils.MUTE_VIDEO, true)
+    fun `the old full-screen mute switch carries over once`() {
+        set(SharedPreferencesUtils.MUTE_VIDEOS, false)
+        set(SharedPreferencesUtils.LEGACY_MUTE_FULLSCREEN_VIDEOS, true)
         assertTrue(manager.startsMuted())
+        assertFalse(prefs.contains(SharedPreferencesUtils.LEGACY_MUTE_FULLSCREEN_VIDEOS))
+        set(SharedPreferencesUtils.MUTE_VIDEOS, false)
+        assertFalse(manager.startsMuted())
     }
 
     @Test
-    fun `a remembered unmute beats Mute Videos and Mute Autoplaying`() {
-        set(SharedPreferencesUtils.MUTE_VIDEO, true)
-        set(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true)
+    fun `a remembered unmute beats Mute Videos`() {
+        set(SharedPreferencesUtils.MUTE_VIDEOS, true)
         manager.rememberMuteOption = true
-        assertTrue("before any tap the settings decide", manager.startsMuted())
+        assertTrue("before any tap the setting decides", manager.startsMuted())
         manager.isMuted = false
         assertFalse("returning to a video keeps what the reader chose", manager.startsMuted())
     }
 
     @Test
-    fun `a remembered choice replaces the Mute Autoplaying setting without rewriting it`() {
+    fun `a remembered choice replaces the setting without rewriting it`() {
         manager.rememberMuteOption = true
         manager.isMuted = false
         assertFalse(manager.startsMuted())
-        assertTrue(prefs.getBoolean(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true))
+        assertTrue(prefs.getBoolean(SharedPreferencesUtils.MUTE_VIDEOS, true))
     }
 
     @Test

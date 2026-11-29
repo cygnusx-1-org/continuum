@@ -8,7 +8,6 @@ import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPre
 import ml.docilealligator.infinityforreddit.events.ChangeEnableSwipeActionSwitchEvent
 import ml.docilealligator.infinityforreddit.events.ChangeSwipeActionLevelsEvent
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
-import ml.docilealligator.infinityforreddit.utils.SwipeActionPreferences
 import org.greenrobot.eventbus.EventBus
 
 /**
@@ -27,11 +26,6 @@ class PostSwipeActionPreferenceFragment : CustomFontPreferenceFragmentCompat() {
 
         findPreference<SwitchPreference>(SharedPreferencesUtils.ENABLE_SWIPE_ACTION)
             ?.setOnPreferenceChangeListener { _, newValue ->
-                if (newValue == true) {
-                    // Not getPreferenceManager().getSharedPreferences(): that is null once a
-                    // screen is on a PreferenceDataStore, and this key is per-account.
-                    SwipeActionPreferences.turnOffSwipeBetweenPosts(mActivity.defaultSharedPreferences)
-                }
                 EventBus.getDefault().post(ChangeEnableSwipeActionSwitchEvent(newValue as Boolean))
                 true
             }

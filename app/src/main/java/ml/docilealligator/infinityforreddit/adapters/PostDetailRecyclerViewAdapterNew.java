@@ -45,6 +45,7 @@ import androidx.media3.ui.TrackSelectionDialogBuilder;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 import com.bumptech.glide.RequestBuilder;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.load.DataSource;
@@ -97,6 +98,8 @@ import ml.docilealligator.infinityforreddit.comment.Comment;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.customviews.AspectRatioGifImageView;
 import ml.docilealligator.infinityforreddit.customviews.LinearLayoutManagerBugFixed;
+import ml.docilealligator.infinityforreddit.customviews.MaxHeightSquareFrameLayout;
+import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.customviews.RebindInPlaceItemAnimator;
 import ml.docilealligator.infinityforreddit.customviews.SwipeLockInterface;
 import ml.docilealligator.infinityforreddit.customviews.SwipeLockLinearLayoutManager;
@@ -139,6 +142,7 @@ import ml.docilealligator.infinityforreddit.user.UserMarks;
 import ml.docilealligator.infinityforreddit.user.UserTags;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.ImageHostUtils;
+import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SavedPostCacheNotifier;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.ShortClipHostUtils;
@@ -1794,6 +1798,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                             + "-" + post.getId() + ".jpg");
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_POST_TITLE_KEY, post.getTitle());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_POST_ID_KEY, post.getId());
+                    intent.putExtra(ViewImageOrGifActivity.EXTRA_COMMENTS_POST_ID_KEY, post.getId());
+                    intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, post.getSubredditName());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, post.isNSFW());
                     mActivity.startActivity(intent);
@@ -1818,6 +1824,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_GIF_URL_KEY, post.getVideoUrl());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_POST_TITLE_KEY, post.getTitle());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_POST_ID_KEY, post.getId());
+                    intent.putExtra(ViewImageOrGifActivity.EXTRA_COMMENTS_POST_ID_KEY, post.getId());
+                    intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, post.getSubredditName());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, post.isNSFW());
                     mActivity.startActivity(intent);
@@ -1843,8 +1851,27 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                 }
                 Intent intent = new Intent(mActivity, ViewRedditGalleryActivity.class);
                 intent.putExtra(ViewRedditGalleryActivity.EXTRA_POST, post);
+                intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                 intent.putExtra(ViewRedditGalleryActivity.EXTRA_GALLERY_ITEM_INDEX, galleryItemIndex);
                 mActivity.startActivity(intent);
+            }
+        }
+    }
+
+    /**
+     * Brings the header video, if one is set up, in line with the remembered mute choice, which the
+     * full-screen player's button may have changed.
+     */
+    @OptIn(markerClass = UnstableApi.class)
+    public void followRememberedMute(RecyclerView recyclerView) {
+        Boolean mute = mVideoMuteManager.getMasterMutingOption();
+        if (mute == null) {
+            return;
+        }
+        for (int i = 0; i < recyclerView.getChildCount(); i++) {
+            RecyclerView.ViewHolder holder = recyclerView.getChildViewHolder(recyclerView.getChildAt(i));
+            if (holder instanceof PostDetailBaseVideoAutoplayViewHolder) {
+                ((PostDetailBaseVideoAutoplayViewHolder) holder).applyMute(mute);
             }
         }
     }
@@ -2675,6 +2702,7 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
         commentMedia.setPostType(Post.GALLERY_TYPE);
         Intent intent = new Intent(mActivity, ViewRedditGalleryActivity.class);
         intent.putExtra(ViewRedditGalleryActivity.EXTRA_POST, commentMedia);
+        intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
         mActivity.startActivity(intent);
     }
 
@@ -2845,6 +2873,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
             });
 
             previewImageView.setOnClickListener(view -> fullscreenButton.performClick());
+            ((MaxHeightSquareFrameLayout) aspectRatioFrameLayout.getParent())
+                    .setOnDoubleTap(fullscreenButton::performClick);
             playerView.setOnClickListener(view -> {
                 if (mEasierToWatchInFullScreen && playerView.isControllerFullyVisible()) {
                     fullscreenButton.performClick();
@@ -2889,6 +2919,15 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
 
         void resetVolume() {
             volume = 0f;
+        }
+
+        void applyMute(boolean mute) {
+            manuallyMuted = mute;
+            setVolume(mute ? 0f : 1f);
+            if (muteButton.getVisibility() == View.VISIBLE) {
+                muteButton.setImageDrawable(AppCompatResources.getDrawable(mActivity,
+                        mute ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp));
+            }
         }
 
         private void savePlaybackInfo(int order, @Nullable PlaybackInfo playbackInfo) {
@@ -2947,6 +2986,10 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                                 Player.EVENT_PLAYBACK_STATE_CHANGED,
                                 Player.EVENT_PLAYBACK_SUPPRESSION_REASON_CHANGED)) {
                             playPauseButton.setImageDrawable(Util.shouldShowPlayButton(player) ? playDrawable : pauseDrawable);
+                            // The screen stays on for as long as the clip is running.
+                            playerView.setKeepScreenOn(player.getPlayWhenReady()
+                                    && (player.getPlaybackState() == Player.STATE_READY
+                                    || player.getPlaybackState() == Player.STATE_BUFFERING));
                         }
                     }
 
@@ -3113,6 +3156,7 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                 helper.release();
                 helper = null;
             }
+            playerView.setKeepScreenOn(false);
             container = null;
             // Nothing is painting the row any more, so the next bind has to put the still back up.
             hasRenderedFirstFrame = false;
@@ -3562,6 +3606,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                 private final int minTouchSlop = ViewConfiguration.get(mActivity).getScaledTouchSlop();
                 private final int longClickThreshold = ViewConfiguration.getLongPressTimeout();
                 private boolean longPressed;
+                private boolean downAtStart;
+                private boolean downAtEnd;
 
                 @Override
                 public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
@@ -3572,6 +3618,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                             downY = e.getRawY();
                             downTime = System.currentTimeMillis();
                             galleryTouchedByUser = true;
+                            downAtStart = !rv.canScrollHorizontally(-1);
+                            downAtEnd = !rv.canScrollHorizontally(1);
 
                             if (mActivity.mSliderPanel != null) {
                                 mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(true);
@@ -3618,6 +3666,8 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                                 }
                             }
 
+                            float travelX = e.getRawX() - downX;
+                            float travelY = e.getRawY() - downY;
                             downX = 0;
                             downY = 0;
                             dragged = false;
@@ -3629,11 +3679,24 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
 
                             if (mActivity.mViewPager2 != null) {
                                 mActivity.mViewPager2.setUserInputEnabled(true);
+                                if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                                    swipePastGalleryEnd(mActivity.mViewPager2, travelX, travelY);
+                                }
                             }
                             mActivity.unlockSwipeRightToGoBack();
                             break;
                     }
                     return false;
+                }
+
+                private void swipePastGalleryEnd(ViewPager2 pager, float dx, float dy) {
+                    MediaSwipeDetector.Direction direction = MediaSwipeDetector.directionOf(
+                            dx, dy, Utils.convertDpToPixel(80, mActivity));
+                    if (direction == MediaSwipeDetector.Direction.RIGHT && downAtStart) {
+                        pager.setCurrentItem(pager.getCurrentItem() - 1, true);
+                    } else if (direction == MediaSwipeDetector.Direction.LEFT && downAtEnd) {
+                        pager.setCurrentItem(pager.getCurrentItem() + 1, true);
+                    }
                 }
 
                 @Override

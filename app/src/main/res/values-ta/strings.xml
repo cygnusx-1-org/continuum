@@ -416,7 +416,6 @@
     <string name="settigns_video_title">"காணொளி"</string>
     <string name="settings_video_autoplay_title">"கானொளி தானியக்கம்"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"ஒரே நேரத்தில் தன்னியக்க வரம்பு"</string>
-    <string name="settings_mute_autoplaying_videos_title">"தானியங்கும் கானொளிகளை ஒலியடக்கு"</string>
     <string name="settings_autoplay_nsfw_videos_title">"ஆட்டோபிளே NSFW வீடியோக்கள்"</string>
     <string name="settings_autoplay_comment_gif_title">"கருத்துகளில் தானியங்கு GIFகள்"</string>
     <string name="settings_autoplay_comment_gif_summary">"முடக்கத்தில் இருக்கும்போது, கருத்துகளில் GIFகள் நிலையான சட்டத்தைக் காட்டுகின்றன; அவற்றை அனிமேஷன் செய்ய தட்டவும்"</string>
@@ -435,7 +434,6 @@
     <string name="settings_confirm_to_exit">"வெளியேற உறுதிசெய்"</string>
     <string name="settings_open_navigation_drawer">"வழிசெலுத்தல் அலமாரியைத் திற"</string>
     <string name="settings_category_comment_title">"கருத்து"</string>
-    <string name="settings_show_top_level_comments_first_title">"உயர்மட்ட கருத்துகளை முதலில் காட்டு"</string>
     <string name="settings_show_comment_divider_title">"கருத்து வகுப்பானைக் காட்டு"</string>
     <string name="settings_show_comment_top_padding_title">"கருத்துரை மேல் திணிப்பு காட்டு"</string>
     <string name="settings_show_comment_top_padding_summary">"பயனர்பெயருக்கு மேல் மற்றும் தலைப்பு மற்றும் கருத்து பகுதிக்கு இடையில் திணிப்பை அதிகரிக்கவும்"</string>
@@ -1548,8 +1546,6 @@
     <string name="content_description_download">"பதிவிறக்கு"</string>
     <string name="content_description_share">"பகிர்"</string>
     <string name="content_description_set_as_wallpaper">"சுவரொட்டியாக அமை"</string>
-    <string name="content_description_rotate_right">"90 டிகிரி கடிகார திசையில் சுழற்று"</string>
-    <string name="content_description_rotate_left">"எதிரெதிர் திசையில் 90 டிகிரி சுழற்று"</string>
     <string name="content_description_previous_result">"முந்தைய முடிவுக்கு செல்க"</string>
     <string name="content_description_next_result">"அடுத்த முடிவுக்கு செல்க"</string>
     <string name="content_description_close_search_panel">"தேடல் பேனலை மூடு"</string>

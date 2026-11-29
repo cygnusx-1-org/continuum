@@ -4,7 +4,6 @@
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="enable_swipe_action"
-        app:summary="@string/settings_enable_swipe_actions_turns_off_swipe_between_posts_summary"
         app:title="@string/settings_enable_post_swipe_actions_title" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory

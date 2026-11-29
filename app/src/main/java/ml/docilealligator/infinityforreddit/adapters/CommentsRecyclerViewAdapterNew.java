@@ -146,6 +146,7 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
     private final int mDividerType;
     private final boolean mShowAbsoluteNumberOfVotes;
     private final boolean mFullyCollapseComment;
+    private final boolean mShowOnlyParentComments;
     private final boolean mShowOnlyOneCommentLevelIndicator;
     private final boolean mShowAuthorAvatar;
     private final boolean mDisableProfileAvatarAnimation;
@@ -393,6 +394,7 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
         mDividerType = SharedPreferencesUtils.getInt(sharedPreferences, SharedPreferencesUtils.COMMENT_DIVIDER_TYPE, "0");
         mShowAbsoluteNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
         mFullyCollapseComment = sharedPreferences.getBoolean(SharedPreferencesUtils.FULLY_COLLAPSE_COMMENT, false);
+        mShowOnlyParentComments = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_TOP_LEVEL_COMMENTS_FIRST, false);
         mShowOnlyOneCommentLevelIndicator = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ONLY_ONE_COMMENT_LEVEL_INDICATOR, false);
         mShowAuthorAvatar = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_AUTHOR_AVATAR, false);
         mDisableProfileAvatarAnimation = sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_PROFILE_AVATAR_ANIMATION, false);
@@ -1649,7 +1651,7 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
                 });
                 itemView.setOnClickListener(view -> expandComments());
             } else {
-                if (mCommentToolbarHideOnClick) {
+                if (mCommentToolbarHideOnClick || mShowOnlyParentComments) {
                     mMarkwonAdapter.setOnClickListener(view -> {
                         if (view instanceof SpoilerOnClickTextView) {
                             if (((SpoilerOnClickTextView) view).isSpoilerOnClick()) {
@@ -1657,24 +1659,52 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
                                 return;
                             }
                         }
-                        hideToolbar();
+                        onTap();
                     });
-                    View.OnClickListener hideToolbarOnClickListener = view -> hideToolbar();
-                    itemView.setOnClickListener(hideToolbarOnClickListener);
-                    commentTimeTextView.setOnClickListener(hideToolbarOnClickListener);
+                    View.OnClickListener onClickListener = view -> onTap();
+                    itemView.setOnClickListener(onClickListener);
+                    commentTimeTextView.setOnClickListener(onClickListener);
                 }
                 mMarkwonAdapter.setOnLongClickListener(view -> {
                     if (view instanceof TextView) {
                         if (((TextView) view).getSelectionStart() == -1 && ((TextView) view).getSelectionEnd() == -1) {
-                            expandComments();
+                            onLongPress();
                         }
                     }
                     return true;
                 });
                 itemView.setOnLongClickListener(view -> {
-                    expandComments();
+                    onLongPress();
                     return true;
                 });
+            }
+        }
+
+        /**
+         * With only parent comments showing, tapping one shows or hides its replies, and the long
+         * press takes over what a tap does otherwise.
+         */
+        private boolean tapShowsReplies() {
+            if (!mShowOnlyParentComments) {
+                return false;
+            }
+            Comment comment = getItem(getBindingAdapterPosition());
+            return comment != null && comment.getDepth() == 0 && comment.hasReply();
+        }
+
+        private void onTap() {
+            if (tapShowsReplies()) {
+                expandComments();
+            } else if (mCommentToolbarHideOnClick) {
+                hideToolbar();
+            }
+        }
+
+        private void onLongPress() {
+            if (!tapShowsReplies()) {
+                expandComments();
+            } else if (mCommentToolbarHideOnClick) {
+                hideToolbar();
             }
         }
 
