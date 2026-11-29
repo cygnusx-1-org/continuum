@@ -77,9 +77,9 @@ object SwipeActionPreferences {
         SharedPreferencesUtils.getFloat(preferences, SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.3")
 
     /**
-     * Swipe actions and Swipe Between Posts both consume a horizontal swipe on a post, so only one
-     * of them can be on. These are the two halves of that: switching either swipe-action switch on
-     * turns Swipe Between Posts off, and switching Swipe Between Posts on turns both of them off.
+     * Comment swipe actions and Swipe Between Posts both consume a horizontal swipe on the post
+     * screen, so only one of them can be on: switching either on turns the other off. Post swipe
+     * actions work in the feed, where there is nothing for them to clash with.
      */
     @JvmStatic
     fun turnOffSwipeBetweenPosts(preferences: SharedPreferences) {
@@ -87,9 +87,8 @@ object SwipeActionPreferences {
     }
 
     @JvmStatic
-    fun turnOffSwipeActions(preferences: SharedPreferences) {
+    fun turnOffCommentSwipeActions(preferences: SharedPreferences) {
         preferences.edit()
-            .putBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false)
             .putBoolean(SharedPreferencesUtils.ENABLE_COMMENT_SWIPE_ACTION, false)
             .apply()
     }

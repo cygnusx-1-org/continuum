@@ -415,7 +415,6 @@ Druk om opnieuw te proberen."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Video's automatisch afspelen"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Gelijktijdige autoplay-limiet"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Automatisch afspelende video's dempen"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Automatisch afspelen NSFW Video's"</string>
     <string name="settings_autoplay_comment_gif_title">"GIF's automatisch afspelen in reacties"</string>
     <string name="settings_autoplay_comment_gif_summary">"Wanneer uitgeschakeld, tonen GIF's in reacties een stilstaand beeld; tik om ze geanimeerd te bekijken"</string>
@@ -434,7 +433,6 @@ Druk om opnieuw te proberen."</string>
     <string name="settings_confirm_to_exit">"Afsluiten bevestigen"</string>
     <string name="settings_open_navigation_drawer">"Navigatiemenu openen"</string>
     <string name="settings_category_comment_title">"Reactie"</string>
-    <string name="settings_show_top_level_comments_first_title">"Reacties op bovenste niveau eerst tonen"</string>
     <string name="settings_show_comment_divider_title">"Scheidingslijn tonen tussen reacties"</string>
     <string name="settings_show_comment_top_padding_title">"Toon commentaar Bovenste vulling"</string>
     <string name="settings_show_comment_top_padding_summary">"Vergroot de opvulling boven de gebruikersnaam en tussen de koptekst en de commentaartekst"</string>
@@ -1559,8 +1557,6 @@ Ze is niet ziek of zo, maar ze kan zeker beter worden."</string>
     <string name="content_description_download">"Downloaden"</string>
     <string name="content_description_share">"Delen"</string>
     <string name="content_description_set_as_wallpaper">"Instellen als startschermachtergrond"</string>
-    <string name="content_description_rotate_right">"Draai 90 graden met de klok mee"</string>
-    <string name="content_description_rotate_left">"Draai 90 graden tegen de klok in"</string>
     <string name="content_description_previous_result">"Ga naar vorig resultaat"</string>
     <string name="content_description_next_result">"Ga naar het volgende resultaat"</string>
     <string name="content_description_close_search_panel">"Zoekpaneel sluiten"</string>

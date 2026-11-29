@@ -95,6 +95,7 @@ public class ViewPostDetailActivity extends BaseActivity
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
     public static final String EXTRA_POST_FRAGMENT_ID = "EPFI";
     public static final String EXTRA_IS_NSFW_SUBREDDIT = "EINS";
+    public static final String EXTRA_SCROLL_TO_COMMENTS = "ESTC";
     public static final int EDIT_COMMENT_REQUEST_CODE = 3;
     @State
     @Nullable
@@ -183,6 +184,7 @@ public class ViewPostDetailActivity extends BaseActivity
     // comment down by its height -- which reads as a restore that missed by a constant.
     private boolean mAppBarCollapsed;
     private boolean mSwipedToAnotherPost;
+    private boolean mScrollToComments;
     private int mPagerScrollState = ViewPager2.SCROLL_STATE_IDLE;
     private boolean mIsNsfwSubreddit;
     private boolean mHideFab;
@@ -270,7 +272,13 @@ public class ViewPostDetailActivity extends BaseActivity
             });
         }
 
-        boolean swipeBetweenPosts = mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, false);
+        mScrollToComments = savedInstanceState == null
+                && getIntent().getBooleanExtra(EXTRA_SCROLL_TO_COMMENTS, false);
+
+        // Only a post opened from a feed has neighbours to swipe to. Any other keeps the swipe
+        // right to go back.
+        boolean swipeBetweenPosts = mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, true)
+                && getIntent().getLongExtra(EXTRA_POST_FRAGMENT_ID, -1) > 0;
         if (!swipeBetweenPosts) {
             attachSliderPanelIfApplicable();
             binding.viewPager2ViewPostDetailActivity.setUserInputEnabled(false);
@@ -1047,6 +1055,11 @@ public class ViewPostDetailActivity extends BaseActivity
             if (resumeCommentState != null) {
                 bundle.putAll(resumeCommentState);
                 resumeCommentState = null;
+            }
+            // Only for the post that was opened, and only the first time its page is built.
+            if (mScrollToComments && (posts == null || position == mPostListPosition)) {
+                bundle.putBoolean(ViewPostDetailFragmentNew.EXTRA_SCROLL_TO_COMMENTS, true);
+                mScrollToComments = false;
             }
             fragment.setArguments(bundle);
             return fragment;

@@ -66,6 +66,7 @@ import ml.docilealligator.infinityforreddit.databinding.FragmentViewRedditGaller
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
+import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -255,8 +256,8 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         binding.wallpaperImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
             setWallpaper();
         });
-        binding.rotateLeftImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> rotateLeft());
-        binding.rotateRightImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> rotateRight());
+        RotateButton.bind(binding.rotateImageViewViewRedditGalleryImageOrGifFragment,
+                this::rotateRight, this::rotateLeft);
         binding.downloadAllImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(
                 view -> activity.downloadAllGalleryMedia());
 

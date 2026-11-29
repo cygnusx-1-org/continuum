@@ -418,7 +418,6 @@
     <string name="settigns_video_title">"動画"</string>
     <string name="settings_video_autoplay_title">"動画を自動再生"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"同時自動再生制限"</string>
-    <string name="settings_mute_autoplaying_videos_title">"自動再生の動画をミュート"</string>
     <string name="settings_autoplay_nsfw_videos_title">"自動再生 NSFW ビデオ"</string>
     <string name="settings_autoplay_comment_gif_title">"コメント内の GIF を自動再生する"</string>
     <string name="settings_autoplay_comment_gif_summary">"オフの場合、コメント内の GIF には静止フレームが表示されます。タップするとアニメーションが表示されます"</string>
@@ -437,7 +436,6 @@
     <string name="settings_confirm_to_exit">"アプリの終了確認を表示"</string>
     <string name="settings_open_navigation_drawer">"ナビゲーションドロワーを開く"</string>
     <string name="settings_category_comment_title">"コメント"</string>
-    <string name="settings_show_top_level_comments_first_title">"最上位コメントを先に表示"</string>
     <string name="settings_show_comment_divider_title">"コメントの分割線を表示"</string>
     <string name="settings_show_comment_top_padding_title">"コメントの上部パディングを表示"</string>
     <string name="settings_show_comment_top_padding_summary">"ユーザー名の上、ヘッダーとコメント本文の間のパディングを増やします"</string>
@@ -1556,8 +1554,6 @@ https://play.google.com/store/"</string>
     <string name="content_description_download">"ダウンロード"</string>
     <string name="content_description_share">"共有"</string>
     <string name="content_description_set_as_wallpaper">"壁紙に設定"</string>
-    <string name="content_description_rotate_right">"時計回りに 90 度回転"</string>
-    <string name="content_description_rotate_left">"反時計回りに 90 度回転"</string>
     <string name="content_description_previous_result">"前の結果に移動"</string>
     <string name="content_description_next_result">"次の結果に移動"</string>
     <string name="content_description_close_search_panel">"検索パネルを閉じる"</string>

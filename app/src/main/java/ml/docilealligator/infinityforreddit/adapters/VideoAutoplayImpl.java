@@ -190,6 +190,7 @@ public abstract class VideoAutoplayImpl implements ToroPlayer {
         });
 
         previewImageView.setOnClickListener(view -> fullscreenButton.performClick());
+        previewFrameLayout.setOnDoubleTap(fullscreenButton::performClick);
 
         videoPlayer.setOnClickListener(view -> {
             if (host.easierToWatchInFullScreen() && videoPlayer.isControllerFullyVisible()) {
@@ -440,6 +441,10 @@ public abstract class VideoAutoplayImpl implements ToroPlayer {
                             Player.EVENT_PLAYBACK_STATE_CHANGED,
                             Player.EVENT_PLAYBACK_SUPPRESSION_REASON_CHANGED)) {
                         playPauseButton.setImageDrawable(Util.shouldShowPlayButton(player) ? playDrawable : pauseDrawable);
+                        // The screen stays on for as long as the clip is running.
+                        previewFrameLayout.setKeepScreenOn(player.getPlayWhenReady()
+                                && (player.getPlaybackState() == Player.STATE_READY
+                                || player.getPlaybackState() == Player.STATE_BUFFERING));
                     }
                     if (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)
                             && player.getPlaybackState() == Player.STATE_ENDED) {
@@ -641,6 +646,7 @@ public abstract class VideoAutoplayImpl implements ToroPlayer {
             helper = null;
         }
         initializedUri = null;
+        previewFrameLayout.setKeepScreenOn(false);
         // Show the preview image again when player is released
         if (previewImageView != null) {
             previewImageView.setVisibility(View.VISIBLE);

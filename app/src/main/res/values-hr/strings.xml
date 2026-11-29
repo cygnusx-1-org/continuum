@@ -410,7 +410,6 @@
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Automatsko pokretanje videozapisa"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Ograničenje simultane automatske reprodukcije"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Automatski pokrenuti videozapisi bez zvuka"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Automatska reprodukcija NSFW Videozapisi"</string>
     <string name="settings_autoplay_comment_gif_title">"Automatska reprodukcija GIF-ova u komentarima"</string>
     <string name="settings_autoplay_comment_gif_summary">"Kada je isključeno, GIF-ovi u komentarima prikazuju nepomični kadar; dodirni da biste ih vidjeli animirane"</string>
@@ -429,7 +428,6 @@
     <string name="settings_confirm_to_exit">"Potvrdi izlaz"</string>
     <string name="settings_open_navigation_drawer">"Otvor navigacijsku ladicu"</string>
     <string name="settings_category_comment_title">"Komentar"</string>
-    <string name="settings_show_top_level_comments_first_title">"Prvo prikaži vrhunske komentare"</string>
     <string name="settings_show_comment_divider_title">"Prikaži razdjelnik između komentara"</string>
     <string name="settings_show_comment_top_padding_title">"Prikaži komentar Gornja podstava"</string>
     <string name="settings_show_comment_top_padding_summary">"Povećaj udaljenost iznad korisničkog imena i između zaglavlja i tijela komentara"</string>
@@ -1547,8 +1545,6 @@ Baziraj na Indigo Amoled temi"</string>
     <string name="content_description_download">"Preuzmi"</string>
     <string name="content_description_share">"Podijeli"</string>
     <string name="content_description_set_as_wallpaper">"Postavi kao pozadinu zaslona"</string>
-    <string name="content_description_rotate_right">"Rotiraj 90 stupnjeva u smjeru kazaljke na satu"</string>
-    <string name="content_description_rotate_left">"Rotiraj za 90 stupnjeva suprotno od kazaljke na satu"</string>
     <string name="content_description_previous_result">"Idi na prethodni rezultat"</string>
     <string name="content_description_next_result">"Idi na sljedeći rezultat"</string>
     <string name="content_description_close_search_panel">"Zatvori ploču za pretraživanje"</string>

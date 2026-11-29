@@ -483,7 +483,6 @@
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Video Autoplay</string>
     <string name="settings_simultaneous_autoplay_limit_title">Simultaneous Autoplay Limit</string>
-    <string name="settings_mute_autoplaying_videos_title">Mute Autoplaying Videos</string>
     <string name="settings_autoplay_nsfw_videos_title">Autoplay NSFW Videos</string>
     <string name="settings_autoplay_comment_gif_title">Autoplay GIFs in Comments</string>
     <string name="settings_autoplay_comment_gif_summary">When off, GIFs in comments show a still frame; tap to view them animated</string>
@@ -502,7 +501,8 @@
     <string name="settings_confirm_to_exit">Confirm to Exit</string>
     <string name="settings_open_navigation_drawer">Open Navigation Drawer</string>
     <string name="settings_category_comment_title">Comment</string>
-    <string name="settings_show_top_level_comments_first_title">Show Top-level Comments First</string>
+    <string name="settings_show_only_parent_comments_title">Show Only Parent Comments</string>
+    <string name="settings_show_only_parent_comments_summary">Replies stay hidden until you tap their parent comment. Applies the next time a post is opened</string>
     <string name="settings_show_comment_divider_title">Show Comment Divider</string>
     <string name="settings_show_comment_top_padding_title">Show Comment Top Padding</string>
     <string name="settings_show_comment_top_padding_summary">Increase padding above the username and between the header and comment body</string>
@@ -692,7 +692,7 @@
     <string name="settings_enable_post_swipe_actions_title">Enable Post Swipe Actions</string>
     <string name="settings_enable_comment_swipe_actions_title">Enable Comment Swipe Actions</string>
     <string name="settings_enable_swipe_actions_turns_off_swipe_between_posts_summary">Turns off Swipe Between Posts, which needs the same horizontal swipe.</string>
-    <string name="settings_swipe_between_posts_turns_off_swipe_actions_summary">Turns off post and comment swipe actions, which need the same horizontal swipe.</string>
+    <string name="settings_swipe_between_posts_turns_off_swipe_actions_summary">Turns off comment swipe actions, which need the same horizontal swipe.</string>
     <string name="settings_swipe_actions_left_side">Left Side</string>
     <string name="settings_swipe_actions_right_side">Right Side</string>
     <string name="settings_swipe_actions_first_title">First Action</string>
@@ -1859,8 +1859,8 @@
     <string name="reverse_image_search_both">Both</string>
     <string name="reverse_image_search_failed">Could not open the reverse image search</string>
     <string name="content_description_set_as_wallpaper">Set as wallpaper</string>
-    <string name="content_description_rotate_right">Rotate 90 degrees clockwise</string>
-    <string name="content_description_rotate_left">Rotate 90 degrees counter-clockwise</string>
+    <string name="content_description_rotate">Rotate 90 degrees clockwise. Hold to rotate counter-clockwise</string>
+    <string name="rotate_long_press_hint">Hold to rotate the other way</string>
     <string name="content_description_previous_result">Go to previous result</string>
     <string name="content_description_next_result">Go to next result</string>
     <string name="content_description_close_search_panel">Close search panel</string>

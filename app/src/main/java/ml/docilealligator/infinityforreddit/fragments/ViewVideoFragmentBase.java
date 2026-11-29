@@ -54,11 +54,13 @@ import com.google.android.material.button.MaterialButton;
 import com.google.common.collect.ImmutableList;
 import javax.inject.Inject;
 import javax.inject.Named;
+import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.AppComponent;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PlaybackSpeedBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
+import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
@@ -94,6 +96,8 @@ public abstract class ViewVideoFragmentBase extends Fragment {
     @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
+    @Inject
+    VideoMuteManager mVideoMuteManager;
     @UnstableApi
     @Inject
     SimpleCache mSimpleCache;
@@ -224,8 +228,7 @@ public abstract class ViewVideoFragmentBase extends Fragment {
 
         binding.getShareButton().setOnClickListener(view -> shareVideo());
 
-        binding.getRotateLeftButton().setOnClickListener(view -> rotateLeft());
-        binding.getRotateRightButton().setOnClickListener(view -> rotateRight());
+        RotateButton.bind(binding.getRotateButton(), this::rotateRight, this::rotateLeft);
         setUpDownloadAll(binding.getDownloadAllButton());
 
         viewGalleryViewModel = new ViewModelProvider(requireActivity()).get(ViewGalleryViewModel.class);
@@ -401,8 +404,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         }
         wasPlaying = true;
 
-        boolean muteVideo = mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false);
-
         if (savedInstanceState != null) {
             long position = savedInstanceState.getLong(POSITION_STATE);
             if (position > 0) {
@@ -416,7 +417,7 @@ public abstract class ViewVideoFragmentBase extends Fragment {
                 player.setVolume(1f);
                 binding.getMuteButton().setIconResource(R.drawable.ic_unmute_24dp);
             }
-        } else if (muteVideo) {
+        } else if (mVideoMuteManager.startsMuted()) {
             isMute = true;
             player.setVolume(0f);
             binding.getMuteButton().setIconResource(R.drawable.ic_mute_24dp);
@@ -464,6 +465,7 @@ public abstract class ViewVideoFragmentBase extends Fragment {
                                     player.setVolume(0f);
                                     binding.getMuteButton().setIconResource(R.drawable.ic_mute_24dp);
                                 }
+                                mVideoMuteManager.setMuted(isMute);
                             });
                             break;
                         }
@@ -488,6 +490,13 @@ public abstract class ViewVideoFragmentBase extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        // A neighbouring page was set up before the reader tapped mute on another one.
+        Boolean remembered = mVideoMuteManager.getMasterMutingOption();
+        if (remembered != null) {
+            isMute = remembered;
+            player.setVolume(isMute ? 0f : 1f);
+            binding.getMuteButton().setIconResource(isMute ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp);
+        }
         if (wasPlaying) {
             player.setPlayWhenReady(true);
         }

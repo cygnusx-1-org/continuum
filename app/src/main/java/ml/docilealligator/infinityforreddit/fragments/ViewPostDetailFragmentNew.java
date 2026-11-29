@@ -99,6 +99,7 @@ import ml.docilealligator.infinityforreddit.events.ChangeVibrateWhenActionTrigge
 import ml.docilealligator.infinityforreddit.events.FlairSelectedEvent;
 import ml.docilealligator.infinityforreddit.events.PostUpdateEventToPostDetailFragment;
 import ml.docilealligator.infinityforreddit.events.PostUpdateEventToPostList;
+import ml.docilealligator.infinityforreddit.events.ScrollToCommentsEvent;
 import ml.docilealligator.infinityforreddit.events.UserTagChangedEvent;
 import ml.docilealligator.infinityforreddit.extensions.ConcatAdapterKt;
 import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
@@ -135,6 +136,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
     public static final String EXTRA_POST_ID = "EPI";
     public static final String EXTRA_SINGLE_COMMENT_ID = "ESCI";
     public static final String EXTRA_CONTEXT_NUMBER = "ECN";
+    public static final String EXTRA_SCROLL_TO_COMMENTS = "ESTC";
     public static final String EXTRA_MESSAGE_FULLNAME = "EMF";
     public static final String EXTRA_POST_LIST_POSITION = "EPLP";
     // Resume where I left off: where in the thread the user was, and which threads they had
@@ -306,6 +308,8 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
     @Nullable
     private ArrayList<String> resumeCollapsed;
     private boolean resumeScrollPending;
+    // Asked to show the first comment, and still waiting for there to be one.
+    private boolean scrollToCommentsPending;
     private int resumeCollapsePasses;
     /**
      * A ceiling on the collapse-and-re-read cycle below, so a tree that never settles -- a fullname
@@ -375,6 +379,8 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         Bridge.restoreInstanceState(this, savedInstanceState);
 
         EventBus.getDefault().register(this);
+        scrollToCommentsPending = savedInstanceState == null && getArguments() != null
+                && getArguments().getBoolean(EXTRA_SCROLL_TO_COMMENTS, false);
 
         applyTheme();
 
@@ -790,7 +796,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
 
             comments = dataState.getComments();
             children = dataState.getChildren();
-            mCommentsAdapter.submitList(comments);
+            mCommentsAdapter.submitList(comments, this::scrollToFirstCommentIfPending);
             mCommentsStatusAdapter.setEmptyComments(comments == null || comments.isEmpty());
             mCommentsStatusAdapter.notifyIfStateChanged();
 
@@ -1592,6 +1598,36 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         viewPostDetailFragmentViewModel.fetchCommentsWithSortType(sortType.getType(), false);
     }
 
+    private void scrollToFirstCommentIfPending() {
+        if (!scrollToCommentsPending || getView() == null) {
+            return;
+        }
+        // Posted so that the rows just submitted have been laid out.
+        binding.postDetailRecyclerViewViewPostDetailFragment.post(() -> {
+            if (!scrollToCommentsPending || getView() == null || mCommentsAdapter == null
+                    || mConcatAdapter == null || mCommentsAdapter.getCurrentList().isEmpty()) {
+                return;
+            }
+            scrollToCommentsPending = false;
+            // Side by side, the comments have a list of their own that starts at the first one.
+            RecyclerView recyclerView = mCommentsRecyclerView == null
+                    ? binding.postDetailRecyclerViewViewPostDetailFragment : mCommentsRecyclerView;
+            LinearLayoutManagerBugFixed layoutManager = (LinearLayoutManagerBugFixed) recyclerView.getLayoutManager();
+            int position = ConcatAdapterKt.getAbsolutePosition(mConcatAdapter, mCommentsAdapter, 0);
+            if (layoutManager != null && position >= 0) {
+                jumpToPosition(recyclerView, layoutManager, position, 0);
+            }
+        });
+    }
+
+    @Subscribe
+    public void onScrollToCommentsEvent(ScrollToCommentsEvent event) {
+        if (mPost != null && mPost.getId().equals(event.postId)) {
+            scrollToCommentsPending = true;
+            scrollToFirstCommentIfPending();
+        }
+    }
+
     public void goToTop() {
         ((LinearLayoutManagerBugFixed) Objects.requireNonNull(binding.postDetailRecyclerViewViewPostDetailFragment.getLayoutManager())).scrollToPositionWithOffset(0, 0);
         if (mCommentsRecyclerView != null) {
@@ -1931,6 +1967,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         super.onResume();
         if (mPostAdapter != null) {
             mPostAdapter.setCanStartActivity(true);
+            mPostAdapter.followRememberedMute(binding.postDetailRecyclerViewViewPostDetailFragment);
         }
         if (mCommentsAdapter != null) {
             mCommentsAdapter.setCanStartActivity(true);

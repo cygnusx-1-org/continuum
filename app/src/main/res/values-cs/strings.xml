@@ -419,7 +419,6 @@
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Automatické přehrávání videí"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limit simultánního automatického přehrávání"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Ztlumit automaticky přehrávaná videa"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Automatické přehrávání NSFW videí"</string>
     <string name="settings_autoplay_comment_gif_title">"Automatické přehrávání GIFů v komentářích"</string>
     <string name="settings_autoplay_comment_gif_summary">"Když je vypnuto, GIF v komentářích zobrazují statický snímek; klepnutím je zobrazíš animované"</string>
@@ -438,7 +437,6 @@
     <string name="settings_confirm_to_exit">"Potvrdit pro odchod"</string>
     <string name="settings_open_navigation_drawer">"Otevřít navigační panel"</string>
     <string name="settings_category_comment_title">"Komentář"</string>
-    <string name="settings_show_top_level_comments_first_title">"Nejprve zobrazit komentáře s nejvyšší úrovní"</string>
     <string name="settings_show_comment_divider_title">"Zobrazit oddělovač komentářů"</string>
     <string name="settings_show_comment_top_padding_title">"Zobrazit komentář Top Padding"</string>
     <string name="settings_show_comment_top_padding_summary">"Zvětšit odsazení nad uživatelským jménem a mezi záhlavím a tělem komentáře"</string>
@@ -1567,8 +1565,6 @@ Klepnutím to zkusíš znova."</string>
     <string name="content_description_download">"Stáhnout"</string>
     <string name="content_description_share">"Sdílet"</string>
     <string name="content_description_set_as_wallpaper">"Nastavit jako pozadí"</string>
-    <string name="content_description_rotate_right">"Otočit o 90 stupňů ve směru hodinových ručiček"</string>
-    <string name="content_description_rotate_left">"Otočit o 90 stupňů proti směru hodinových ručiček"</string>
     <string name="content_description_previous_result">"Přejít na předchozí výsledek"</string>
     <string name="content_description_next_result">"Přejít na další výsledek"</string>
     <string name="content_description_close_search_panel">"Zavři vyhledávací panel"</string>

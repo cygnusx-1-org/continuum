@@ -412,7 +412,6 @@ Nhấn để thử lại."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Tự động phát Video"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Giới hạn tự động phát đồng thời"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Tắt tiếng những Video tự động phát"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Video Tự động phát NSFW"</string>
     <string name="settings_autoplay_comment_gif_title">"Tự động phát GIF trong phần Bình luận"</string>
     <string name="settings_autoplay_comment_gif_summary">"Khi tắt, ảnh GIF trong bình luận sẽ hiển thị khung hình tĩnh; nhấn để xem chúng hoạt hình"</string>
@@ -431,7 +430,6 @@ Nhấn để thử lại."</string>
     <string name="settings_confirm_to_exit">"Xác nhận để thoát"</string>
     <string name="settings_open_navigation_drawer">"Mở ngăn điều hướng"</string>
     <string name="settings_category_comment_title">"Bình luận"</string>
-    <string name="settings_show_top_level_comments_first_title">"Hiện bình luận cấp trên cùng trước"</string>
     <string name="settings_show_comment_divider_title">"Hiện chia tách bình luận"</string>
     <string name="settings_show_comment_top_padding_title">"Hiển thị Bình luận Phần đệm trên cùng"</string>
     <string name="settings_show_comment_top_padding_summary">"Tăng phần đệm phía trên tên người dùng và giữa tiêu đề và nội dung bình luận"</string>
@@ -1554,8 +1552,6 @@ Cô ta không ốm hay gì cả, nhưng cô ấy chắc chắn có thể khá h�
     <string name="content_description_download">"Tải xuống"</string>
     <string name="content_description_share">"Chia sẻ"</string>
     <string name="content_description_set_as_wallpaper">"Đặt làm hình nền"</string>
-    <string name="content_description_rotate_right">"Xoay 90 độ theo chiều kim đồng hồ"</string>
-    <string name="content_description_rotate_left">"Xoay 90 độ ngược chiều kim đồng hồ"</string>
     <string name="content_description_previous_result">"Đi tới kết quả trước đó"</string>
     <string name="content_description_next_result">"Đi tới kết quả tiếp theo"</string>
     <string name="content_description_close_search_panel">"Đóng bảng tìm kiếm"</string>

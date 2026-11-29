@@ -412,7 +412,6 @@
     <string name="settigns_video_title">"Βίντεο"</string>
     <string name="settings_video_autoplay_title">"Αυτόματη αναπαραγωγή βίντεο"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Όριο ταυτόχρονης αυτόματης αναπαραγωγής"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Σίγαση αυτόματα αναπαραγώμενων βίντεο"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Αυτόματη αναπαραγωγή NSFW βίντεο"</string>
     <string name="settings_autoplay_comment_gif_title">"Αυτόματη αναπαραγωγή GIF στα σχόλια"</string>
     <string name="settings_autoplay_comment_gif_summary">"Όταν είναι απενεργοποιημένα, τα GIF στα σχόλια εμφανίζουν ένα ακίνητο πλαίσιο. πάτα για να τα δεις κινούμενα"</string>
@@ -431,7 +430,6 @@
     <string name="settings_confirm_to_exit">"Επιβεβαίωση για Έξοδο"</string>
     <string name="settings_open_navigation_drawer">"Άνοιγμα Συρταριού Πλοήγησης"</string>
     <string name="settings_category_comment_title">"Σχόλιο"</string>
-    <string name="settings_show_top_level_comments_first_title">"Εμφάνιση των Καλύτερων σχολίων Πρώτα"</string>
     <string name="settings_show_comment_divider_title">"Εμφάνιση Διαχωριστικού Σχολίων"</string>
     <string name="settings_show_comment_top_padding_title">"Εμφάνιση σχολίου επάνω επένδυση"</string>
     <string name="settings_show_comment_top_padding_summary">"Αύξηση συμπλήρωσης πάνω από το όνομα χρήστη και μεταξύ της κεφαλίδας και του σώματος σχολίου"</string>
@@ -1556,8 +1554,6 @@
     <string name="content_description_download">"Λήψη"</string>
     <string name="content_description_share">"Κοινή χρήση"</string>
     <string name="content_description_set_as_wallpaper">"Ορισμός ως ταπετσαρία"</string>
-    <string name="content_description_rotate_right">"Περίστρεψε 90 μοίρες δεξιόστροφα"</string>
-    <string name="content_description_rotate_left">"Περίστρεψε 90 μοίρες αριστερόστροφα"</string>
     <string name="content_description_previous_result">"Μετάβαση στο προηγούμενο αποτέλεσμα"</string>
     <string name="content_description_next_result">"Μετάβαση στο επόμενο αποτέλεσμα"</string>
     <string name="content_description_close_search_panel">"Κλείσιμο του πίνακα αναζήτησης"</string>

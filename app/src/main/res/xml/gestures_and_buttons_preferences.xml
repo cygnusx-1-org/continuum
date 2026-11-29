@@ -19,7 +19,7 @@
         app:title="@string/settings_pull_to_refresh_title" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
-        app:defaultValue="false"
+        app:defaultValue="true"
         app:key="swipe_between_posts"
         app:summary="@string/settings_swipe_between_posts_turns_off_swipe_actions_summary"
         app:title="@string/settings_swipe_between_posts_title" />

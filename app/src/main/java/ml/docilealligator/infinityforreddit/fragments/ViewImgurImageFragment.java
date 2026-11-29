@@ -53,6 +53,7 @@ import ml.docilealligator.infinityforreddit.databinding.FragmentViewImgurImageBi
 import ml.docilealligator.infinityforreddit.post.ImgurMedia;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
+import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -219,8 +220,8 @@ public class ViewImgurImageFragment extends Fragment {
         binding.wallpaperImageViewViewImgurImageFragment.setOnClickListener(view -> {
             setWallpaper();
         });
-        binding.rotateLeftImageViewViewImgurImageFragment.setOnClickListener(view -> rotateLeft());
-        binding.rotateRightImageViewViewImgurImageFragment.setOnClickListener(view -> rotateRight());
+        RotateButton.bind(binding.rotateImageViewViewImgurImageFragment,
+                this::rotateRight, this::rotateLeft);
         // This screen also shows imgchest and imgbb albums, so the button describes itself
         // host-neutrally there rather than naming the wrong site.
         binding.downloadAllImageViewViewImgurImageFragment.setContentDescription(

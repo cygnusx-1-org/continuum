@@ -420,7 +420,6 @@ Tocca per riprovare."</string>
     <string name="settigns_video_title">"Video"</string>
     <string name="settings_video_autoplay_title">"Autoriproduzione video"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limite di riproduzione automatica simultanea"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Muta video autoriprodotti"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Riproduzione automatica NSFW Video"</string>
     <string name="settings_autoplay_comment_gif_title">"Riproduzione automatica delle GIF nei commenti"</string>
     <string name="settings_autoplay_comment_gif_summary">"Quando disattivata, le GIF nei commenti mostrano un fermo immagine; toccare per visualizzarli animati"</string>
@@ -439,7 +438,6 @@ Tocca per riprovare."</string>
     <string name="settings_confirm_to_exit">"Conferma per uscire"</string>
     <string name="settings_open_navigation_drawer">"Apri drawer navigazione"</string>
     <string name="settings_category_comment_title">"Commento"</string>
-    <string name="settings_show_top_level_comments_first_title">"Mostra Prima i Commenti Top"</string>
     <string name="settings_show_comment_divider_title">"Mostra un divisorio tra i commenti"</string>
     <string name="settings_show_comment_top_padding_title">"Mostra commento Imbottitura superiore"</string>
     <string name="settings_show_comment_top_padding_summary">"Aumenta il riempimento sopra il nome utente e tra l'intestazione e il corpo del commento"</string>
@@ -1563,8 +1561,6 @@ Tocca per riprovare."</string>
     <string name="content_description_download">"Scarica"</string>
     <string name="content_description_share">"Condividi"</string>
     <string name="content_description_set_as_wallpaper">"Imposta come sfondo del dispositivo"</string>
-    <string name="content_description_rotate_right">"Ruota di 90 gradi in senso orario"</string>
-    <string name="content_description_rotate_left">"Ruota di 90 gradi in senso antiorario"</string>
     <string name="content_description_previous_result">"Vai al risultato precedente"</string>
     <string name="content_description_next_result">"Vai al risultato successivo"</string>
     <string name="content_description_close_search_panel">"Chiudi il pannello di ricerca"</string>

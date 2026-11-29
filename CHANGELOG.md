@@ -2,6 +2,24 @@
 
 ---
 
+8.3.3.9.1.38 / 2026-11-29
+============
+**Added**
+* Double-tap an auto-playing video, in the feed or a post, to open it full screen. Double-tap the picture to go back
+* Swipe right to close the image viewer, a gallery or an Imgur album. In a gallery, swipe past the last item to open the comments
+* Swipe up on an image opened from a post to jump to its first comment
+
+**Changed**
+* The two rotate buttons are now one: tap to turn clockwise, hold to turn counter-clockwise
+* Share is at the right-hand end of the media controls, with reverse image search next to it in the image viewers
+* There is now a single Mute Videos setting, on by default, for the feed, posts and full screen
+* Swipe Between Posts is on by default, works alongside post swipe actions, and applies to posts opened from a feed
+* Show Top-level Comments First is now Show Only Parent Comments: tap a parent comment to show or hide its replies
+* The screen stays on while an auto-playing video is running
+* On tablets, tall auto-playing videos are narrowed to fit the screen
+
+---
+
 8.3.3.9.1.37 / 2026-11-16
 ============
 **Changed**

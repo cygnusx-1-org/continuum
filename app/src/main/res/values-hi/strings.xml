@@ -414,7 +414,6 @@
     <string name="settigns_video_title">"वीडियो "</string>
     <string name="settings_video_autoplay_title">"वीडियो स्वचालन"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"एक साथ ऑटोप्ले सीमा"</string>
-    <string name="settings_mute_autoplaying_videos_title">"स्वचालित वीडियोज को मौन करें "</string>
     <string name="settings_autoplay_nsfw_videos_title">"ऑटोप्ले NSFW वीडियो"</string>
     <string name="settings_autoplay_comment_gif_title">"टिप्पणियों में ऑटोप्ले GIFs"</string>
     <string name="settings_autoplay_comment_gif_summary">"बंद होने पर, टिप्पणियों में GIF एक स्थिर फ़्रेम दिखाते हैं; उन्हें एनिमेटेड देखने के लिए टैप करें"</string>
@@ -433,7 +432,6 @@
     <string name="settings_confirm_to_exit">"एप छोड़ने की पुष्टि "</string>
     <string name="settings_open_navigation_drawer">"नेवीगेशन दराज खोलें"</string>
     <string name="settings_category_comment_title">"टिप्पणी "</string>
-    <string name="settings_show_top_level_comments_first_title">"शीर्ष टिप्पणियां सर्वप्रथम "</string>
     <string name="settings_show_comment_divider_title">"टिप्पणी विभाजक दिखाएं "</string>
     <string name="settings_show_comment_top_padding_title">"टिप्पणी शीर्ष पैडिंग दिखाएं"</string>
     <string name="settings_show_comment_top_padding_summary">"उपयोगकर्ता नाम के ऊपर और हेडर और टिप्पणी मुख्य भाग के बीच पैडिंग बढ़ाएँ"</string>
@@ -1553,8 +1551,6 @@
     <string name="content_description_download">"डाउनलोड"</string>
     <string name="content_description_share">"दूसरो को भेजे"</string>
     <string name="content_description_set_as_wallpaper">"वालपेपर लगाएं"</string>
-    <string name="content_description_rotate_right">"90 डिग्री दक्षिणावर्त घुमाएँ"</string>
-    <string name="content_description_rotate_left">"90 डिग्री वामावर्त घुमाएँ"</string>
     <string name="content_description_previous_result">"पिछले परिणाम पर जाएं"</string>
     <string name="content_description_next_result">"अगले परिणाम पर जाएं"</string>
     <string name="content_description_close_search_panel">"खोज पैनल बंद करें"</string>

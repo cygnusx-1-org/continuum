@@ -418,7 +418,6 @@
     <string name="settigns_video_title">"Видео"</string>
     <string name="settings_video_autoplay_title">"Автовоспроизведение видео"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Предел одновременного автовоспроизведения"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Отключать звук у автовоспроизводящихся видео"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Автозапуск NSFW Видео"</string>
     <string name="settings_autoplay_comment_gif_title">"Автозапуск GIF-файлов в комментариях"</string>
     <string name="settings_autoplay_comment_gif_summary">"Если этот параметр отключен, GIF-файлы в комментариях отображают неподвижный кадр; нажми, чтобы просмотреть их в анимированном виде"</string>
@@ -437,7 +436,6 @@
     <string name="settings_confirm_to_exit">"Подтверждать выход"</string>
     <string name="settings_open_navigation_drawer">"Открыть панель навигации"</string>
     <string name="settings_category_comment_title">"Комментарий"</string>
-    <string name="settings_show_top_level_comments_first_title">"Сначала показывать комментарии верхнего уровня"</string>
     <string name="settings_show_comment_divider_title">"Показывать разделитель комментариев"</string>
     <string name="settings_show_comment_top_padding_title">"Показать верхний отступ комментария"</string>
     <string name="settings_show_comment_top_padding_summary">"Увеличь отступы над именем пользователя и между заголовком и телом комментария."</string>
@@ -1567,8 +1565,6 @@ https://play.google.com/store/"</string>
     <string name="content_description_download">"Загрузить"</string>
     <string name="content_description_share">"Поделиться"</string>
     <string name="content_description_set_as_wallpaper">"Установить как обои"</string>
-    <string name="content_description_rotate_right">"Поворот на 90 градусов по часовой стрелке"</string>
-    <string name="content_description_rotate_left">"Поворот на 90 градусов против часовой стрелки"</string>
     <string name="content_description_previous_result">"Перейти к предыдущему результату"</string>
     <string name="content_description_next_result">"Перейти к следующему результату"</string>
     <string name="content_description_close_search_panel">"Закрыть панель поиска"</string>

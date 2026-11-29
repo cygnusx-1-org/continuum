@@ -419,7 +419,6 @@ Toque para tentar novamente."</string>
     <string name="settigns_video_title">"Vídeo"</string>
     <string name="settings_video_autoplay_title">"Reprodução Automática de Vídeos"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Limite de reprodução automática simultânea"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Vídeos em auto-reprodução Sem Som"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Reprodução automática NSFW Vídeos"</string>
     <string name="settings_autoplay_comment_gif_title">"Reprodução automática de GIFs em comentários"</string>
     <string name="settings_autoplay_comment_gif_summary">"Quando desativado, os GIFs nos comentários mostram um fotograma estático; toque para os ver animados"</string>
@@ -438,7 +437,6 @@ Toque para tentar novamente."</string>
     <string name="settings_confirm_to_exit">"Confirmar para Sair"</string>
     <string name="settings_open_navigation_drawer">"Abrir gaveta de navegação"</string>
     <string name="settings_category_comment_title">"Comentário"</string>
-    <string name="settings_show_top_level_comments_first_title">"Mostrar Comentários de Topo Primeiro"</string>
     <string name="settings_show_comment_divider_title">"Mostrar Separador de Comentários"</string>
     <string name="settings_show_comment_top_padding_title">"Mostrar preenchimento superior do comentário"</string>
     <string name="settings_show_comment_top_padding_summary">"Aumente o preenchimento acima do nome de utilizador e entre o cabeçalho e o corpo do comentário"</string>
@@ -1564,8 +1562,6 @@ Ela não está doente nem nada, mas certamente poderá melhorar."</string>
     <string name="content_description_download">"Transferir"</string>
     <string name="content_description_share">"Partilhar"</string>
     <string name="content_description_set_as_wallpaper">"Definir como Imagem de Fundo"</string>
-    <string name="content_description_rotate_right">"Rodar 90 graus no sentido dos ponteiros do relógio"</string>
-    <string name="content_description_rotate_left">"Rodar 90 graus no sentido anti-horário"</string>
     <string name="content_description_previous_result">"Ir para o resultado anterior"</string>
     <string name="content_description_next_result">"Ir para o próximo resultado"</string>
     <string name="content_description_close_search_panel">"Fechar painel de pesquisa"</string>

@@ -411,7 +411,6 @@
     <string name="settigns_video_title">"Videó"</string>
     <string name="settings_video_autoplay_title">"Videó automatikus lejátszása"</string>
     <string name="settings_simultaneous_autoplay_limit_title">"Egyidejű automatikus lejátszási korlát"</string>
-    <string name="settings_mute_autoplaying_videos_title">"Automatikusan lejátszott videók némítása"</string>
     <string name="settings_autoplay_nsfw_videos_title">"Automatikus lejátszás NSFW Videók"</string>
     <string name="settings_autoplay_comment_gif_title">"GIF automatikus lejátszása a megjegyzésekben"</string>
     <string name="settings_autoplay_comment_gif_summary">"Ha ki van kapcsolva, a megjegyzésekben lévő GIF-ek állóképet mutatnak; érintsd meg az animált megjelenítéshez"</string>
@@ -430,7 +429,6 @@
     <string name="settings_confirm_to_exit">"Kilépés megerősítése"</string>
     <string name="settings_open_navigation_drawer">"Navigációs fiók megnyitása"</string>
     <string name="settings_category_comment_title">"Hozzászólás"</string>
-    <string name="settings_show_top_level_comments_first_title">"Felső szintű hozzászólások megjelenítése először"</string>
     <string name="settings_show_comment_divider_title">"Hozzászólás-elválasztó megjelenítése"</string>
     <string name="settings_show_comment_top_padding_title">"Megjegyzés megjelenítése Top Padding"</string>
     <string name="settings_show_comment_top_padding_summary">"Kitöltés növelése a felhasználónév felett, valamint a fejléc és a megjegyzés törzse között"</string>
@@ -1551,8 +1549,6 @@ Az alap az indigó amoled téma"</string>
     <string name="content_description_download">"Letöltés"</string>
     <string name="content_description_share">"Megosztás"</string>
     <string name="content_description_set_as_wallpaper">"Beállítás háttérképként"</string>
-    <string name="content_description_rotate_right">"Forgasd el 90 fokkal az óramutató járásával megegyezően"</string>
-    <string name="content_description_rotate_left">"Forgasd el 90 fokkal az óramutató járásával ellentétes irányba"</string>
     <string name="content_description_previous_result">"Ugrás az előző eredményre"</string>
     <string name="content_description_next_result">"Ugrás a következő eredményre"</string>
     <string name="content_description_close_search_panel">"A keresőpanel bezárása"</string>
