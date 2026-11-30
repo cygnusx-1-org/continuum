@@ -19,7 +19,7 @@ import kotlin.math.abs
  */
 class MediaSwipeDetector(
     private val root: () -> View,
-    /** Run as a finger goes down: the moment to note where a pager or list stands. */
+    /** Run as a finger goes down: the moment to note where a pager stands. */
     private val onStart: Runnable?,
     private val listener: Listener,
 ) {
