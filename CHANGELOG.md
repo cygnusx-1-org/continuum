@@ -2,6 +2,16 @@
 
 ---
 
+8.3.3.9.1.39 / 2026-11-29
+============
+**Added**
+* Swipe Up and Down Through a Gallery, in Settings > Post > Gallery Viewer, off by default. Swipe up for the next image and down for the previous one, swipe up on the last image to open the comments, and swipe sideways to close the gallery
+
+**Removed**
+* Scrolling Gallery and its Image Numbers option. A swipe up in the scrolling list opened the comments before the last image
+
+---
+
 8.3.3.9.1.38 / 2026-11-29
 ============
 **Added**

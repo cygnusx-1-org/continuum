@@ -15,15 +15,11 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.Toast;
-import androidx.annotation.MenuRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.OptIn;
@@ -62,7 +58,6 @@ import ml.docilealligator.infinityforreddit.bottomsheetfragments.PlaybackSpeedBo
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
 import okhttp3.OkHttpClient;
@@ -127,9 +122,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
     /** Shows the Download All button and says what it downloads. */
     protected abstract void setUpDownloadAll(@NonNull ImageView downloadAllButton);
 
-    @MenuRes
-    protected abstract int getMenuRes();
-
     protected abstract boolean isNsfw(@NonNull Bundle arguments);
 
     /** The job that saves, or with {@code share} shares, this video; null when it cannot be built. */
@@ -143,8 +135,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         binding = inflateBinding(inflater, container);
 
         inject(((Infinity) activity.getApplication()).getAppComponent());
-
-        setHasOptionsMenu(true);
 
         Typeface typeface = getTypeface();
         if (typeface != null) {
@@ -289,26 +279,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         bundle.putInt(PlaybackSpeedBottomSheetFragment.EXTRA_PLAYBACK_SPEED, playbackSpeed);
         playbackSpeedBottomSheetFragment.setArguments(bundle);
         playbackSpeedBottomSheetFragment.show(getChildFragmentManager(), playbackSpeedBottomSheetFragment.getTag());
-    }
-
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(getMenuRes(), menu);
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            Utils.setTitleWithCustomFontToMenuItem(getTypeface(), item, null);
-        }
-        super.onCreateOptionsMenu(menu, inflater);
-    }
-
-    /** The Download menu item: the same path as the Download button on the bar. */
-    protected final void onDownloadMenuItem() {
-        isDownloading = true;
-        requestPermissionAndDownload();
-    }
-
-    protected final void onPlaybackSpeedMenuItem() {
-        changePlaybackSpeed();
     }
 
     public void setPlaybackSpeed(int speed100X) {

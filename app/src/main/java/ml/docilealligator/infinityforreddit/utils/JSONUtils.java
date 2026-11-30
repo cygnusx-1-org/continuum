@@ -216,14 +216,8 @@ public class JSONUtils {
                             originalItem = new MediaMetadata.MediaItem(originalItemJSON.getInt(JSONUtils.X_KEY),
                                     originalItemJSON.getInt(JSONUtils.Y_KEY), originalItemJSON.getString(JSONUtils.U_KEY));
                         } else {
-                            if (originalItemJSON.has(JSONUtils.MP4_KEY)) {
-                                originalItem = new MediaMetadata.MediaItem(originalItemJSON.getInt(JSONUtils.X_KEY),
-                                        originalItemJSON.getInt(JSONUtils.Y_KEY), originalItemJSON.getString(JSONUtils.GIF_KEY),
-                                        originalItemJSON.getString(JSONUtils.MP4_KEY));
-                            } else {
-                                originalItem = new MediaMetadata.MediaItem(originalItemJSON.getInt(JSONUtils.X_KEY),
-                                        originalItemJSON.getInt(JSONUtils.Y_KEY), originalItemJSON.getString(JSONUtils.GIF_KEY));
-                            }
+                            originalItem = new MediaMetadata.MediaItem(originalItemJSON.getInt(JSONUtils.X_KEY),
+                                    originalItemJSON.getInt(JSONUtils.Y_KEY), originalItemJSON.getString(JSONUtils.GIF_KEY));
                         }
 
                         MediaMetadata.MediaItem downscaledItem;
@@ -279,10 +273,9 @@ public class JSONUtils {
 
         String giphyId = parts[1];
         String gifUrl = "https://media.giphy.com/media/" + giphyId + "/giphy.gif";
-        String mp4Url = "https://media.giphy.com/media/" + giphyId + "/giphy.mp4";
 
         // Use reasonable default dimensions (will be adjusted when loaded)
-        MediaMetadata.MediaItem originalItem = new MediaMetadata.MediaItem(480, 480, gifUrl, mp4Url);
+        MediaMetadata.MediaItem originalItem = new MediaMetadata.MediaItem(480, 480, gifUrl);
         return new MediaMetadata(key, "AnimatedImage", originalItem, originalItem);
     }
 }

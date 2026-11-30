@@ -29,7 +29,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.FileProvider;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.load.DataSource;
@@ -49,7 +48,6 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
-import ml.docilealligator.infinityforreddit.BuildConfig;
 import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.ImageOkHttpClient;
 import ml.docilealligator.infinityforreddit.Infinity;
@@ -76,6 +74,7 @@ import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
@@ -576,14 +575,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
                             new CopyImageFile.CopyImageFileListener() {
                                 @Override
                                 public void saveSuccess(File imageFile) {
-                                    Uri uri = FileProvider.getUriForFile(ViewImageOrGifActivity.this,
-                                            BuildConfig.APPLICATION_ID + ".provider", imageFile);
-                                    Intent shareIntent = new Intent();
-                                    shareIntent.setAction(Intent.ACTION_SEND);
-                                    shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                    shareIntent.setType("image/*");
-                                    shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
+                                    ShareImageFile.share(ViewImageOrGifActivity.this, imageFile, "image/*");
                                 }
 
                                 @Override
@@ -623,14 +615,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
                             new SaveGIFToFile.SaveGIFToFileListener() {
                                 @Override
                                 public void saveSuccess(File imageFile) {
-                                    Uri uri = FileProvider.getUriForFile(ViewImageOrGifActivity.this,
-                                            BuildConfig.APPLICATION_ID + ".provider", imageFile);
-                                    Intent shareIntent = new Intent();
-                                    shareIntent.setAction(Intent.ACTION_SEND);
-                                    shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                    shareIntent.setType("image/gif");
-                                    shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
+                                    ShareImageFile.share(ViewImageOrGifActivity.this, imageFile, "image/gif");
                                 }
 
                                 @Override
@@ -670,50 +655,17 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
     @Override
     public void setToHomeScreen(int viewPagerPosition) {
-        WallpaperSetter.set(mExecutor, handler, mImageUrl, WallpaperSetter.HOME_SCREEN, this,
-                new WallpaperSetter.SetWallpaperListener() {
-                    @Override
-                    public void success() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                    }
-
-                    @Override
-                    public void failed() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                    }
-                });
+        WallpaperSetter.set(mExecutor, mImageUrl, WallpaperSetter.HOME_SCREEN, this);
     }
 
     @Override
     public void setToLockScreen(int viewPagerPosition) {
-        WallpaperSetter.set(mExecutor, handler, mImageUrl, WallpaperSetter.LOCK_SCREEN, this,
-                new WallpaperSetter.SetWallpaperListener() {
-                    @Override
-                    public void success() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                    }
-
-                    @Override
-                    public void failed() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                    }
-                });
+        WallpaperSetter.set(mExecutor, mImageUrl, WallpaperSetter.LOCK_SCREEN, this);
     }
 
     @Override
     public void setToBoth(int viewPagerPosition) {
-        WallpaperSetter.set(mExecutor, handler, mImageUrl, WallpaperSetter.BOTH_SCREENS, this,
-                new WallpaperSetter.SetWallpaperListener() {
-                    @Override
-                    public void success() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                    }
-
-                    @Override
-                    public void failed() {
-                        Toast.makeText(ViewImageOrGifActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                    }
-                });
+        WallpaperSetter.set(mExecutor, mImageUrl, WallpaperSetter.BOTH_SCREENS, this);
     }
 
     @Override

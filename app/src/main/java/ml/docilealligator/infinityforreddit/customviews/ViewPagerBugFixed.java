@@ -9,6 +9,8 @@ import androidx.annotation.Nullable;
 import androidx.viewpager.widget.ViewPager;
 
 public class ViewPagerBugFixed extends ViewPager {
+    private boolean vertical;
+
     public ViewPagerBugFixed(@NonNull Context context) {
         super(context);
     }
@@ -17,8 +19,23 @@ public class ViewPagerBugFixed extends ViewPager {
         super(context, attrs);
     }
 
+    /**
+     * Stacks the pages top to bottom, so a page change slides up or down. The pager then leaves
+     * every touch alone: whoever turns this on changes the page itself, on seeing a swipe.
+     */
+    public void setVertical(boolean vertical) {
+        this.vertical = vertical;
+        setPageTransformer(false, vertical ? (page, position) -> {
+            page.setTranslationX(page.getWidth() * -position);
+            page.setTranslationY(page.getHeight() * position);
+        } : null);
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
+        if (vertical) {
+            return false;
+        }
         try {
             return super.onTouchEvent(ev);
         } catch (IllegalArgumentException ignore) {
@@ -30,6 +47,9 @@ public class ViewPagerBugFixed extends ViewPager {
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
+        if (vertical) {
+            return false;
+        }
         try {
             return super.onInterceptTouchEvent(ev);
         } catch (IllegalArgumentException ignore) {

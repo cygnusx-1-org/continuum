@@ -4,7 +4,6 @@ import android.app.job.JobInfo;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -78,23 +77,6 @@ public class ViewImgurVideoFragment extends ViewVideoFragmentBase {
                 getString(imgurActivity().isImageHostAlbum() ? R.string.action_download_all_album_media
                         : R.string.action_download_all_imgur_album_media));
         downloadAllButton.setOnClickListener(view -> imgurActivity().downloadAllImgurAlbumMedia());
-    }
-
-    @Override
-    protected int getMenuRes() {
-        return R.menu.view_imgur_video_fragment;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_download_view_imgur_video_fragment) {
-            onDownloadMenuItem();
-            return true;
-        } else if (item.getItemId() == R.id.action_playback_speed_view_imgur_video_fragment) {
-            onPlaybackSpeedMenuItem();
-            return true;
-        }
-        return false;
     }
 
     @Override

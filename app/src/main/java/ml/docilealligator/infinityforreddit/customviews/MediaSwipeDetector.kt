@@ -25,7 +25,7 @@ class MediaSwipeDetector(
 ) {
 
     /** [Direction.UP] is a swipe towards the top of the screen. */
-    enum class Direction { LEFT, RIGHT, UP }
+    enum class Direction { LEFT, RIGHT, UP, DOWN }
 
     fun interface Listener {
         fun onSwipe(direction: Direction)
@@ -79,7 +79,8 @@ class MediaSwipeDetector(
         fun directionOf(dx: Float, dy: Float, minimum: Float): Direction? = when {
             abs(dx) >= minimum && abs(dx) >= 2 * abs(dy) ->
                 if (dx > 0) Direction.RIGHT else Direction.LEFT
-            -dy >= minimum && abs(dy) >= 2 * abs(dx) -> Direction.UP
+            abs(dy) >= minimum && abs(dy) >= 2 * abs(dx) ->
+                if (dy > 0) Direction.DOWN else Direction.UP
             else -> null
         }
     }

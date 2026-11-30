@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.job.JobInfo;
 import android.app.job.JobScheduler;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -15,16 +14,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
@@ -40,7 +35,6 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
-import ml.docilealligator.infinityforreddit.BuildConfig;
 import ml.docilealligator.infinityforreddit.ImageOkHttpClient;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
@@ -52,6 +46,7 @@ import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory
 import ml.docilealligator.infinityforreddit.databinding.FragmentViewImgurImageBinding;
 import ml.docilealligator.infinityforreddit.post.ImgurMedia;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -96,8 +91,6 @@ public class ViewImgurImageFragment extends Fragment {
         binding = FragmentViewImgurImageBinding.inflate(inflater, container, false);
 
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
-
-        setHasOptionsMenu(true);
 
         imgurMedia = Objects.requireNonNull(requireArguments().getParcelable(EXTRA_IMGUR_IMAGES));
         glide = Glide.with(activity);
@@ -301,37 +294,6 @@ public class ViewImgurImageFragment extends Fragment {
         binding.imageViewViewImgurImageFragment.showImage(Uri.parse(imgurMedia.getLink()));
     }
 
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.view_imgur_image_fragment, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, null);
-        }
-        super.onCreateOptionsMenu(menu, inflater);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.action_download_view_imgur_image_fragment) {
-            if (isDownloading) {
-                return false;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-            return true;
-        } else if (itemId == R.id.action_share_view_imgur_image_fragment) {
-            shareImage();
-            return true;
-        } else if (itemId == R.id.action_set_wallpaper_view_imgur_image_fragment) {
-            setWallpaper();
-            return true;
-        }
-
-        return false;
-    }
-
     private void requestPermissionAndDownload() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             if (ContextCompat.checkSelfPermission(activity,
@@ -419,14 +381,7 @@ public class ViewImgurImageFragment extends Fragment {
                             new CopyImageFile.CopyImageFileListener() {
                                 @Override
                                 public void saveSuccess(File imageFile) {
-                                    Uri uri = FileProvider.getUriForFile(activity,
-                                            BuildConfig.APPLICATION_ID + ".provider", imageFile);
-                                    Intent shareIntent = new Intent();
-                                    shareIntent.setAction(Intent.ACTION_SEND);
-                                    shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                    shareIntent.setType("image/*");
-                                    shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
+                                    ShareImageFile.share(activity, imageFile, "image/*");
                                 }
 
                                 @Override

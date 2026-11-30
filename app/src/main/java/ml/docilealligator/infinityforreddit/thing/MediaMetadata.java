@@ -72,9 +72,6 @@ public class MediaMetadata implements Parcelable {
         public int y;
         //Image or gif
         public String url;
-        //Only for gifs
-        @Nullable
-        public String mp4Url;
 
         public MediaItem(int x, int y, String url) {
             this.x = x;
@@ -82,18 +79,10 @@ public class MediaMetadata implements Parcelable {
             this.url = url;
         }
 
-        public MediaItem(int x, int y, String url, @Nullable String mp4Url) {
-            this.x = x;
-            this.y = y;
-            this.url = url;
-            this.mp4Url = mp4Url;
-        }
-
         protected MediaItem(Parcel in) {
             x = in.readInt();
             y = in.readInt();
             url = Objects.requireNonNull(in.readString());
-            mp4Url = in.readString();
         }
 
         public static final Creator<MediaItem> CREATOR = new Creator<MediaItem>() {
@@ -118,7 +107,6 @@ public class MediaMetadata implements Parcelable {
             dest.writeInt(x);
             dest.writeInt(y);
             dest.writeString(url);
-            dest.writeString(mp4Url);
         }
     }
 

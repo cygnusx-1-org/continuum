@@ -4,7 +4,6 @@ import android.app.job.JobInfo;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -75,23 +74,6 @@ public class ViewRedditGalleryVideoFragment extends ViewVideoFragmentBase {
     protected void setUpDownloadAll(@NonNull ImageView downloadAllButton) {
         downloadAllButton.setVisibility(View.VISIBLE);
         downloadAllButton.setOnClickListener(view -> galleryActivity().downloadAllGalleryMedia());
-    }
-
-    @Override
-    protected int getMenuRes() {
-        return R.menu.view_reddit_gallery_video_fragment;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_download_view_reddit_gallery_video_fragment) {
-            onDownloadMenuItem();
-            return true;
-        } else if (item.getItemId() == R.id.action_playback_speed_view_reddit_gallery_video_fragment) {
-            onPlaybackSpeedMenuItem();
-            return true;
-        }
-        return false;
     }
 
     @Override
