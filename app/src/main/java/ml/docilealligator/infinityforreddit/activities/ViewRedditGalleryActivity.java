@@ -8,23 +8,16 @@ import static androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES;
 import android.app.job.JobInfo;
 import android.app.job.JobScheduler;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.text.TextUtils;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -36,24 +29,14 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.media3.common.MediaItem;
-import androidx.media3.common.Player;
-import androidx.media3.exoplayer.ExoPlayer;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import app.futured.hauler.DragDirection;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.Target;
 import com.google.gson.Gson;
+import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedGson;
 import com.google.gson.JsonSyntaxException;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
@@ -64,7 +47,6 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewRedditGalleryBinding;
-import ml.docilealligator.infinityforreddit.databinding.ItemGalleryListEntryBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
 import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
 import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
@@ -95,12 +77,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
      */
     public static final String EXTRA_POST_JSON = "EPJ";
     public static final String EXTRA_GALLERY_ITEM_INDEX = "EGII";
-    /** How many rows of the scrolling list play their clip at once. */
-    private static final int MAX_PLAYING_ROWS = 3;
     /** Which item of the gallery the user was on. See {@link #saveResumeState}. */
     private static final String STATE_RESUME_PAGE = "RP";
-    private static final String STATE_SHOWING_LIST = "SSL";
-    private static final String STATE_CAME_FROM_LIST = "SCFL";
 
     @Inject
     @Named("default")
@@ -122,29 +100,16 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     // Resume where I left off: which item of the gallery was open. The gallery itself replays in the
     // extras, so this needs no network of its own.
     private int resumePage = -1;
-    // Whether each row of the scrolling list shows its place in the gallery.
-    private boolean showImageNumbers;
-    private boolean showingList;
-    // Whether the list may play its gifs and videos by itself, under the app's Video Autoplay settings.
-    private boolean autoplayMedia;
-    // The rows whose clip is playing: the most visible few, so a screenful of gifs does not mean a
-    // screenful of decoders.
-    private final Set<GalleryListViewHolder> playingRows = new LinkedHashSet<>();
     private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
             () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
+    // Settings > Post > Gallery Viewer: up and down change the item, sideways closes the gallery.
+    private boolean verticalSwipe;
     // Whether dragging the pager up or down is handled by the view that drags the screen away.
     private boolean haulerDismisses;
-    // Where things stood when a finger went down. By the time it lifts, the swipe itself has paged
-    // or scrolled, and arriving at an end must not count as going past it.
+    // Where the pager stood when a finger went down. By the time it lifts, the swipe itself may have
+    // paged, and arriving at an end must not count as going past it.
     private boolean swipeAtStart;
     private boolean swipeAtEnd;
-    // Enabled while the pager is open over the list, so back returns to the list instead of leaving.
-    private final OnBackPressedCallback backToList = new OnBackPressedCallback(false) {
-        @Override
-        public void handleOnBackPressed() {
-            showList(binding.viewPagerViewRedditGalleryActivity.getCurrentItem());
-        }
-    };
     private ActivityViewRedditGalleryBinding binding;
     ViewGalleryViewModel viewGalleryViewModel;
 
@@ -215,11 +180,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
         EventBus.getDefault().register(this);
 
-        // Reddit Jr. dropped the "use bottom toolbar in media viewer" option and made the bottom
-        // bar the default (it carries the rotate action), so the top toolbar upstream reinstated
-        // never shows here.
-        binding.toolbarViewRedditGalleryActivity.setVisibility(View.GONE);
-
         viewGalleryViewModel = new ViewModelProvider(this).get(ViewGalleryViewModel.class);
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), new OnApplyWindowInsetsListener() {
@@ -227,12 +187,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             @Override
             public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
                 Insets allInsets = Utils.getInsets(insets, false, false);
-
-                ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) binding.toolbarViewRedditGalleryActivity.getLayoutParams();
-                params.topMargin = allInsets.top;
-                binding.toolbarViewRedditGalleryActivity.setLayoutParams(params);
-
-                binding.recyclerViewViewRedditGalleryActivity.setPadding(allInsets.left, allInsets.top, allInsets.right, allInsets.bottom);
 
                 viewGalleryViewModel.setInsets(allInsets);
                 return WindowInsetsCompat.CONSUMED;
@@ -267,15 +221,10 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         subredditName = post.getSubredditName();
         isNsfw = post.isNSFW();
 
-        autoplayMedia = shouldAutoplayMedia();
         // Settings > Post > Gallery Viewer.
-        boolean scrollList = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_SCROLLING_LIST, false);
-        showImageNumbers = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_IMAGE_NUMBERS, true);
-        if (scrollList) {
-            // An up or down drag scrolls the list, so it cannot also close the gallery; a swipe
-            // right does that.
-            binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
-        } else if (sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
+        verticalSwipe = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_VERTICAL_SWIPE, false);
+        binding.viewPagerViewRedditGalleryActivity.setVertical(verticalSwipe);
+        if (!verticalSwipe && sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
             haulerDismisses = true;
             binding.haulerViewViewRedditGalleryActivity.setOnDragDismissedListener(dragDirection -> {
                 if (dragDirection == DragDirection.UP) {
@@ -286,18 +235,11 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
                 }
             });
         } else {
+            // Also with vertical swiping, where an up or down drag changes the item.
             binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
         }
 
-        getOnBackPressedDispatcher().addCallback(this, backToList);
-        if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_SHOWING_LIST)) {
-            showList(0);
-        } else if (savedInstanceState == null && scrollList) {
-            showList(firstIndex());
-        } else {
-            setupViewPager(savedInstanceState);
-            backToList.setEnabled(savedInstanceState != null && savedInstanceState.getBoolean(STATE_CAME_FROM_LIST));
-        }
+        setupViewPager(savedInstanceState);
     }
 
     @Override
@@ -307,299 +249,46 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     }
 
     private void noteSwipeStart() {
-        if (showingList) {
-            swipeAtStart = true;
-            swipeAtEnd = !binding.recyclerViewViewRedditGalleryActivity.canScrollVertically(1);
-        } else {
-            int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
-            swipeAtStart = page == 0;
-            swipeAtEnd = gallery != null && page == gallery.size() - 1;
-        }
+        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
+        swipeAtStart = page == 0;
+        swipeAtEnd = page == gallery.size() - 1;
     }
 
-    /**
-     * A swipe right closes the gallery, and going on past its last item opens the comments: a swipe
-     * left on the last page of the pager, or a swipe up at the bottom of the list. On the list a
-     * swipe left opens them from anywhere.
-     */
     private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
         if (isFinishing()) {
             return;
         }
-        if (direction == MediaSwipeDetector.Direction.RIGHT) {
-            if (swipeAtStart) {
+        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
+        switch (GallerySwipe.actionFor(direction, verticalSwipe, swipeAtStart, swipeAtEnd, haulerDismisses)) {
+            case NEXT:
+                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page + 1, true);
+                break;
+            case PREVIOUS:
+                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
+                break;
+            case CLOSE:
                 finish();
-                overridePendingTransition(0, R.anim.slide_out_right);
-            }
-        } else if (direction == MediaSwipeDetector.Direction.LEFT) {
-            if (showingList || swipeAtEnd) {
+                overridePendingTransition(0, direction == MediaSwipeDetector.Direction.LEFT
+                        ? R.anim.slide_out_left : R.anim.slide_out_right);
+                break;
+            case COMMENTS:
                 showComments();
-            }
-        } else if (showingList) {
-            if (swipeAtEnd) {
-                showComments();
-            }
-        } else if (!haulerDismisses) {
-            // Otherwise the drag-to-dismiss view has the swipe, and reports it itself.
-            showComments();
+                break;
+            case NONE:
+                break;
         }
     }
 
     private void showComments() {
-        if (post != null && !isFinishing()) {
+        if (!isFinishing()) {
             PostComments.show(this, post.getId(), post);
         }
     }
 
-    private class GalleryListAdapter extends RecyclerView.Adapter<GalleryListViewHolder> {
-        @NonNull
-        @Override
-        public GalleryListViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return new GalleryListViewHolder(ItemGalleryListEntryBinding.inflate(getLayoutInflater(), parent, false));
-        }
-
-        @Override
-        public void onBindViewHolder(@NonNull GalleryListViewHolder holder, int position) {
-            holder.bind(gallery.get(position), position);
-        }
-
-        @Override
-        public int getItemCount() {
-            return gallery.size();
-        }
-
-        @Override
-        public void onViewRecycled(@NonNull GalleryListViewHolder holder) {
-            stopPlaying(holder);
-            Glide.with(ViewRedditGalleryActivity.this).clear(holder.binding.imageViewItemGalleryListEntry);
-        }
-
-        @Override
-        public void onViewDetachedFromWindow(@NonNull GalleryListViewHolder holder) {
-            stopPlaying(holder);
-        }
-    }
-
-    private class GalleryListViewHolder extends RecyclerView.ViewHolder {
-        final ItemGalleryListEntryBinding binding;
-        @Nullable
-        Post.Gallery item;
-        @Nullable
-        ExoPlayer player;
-
-        GalleryListViewHolder(ItemGalleryListEntryBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-            if (typeface != null) {
-                binding.captionTextViewItemGalleryListEntry.setTypeface(typeface);
-                binding.indexTextViewItemGalleryListEntry.setTypeface(typeface);
-            }
-            itemView.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position != RecyclerView.NO_POSITION) {
-                    showPager(position);
-                }
-            });
-        }
-
-        void bind(Post.Gallery item, int position) {
-            this.item = item;
-            binding.indexTextViewItemGalleryListEntry.setText(String.valueOf(position + 1));
-            binding.indexTextViewItemGalleryListEntry.setVisibility(showImageNumbers ? View.VISIBLE : View.GONE);
-            // The source's own shape reserves the row's height before the picture arrives, so the
-            // list does not jump as images load.
-            binding.imageViewItemGalleryListEntry.setRatio(
-                    item.sourceWidth > 0 && item.sourceHeight > 0 ? (float) item.sourceHeight / item.sourceWidth : 0f);
-            // A clip that plays by itself needs no badge to say it can be played.
-            binding.playBadgeImageViewItemGalleryListEntry.setVisibility(
-                    item.mediaType == Post.Gallery.TYPE_IMAGE || (autoplayMedia && clipOf(item) != null)
-                            ? View.GONE : View.VISIBLE);
-            // The resolution-bounded still Reddit publishes, whatever the item is: the source is
-            // several thousand pixels wide, and a video's own url is an mp4 an ImageView cannot
-            // show. The clip, where there is one, plays over the still while the row is on screen.
-            String still = item.feedPreviewUrl;
-            if (still == null && item.mediaType != Post.Gallery.TYPE_VIDEO) {
-                still = item.url;
-            }
-            if (still == null) {
-                Glide.with(ViewRedditGalleryActivity.this).clear(binding.imageViewItemGalleryListEntry);
-                binding.imageViewItemGalleryListEntry.setImageDrawable(null);
-                binding.errorImageViewItemGalleryListEntry.setVisibility(View.VISIBLE);
-            } else {
-                binding.errorImageViewItemGalleryListEntry.setVisibility(View.GONE);
-                // Decoded at the screen's width, whatever size the file is.
-                Glide.with(ViewRedditGalleryActivity.this).load(still)
-                        .override(getResources().getDisplayMetrics().widthPixels, Target.SIZE_ORIGINAL)
-                        .into(binding.imageViewItemGalleryListEntry);
-            }
-            if (TextUtils.isEmpty(item.caption)) {
-                binding.captionTextViewItemGalleryListEntry.setVisibility(View.GONE);
-            } else {
-                binding.captionTextViewItemGalleryListEntry.setVisibility(View.VISIBLE);
-                binding.captionTextViewItemGalleryListEntry.setText(item.caption);
-            }
-        }
-    }
-
-    /** The clip a row plays, or null for a still picture and for a GIF Reddit gave no mp4 for. */
-    @Nullable
-    private static String clipOf(Post.Gallery item) {
-        if (item.mediaType == Post.Gallery.TYPE_VIDEO) {
-            return item.url;
-        }
-        return item.mediaType == Post.Gallery.TYPE_GIF ? item.mp4Url : null;
-    }
-
-    /**
-     * The same rule the feed applies: Video Autoplay set to never, or to Wi-Fi only while on mobile
-     * data, means nothing plays by itself, and Autoplay NSFW Videos excludes NSFW posts.
-     */
-    private boolean shouldAutoplayMedia() {
-        String setting = sharedPreferences.getString(
-                SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER);
-        boolean allowed = SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON.equals(setting)
-                || (SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI.equals(setting)
-                && Utils.getConnectedNetwork(this) == Utils.NETWORK_TYPE_WIFI);
-        return allowed && (!isNsfw || sharedPreferences.getBoolean(SharedPreferencesUtils.AUTOPLAY_NSFW_VIDEOS, true));
-    }
-
-    /**
-     * Plays the clips of the rows showing most of themselves, up to {@link #MAX_PLAYING_ROWS}, and
-     * stops the rest. Run when the list comes to rest, not while it moves: a row flung past never
-     * starts a download.
-     */
-    private void updatePlayback() {
-        if (!autoplayMedia || !showingList) {
-            return;
-        }
-        RecyclerView list = binding.recyclerViewViewRedditGalleryActivity;
-        List<GalleryListViewHolder> wanted = new ArrayList<>();
-        List<Integer> visibleHeights = new ArrayList<>();
-        for (int i = 0; i < list.getChildCount(); i++) {
-            View child = list.getChildAt(i);
-            RecyclerView.ViewHolder holder = list.getChildViewHolder(child);
-            if (!(holder instanceof GalleryListViewHolder)) {
-                continue;
-            }
-            GalleryListViewHolder row = (GalleryListViewHolder) holder;
-            int visible = Math.min(child.getBottom(), list.getHeight()) - Math.max(child.getTop(), 0);
-            if (row.item != null && clipOf(row.item) != null && visible > 0) {
-                wanted.add(row);
-                visibleHeights.add(visible);
-            }
-        }
-        while (wanted.size() > MAX_PLAYING_ROWS) {
-            int least = visibleHeights.indexOf(Collections.min(visibleHeights));
-            wanted.remove(least);
-            visibleHeights.remove(least);
-        }
-        for (GalleryListViewHolder playing : new ArrayList<>(playingRows)) {
-            if (!wanted.contains(playing)) {
-                stopPlaying(playing);
-            }
-        }
-        for (GalleryListViewHolder row : wanted) {
-            if (row.player == null) {
-                startPlaying(row);
-            }
-        }
-    }
-
-    private void startPlaying(GalleryListViewHolder row) {
-        String clip = row.item == null ? null : clipOf(row.item);
-        if (clip == null) {
-            return;
-        }
-        ExoPlayer player = new ExoPlayer.Builder(this).build();
-        player.setVolume(0f);
-        player.setRepeatMode(Player.REPEAT_MODE_ALL);
-        row.player = player;
-        playingRows.add(row);
-        row.binding.playerViewItemGalleryListEntry.setPlayer(player);
-        row.binding.playerViewItemGalleryListEntry.setVisibility(View.VISIBLE);
-        player.setMediaItem(MediaItem.fromUri(clip));
-        player.setPlayWhenReady(true);
-        player.prepare();
-        row.binding.getRoot().setKeepScreenOn(true);
-    }
-
-    private void stopPlaying(GalleryListViewHolder row) {
-        playingRows.remove(row);
-        row.binding.getRoot().setKeepScreenOn(false);
-        row.binding.playerViewItemGalleryListEntry.setPlayer(null);
-        row.binding.playerViewItemGalleryListEntry.setVisibility(View.GONE);
-        if (row.player != null) {
-            row.player.release();
-            row.player = null;
-        }
-    }
-
-    private void stopAllPlaying() {
-        for (GalleryListViewHolder row : new ArrayList<>(playingRows)) {
-            stopPlaying(row);
-        }
-    }
-
-    @Override
-    protected void onPause() {
-        stopAllPlaying();
-        super.onPause();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        binding.recyclerViewViewRedditGalleryActivity.post(this::updatePlayback);
-    }
-
     @Override
     protected void onDestroy() {
-        stopAllPlaying();
         EventBus.getDefault().unregister(this);
         super.onDestroy();
-    }
-
-    /** Lays every image out in one scrolling list. The pager is not created until an image is tapped. */
-    private void showList(int scrollTo) {
-        showingList = true;
-        backToList.setEnabled(false);
-        binding.viewPagerViewRedditGalleryActivity.setVisibility(View.GONE);
-        binding.viewPagerViewRedditGalleryActivity.setAdapter(null);
-        binding.recyclerViewViewRedditGalleryActivity.setVisibility(View.VISIBLE);
-        if (binding.recyclerViewViewRedditGalleryActivity.getAdapter() == null) {
-            binding.recyclerViewViewRedditGalleryActivity.setLayoutManager(new LinearLayoutManager(this));
-            binding.recyclerViewViewRedditGalleryActivity.setAdapter(new GalleryListAdapter());
-            binding.recyclerViewViewRedditGalleryActivity.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                        updatePlayback();
-                    }
-                }
-            });
-        }
-        if (scrollTo > 0 && scrollTo < gallery.size()) {
-            binding.recyclerViewViewRedditGalleryActivity.scrollToPosition(scrollTo);
-        }
-        binding.recyclerViewViewRedditGalleryActivity.post(this::updatePlayback);
-    }
-
-    /** Opens the pager, with zoom, download and share, on one image of the list. */
-    private void showPager(int index) {
-        showingList = false;
-        backToList.setEnabled(true);
-        stopAllPlaying();
-        binding.recyclerViewViewRedditGalleryActivity.setVisibility(View.GONE);
-        binding.viewPagerViewRedditGalleryActivity.setVisibility(View.VISIBLE);
-        createPagerAdapter();
-        binding.viewPagerViewRedditGalleryActivity.setCurrentItem(index, false);
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_SHOWING_LIST, showingList);
-        outState.putBoolean(STATE_CAME_FROM_LIST, backToList.isEnabled());
     }
 
     /**
@@ -692,28 +381,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         return out;
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.view_reddit_gallery_activity, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(typeface, menu.getItem(i), null);
-        }
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        } else if (item.getItemId() == R.id.action_download_all_gallery_media_view_reddit_gallery_activity) {
-            downloadAllGalleryMedia();
-            return true;
-        }
-
-        return false;
-    }
-
     public void downloadAllGalleryMedia() {
         // Check if download locations are set for all media types
         // Gallery can contain images, GIFs, and videos, so we need to check all relevant locations
@@ -763,55 +430,22 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     @Override
     public void setToHomeScreen(int viewPagerPosition) {
-        if (gallery != null && viewPagerPosition >= 0 && viewPagerPosition < gallery.size()) {
-            WallpaperSetter.set(executor, new Handler(), gallery.get(viewPagerPosition).url, WallpaperSetter.HOME_SCREEN, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
-
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.HOME_SCREEN);
     }
 
     @Override
     public void setToLockScreen(int viewPagerPosition) {
-        if (gallery != null && viewPagerPosition >= 0 && viewPagerPosition < gallery.size()) {
-            WallpaperSetter.set(executor, new Handler(), gallery.get(viewPagerPosition).url, WallpaperSetter.LOCK_SCREEN, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
-
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.LOCK_SCREEN);
     }
 
     @Override
     public void setToBoth(int viewPagerPosition) {
-        if (gallery != null && viewPagerPosition >= 0 && viewPagerPosition < gallery.size()) {
-            WallpaperSetter.set(executor, new Handler(), gallery.get(viewPagerPosition).url, WallpaperSetter.BOTH_SCREENS, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.BOTH_SCREENS);
+    }
 
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewRedditGalleryActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
+    private void setWallpaper(int viewPagerPosition, int setTo) {
+        if (viewPagerPosition >= 0 && viewPagerPosition < gallery.size()) {
+            WallpaperSetter.set(executor, gallery.get(viewPagerPosition).url, setTo, this);
         }
     }
 

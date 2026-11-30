@@ -11,11 +11,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -177,11 +174,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
         handler = new Handler(Looper.getMainLooper());
 
-        // Reddit Jr. dropped the "use bottom toolbar in media viewer" option and made the bottom
-        // bar the default (it carries the rotate action), so the top toolbar upstream reinstated
-        // never shows here.
-        binding.toolbarViewImgurMediaActivity.setVisibility(View.GONE);
-
         viewGalleryViewModel = new ViewModelProvider(this).get(ViewGalleryViewModel.class);
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), new OnApplyWindowInsetsListener() {
@@ -189,10 +181,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
             @Override
             public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
                 Insets allInsets = Utils.getInsets(insets, false, false);
-                ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) binding.toolbarViewImgurMediaActivity.getLayoutParams();
-                params.topMargin = allInsets.top;
-                binding.toolbarViewImgurMediaActivity.setLayoutParams(params);
-
                 viewGalleryViewModel.setInsets(allInsets);
                 return WindowInsetsCompat.CONSUMED;
             }
@@ -489,28 +477,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         }
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.view_imgur_media_activity, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(typeface, menu.getItem(i), null);
-        }
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        } else if (item.getItemId() == R.id.action_download_all_imgur_album_media_view_imgur_media_activity) {
-            downloadAllImgurAlbumMedia();
-            return true;
-        }
-
-        return false;
-    }
-
     public void downloadAllImgurAlbumMedia() {
         ArrayList<ImgurMedia> images = Objects.requireNonNull(mImages);
         // Check if download locations are set for all media types
@@ -567,55 +533,22 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     @Override
     public void setToHomeScreen(int viewPagerPosition) {
-        if (mImages != null && viewPagerPosition >= 0 && viewPagerPosition < mImages.size()) {
-            WallpaperSetter.set(executor, handler, mImages.get(viewPagerPosition).getLink(), WallpaperSetter.HOME_SCREEN, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
-
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.HOME_SCREEN);
     }
 
     @Override
     public void setToLockScreen(int viewPagerPosition) {
-        if (mImages != null && viewPagerPosition >= 0 && viewPagerPosition < mImages.size()) {
-            WallpaperSetter.set(executor, handler, mImages.get(viewPagerPosition).getLink(), WallpaperSetter.LOCK_SCREEN, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
-
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.LOCK_SCREEN);
     }
 
     @Override
     public void setToBoth(int viewPagerPosition) {
-        if (mImages != null && viewPagerPosition >= 0 && viewPagerPosition < mImages.size()) {
-            WallpaperSetter.set(executor, handler, mImages.get(viewPagerPosition).getLink(), WallpaperSetter.BOTH_SCREENS, this,
-                    new WallpaperSetter.SetWallpaperListener() {
-                        @Override
-                        public void success() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.wallpaper_set, Toast.LENGTH_SHORT).show();
-                        }
+        setWallpaper(viewPagerPosition, WallpaperSetter.BOTH_SCREENS);
+    }
 
-                        @Override
-                        public void failed() {
-                            Toast.makeText(ViewImgurMediaActivity.this, R.string.error_set_wallpaper, Toast.LENGTH_SHORT).show();
-                        }
-                    });
+    private void setWallpaper(int viewPagerPosition, int setTo) {
+        if (mImages != null && viewPagerPosition >= 0 && viewPagerPosition < mImages.size()) {
+            WallpaperSetter.set(executor, mImages.get(viewPagerPosition).getLink(), setTo, this);
         }
     }
 

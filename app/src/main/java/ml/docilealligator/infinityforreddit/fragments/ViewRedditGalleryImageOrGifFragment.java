@@ -4,10 +4,8 @@ import android.Manifest;
 import android.app.job.JobInfo;
 import android.app.job.JobScheduler;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -19,16 +17,12 @@ import android.text.TextUtils;
 import android.text.util.Linkify;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
@@ -50,7 +44,6 @@ import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
 import me.saket.bettermovementmethod.BetterLinkMovementMethod;
-import ml.docilealligator.infinityforreddit.BuildConfig;
 import ml.docilealligator.infinityforreddit.ImageOkHttpClient;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
@@ -67,6 +60,7 @@ import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
+import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -110,8 +104,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         binding = FragmentViewRedditGalleryImageOrGifBinding.inflate(inflater, container, false);
 
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
-
-        setHasOptionsMenu(true);
 
         media = Objects.requireNonNull(requireArguments().getParcelable(EXTRA_REDDIT_GALLERY_MEDIA));
         glide = Glide.with(activity);
@@ -375,42 +367,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         }
     }
 
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.view_reddit_gallery_image_or_gif_fragment, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, null);
-        }
-        super.onCreateOptionsMenu(menu, inflater);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.action_download_view_reddit_gallery_image_or_gif_fragment) {
-            if (isDownloading) {
-                return false;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-            return true;
-        } else if (itemId == R.id.action_share_view_reddit_gallery_image_or_gif_fragment) {
-            if (media.mediaType == Post.Gallery.TYPE_GIF) {
-                shareGif();
-            } else {
-                shareImage();
-            }
-            return true;
-        } else if (itemId == R.id.action_set_wallpaper_view_reddit_gallery_image_or_gif_fragment) {
-            //setWallpaper();
-            Toast.makeText(activity, Integer.toString(activity.getWindow().getDecorView().getSystemUiVisibility()), Toast.LENGTH_SHORT).show();
-            return true;
-        }
-
-        return false;
-    }
-
     private void requestPermissionAndDownload() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             if (ContextCompat.checkSelfPermission(activity,
@@ -515,14 +471,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
                             new CopyImageFile.CopyImageFileListener() {
                                 @Override
                                 public void saveSuccess(File imageFile) {
-                                    Uri uri = FileProvider.getUriForFile(activity,
-                                            BuildConfig.APPLICATION_ID + ".provider", imageFile);
-                                    Intent shareIntent = new Intent();
-                                    shareIntent.setAction(Intent.ACTION_SEND);
-                                    shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                    shareIntent.setType("image/*");
-                                    shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
+                                    ShareImageFile.share(activity, imageFile, "image/*");
                                 }
 
                                 @Override
@@ -562,14 +511,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
                             new SaveGIFToFile.SaveGIFToFileListener() {
                                 @Override
                                 public void saveSuccess(File imageFile) {
-                                    Uri uri = FileProvider.getUriForFile(activity,
-                                            BuildConfig.APPLICATION_ID + ".provider", imageFile);
-                                    Intent shareIntent = new Intent();
-                                    shareIntent.setAction(Intent.ACTION_SEND);
-                                    shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-                                    shareIntent.setType("image/*");
-                                    shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
+                                    ShareImageFile.share(activity, imageFile, "image/*");
                                 }
 
                                 @Override

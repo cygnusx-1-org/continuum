@@ -52,24 +52,6 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.appbar.AppBarLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/AppTheme.AppBarOverlay"
-                    android:background="#00000000"
-                    android:animateLayoutChanges="true">
-
-                    <androidx.appcompat.widget.Toolbar
-                        android:id="@+id/toolbar_view_imgur_media_activity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:minHeight="?attr/actionBarSize"
-                        app:navigationIcon="?attr/homeAsUpIndicator"
-                        app:popupTheme="@style/AppTheme.PopupOverlay"
-                        android:background="#00000000" />
-
-                </com.google.android.material.appbar.AppBarLayout>
-
             </FrameLayout>
 
         </androidx.core.widget.NestedScrollView>

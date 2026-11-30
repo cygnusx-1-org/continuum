@@ -152,14 +152,8 @@
 
     <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
         app:defaultValue="false"
-        app:key="media_focused_scrolling_gallery"
-        app:summary="@string/settings_gallery_scrolling_list_summary"
-        app:title="@string/settings_gallery_scrolling_list_title" />
-
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
-        app:defaultValue="true"
-        app:key="gallery_image_numbers"
-        app:summary="@string/settings_gallery_image_numbers_summary"
-        app:title="@string/settings_gallery_image_numbers_title" />
+        app:key="swipe_vertically_through_gallery"
+        app:summary="@string/settings_gallery_vertical_swipe_summary"
+        app:title="@string/settings_gallery_vertical_swipe_title" />
 
 </PreferenceScreen>

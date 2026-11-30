@@ -111,7 +111,7 @@ public final class Utils {
                         mediaMetadataMap = new HashMap<>();
                     }
 
-                    MediaMetadata.MediaItem item = new MediaMetadata.MediaItem(0, 0, "https://v.redd.it/link/" + linkId + "/asset/" + id + "/HLSPlaylist.m3u8", null);
+                    MediaMetadata.MediaItem item = new MediaMetadata.MediaItem(0, 0, "https://v.redd.it/link/" + linkId + "/asset/" + id + "/HLSPlaylist.m3u8");
                     MediaMetadata mediaMetadata = new MediaMetadata(id, "Video", item, item);
                     mediaMetadataMap.put(id, mediaMetadata);
 
@@ -208,7 +208,7 @@ public final class Utils {
 
                 MediaMetadata mediaMetadata = mediaMetadataMap.get(id);
                 if (mediaMetadata == null) {
-                    MediaMetadata.MediaItem item = new MediaMetadata.MediaItem(0, 0, "https://v.redd.it/link/" + linkId + "/asset/" + id + "/HLSPlaylist.m3u8", null);
+                    MediaMetadata.MediaItem item = new MediaMetadata.MediaItem(0, 0, "https://v.redd.it/link/" + linkId + "/asset/" + id + "/HLSPlaylist.m3u8");
                     mediaMetadata = new MediaMetadata(id, "Video", item, item);
                     mediaMetadataMap.put(id, mediaMetadata);
                 }
