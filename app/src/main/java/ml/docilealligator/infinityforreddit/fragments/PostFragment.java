@@ -1366,22 +1366,19 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             return null;
         });
 
-        binding.recyclerViewPostFragment.setAdapter(mAdapter.withLoadStateFooter(new Paging3LoadingStateAdapter(mActivity, mCustomThemeWrapper, R.string.load_more_posts_error,
+        binding.recyclerViewPostFragment.setAdapter(mAdapter.withLoadStateFooter(new Paging3LoadingStateAdapter(mCustomThemeWrapper, R.string.load_more_posts_error,
                 view -> mAdapter.retry())));
     }
 
     @Override
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         inflater.inflate(R.menu.post_fragment, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, menu.getItem(i), null);
-        }
         lazyModeItem = menu.findItem(R.id.action_lazy_mode_post_fragment);
 
         if (isInLazyMode) {
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, lazyModeItem, getString(R.string.action_stop_lazy_mode));
+            lazyModeItem.setTitle(getString(R.string.action_stop_lazy_mode));
         } else {
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, lazyModeItem, getString(R.string.action_start_lazy_mode));
+            lazyModeItem.setTitle(getString(R.string.action_start_lazy_mode));
         }
 
         if (mActivity instanceof FilteredPostsActivity) {
@@ -1689,10 +1686,6 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
     /**
      * The resume cache key for this feed, or null when the setting is off or the listing is not one
      * worth resuming onto.
-     *
-     * <p>Deliberately not {@code MainPageTabsUtils.userKey}: that is keyed on the main page's own
-     * tab-type constants, which are a different enumeration from {@link PostType}, and this has to
-     * name feeds that never appear as a tab at all.
      */
     @Nullable
     private String buildFeedKey() {
@@ -2003,9 +1996,6 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         binding.swipeRefreshLayoutPostFragment.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutPostFragment.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.fetchPostInfoTextViewPostFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchPostInfoTextViewPostFragment.setTypeface(mActivity.typeface);
-        }
     }
 
     @Override

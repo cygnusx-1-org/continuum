@@ -235,9 +235,6 @@ public class MultiRedditListingFragment extends Fragment implements FragmentComm
         }
 
         binding.fetchMultiRedditListingInfoTextViewMultiRedditListingFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchMultiRedditListingInfoTextViewMultiRedditListingFragment.setTypeface(mActivity.typeface);
-        }
     }
 
     @Override

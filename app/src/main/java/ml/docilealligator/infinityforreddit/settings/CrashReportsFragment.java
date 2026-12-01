@@ -188,7 +188,6 @@ public class CrashReportsFragment extends Fragment {
                     MenuItemCompat.setIconTintList(item, ColorStateList
                             .valueOf(mCustomThemeWrapper.getToolbarPrimaryTextAndIconColor()));
                 }
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, item, null);
             }
         }
         return true;

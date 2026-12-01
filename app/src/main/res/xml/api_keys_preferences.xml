@@ -5,13 +5,13 @@
     <!-- Summary is set in code (APIKeysPreferenceFragment) so the "RedReader" word can be colored;
          setting it here too would block the spanned version (Preference.setSummary compares with
          TextUtils.equals, which ignores spans, so identical text is treated as no change). -->
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="@string/enable_api_key_overrides_pref_key"
         app:iconSpaceReserved="false"
         app:title="@string/settings_enable_api_key_overrides_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         android:defaultValue="@string/default_client_id"
         android:dependency="@string/enable_api_key_overrides_pref_key"
         android:key="@string/client_id_pref_key"
@@ -20,7 +20,7 @@
         app:iconSpaceReserved="false"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         android:dependency="@string/enable_api_key_overrides_pref_key"
         android:key="@string/user_agent_pref_key"
         android:title="@string/settings_user_agent_title"
@@ -28,7 +28,7 @@
         app:iconSpaceReserved="false"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         android:defaultValue="@string/default_redirect_uri"
         android:dependency="@string/enable_api_key_overrides_pref_key"
         android:key="@string/redirect_uri_pref_key"

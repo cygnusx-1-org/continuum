@@ -9,21 +9,18 @@ import com.bumptech.glide.request.RequestOptions;
 import java.util.ArrayList;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemSelectedSubredditBinding;
 import ml.docilealligator.infinityforreddit.multireddit.ExpandedSubredditInMultiReddit;
 
 public class SelectedSubredditsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private final BaseActivity activity;
     private final CustomThemeWrapper customThemeWrapper;
     private final RequestManager glide;
     private final ArrayList<ExpandedSubredditInMultiReddit> subreddits;
 
-    public SelectedSubredditsRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper,
+    public SelectedSubredditsRecyclerViewAdapter(CustomThemeWrapper customThemeWrapper,
                                                  RequestManager glide,
                                                  ArrayList<ExpandedSubredditInMultiReddit> subreddits) {
-        this.activity = activity;
         this.customThemeWrapper = customThemeWrapper;
         this.glide = glide;
         this.subreddits = subreddits;
@@ -90,10 +87,6 @@ public class SelectedSubredditsRecyclerViewAdapter extends RecyclerView.Adapter<
 
             binding.subredditNameItemSelectedSubreddit.setTextColor(customThemeWrapper.getPrimaryIconColor());
             binding.deleteImageViewItemSelectedSubreddit.setColorFilter(customThemeWrapper.getPrimaryIconColor(), android.graphics.PorterDuff.Mode.SRC_IN);
-
-            if (activity.typeface != null) {
-                binding.subredditNameItemSelectedSubreddit.setTypeface(activity.typeface);
-            }
 
             // Read the position once, at click time. notifyItemRemoved starts a ~250ms disappear
             // animation during which the row is still laid out and still takes touches, and its

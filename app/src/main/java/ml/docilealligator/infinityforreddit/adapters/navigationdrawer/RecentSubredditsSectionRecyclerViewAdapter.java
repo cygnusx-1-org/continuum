@@ -157,9 +157,6 @@ public class RecentSubredditsSectionRecyclerViewAdapter extends RecyclerView.Ada
         MenuGroupTitleViewHolder(@NonNull ItemNavDrawerMenuGroupTitleBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.titleTextViewItemNavDrawerMenuGroupTitle.setTypeface(baseActivity.typeface);
-            }
             binding.titleTextViewItemNavDrawerMenuGroupTitle.setTextColor(secondaryTextColor);
             binding.collapseIndicatorImageViewItemNavDrawerMenuGroupTitle.setColorFilter(secondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
@@ -171,9 +168,6 @@ public class RecentSubredditsSectionRecyclerViewAdapter extends RecyclerView.Ada
         RecentSubredditViewHolder(@NonNull ItemNavDrawerSubscribedThingBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.thingNameTextViewItemNavDrawerSubscribedThing.setTypeface(baseActivity.typeface);
-            }
             binding.thingNameTextViewItemNavDrawerSubscribedThing.setTextColor(primaryTextColor);
         }
     }

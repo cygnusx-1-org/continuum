@@ -349,9 +349,6 @@ public class EditProfileActivity extends BaseActivity {
         applyAppBarScrollFlagsIfApplicable(binding.collapsingToolbarLayoutEditProfileActivity);
         binding.rootLayoutViewEditProfileActivity.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
         changeColorTextView(binding.contentViewEditProfileActivity, mCustomThemeWrapper.getPrimaryTextColor());
-        if (typeface != null) {
-            Utils.setFontToAllTextViews(binding.rootLayoutViewEditProfileActivity, typeface);
-        }
     }
 
     private void changeColorTextView(ViewGroup viewGroup, int color) {

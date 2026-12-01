@@ -11,7 +11,6 @@ import ml.docilealligator.infinityforreddit.activities.CommentFilterPreferenceAc
 import ml.docilealligator.infinityforreddit.commentfilter.CommentFilter;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentCommentFilterOptionsBottomSheetBinding;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class CommentFilterOptionsBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -49,10 +48,6 @@ public class CommentFilterOptionsBottomSheetFragment extends LandscapeExpandedRo
             activity.deleteCommentFilter(commentFilter);
             dismiss();
         });
-
-        if (activity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), activity.typeface);
-        }
 
         return binding.getRoot();
     }

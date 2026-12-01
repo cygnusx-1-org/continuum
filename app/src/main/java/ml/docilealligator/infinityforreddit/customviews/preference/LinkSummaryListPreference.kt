@@ -9,14 +9,14 @@ import android.widget.TextView
 import androidx.preference.PreferenceViewHolder
 
 /**
- * A [CustomFontListPreference] whose summary can carry links: a tap on a [ClickableSpan] in it
+ * A [ThemedListPreference] whose summary can carry links: a tap on a [ClickableSpan] in it
  * runs the span, and a tap anywhere else opens the list as usual.
  *
  * The summary view is not given a movement method, which would make the whole of it clickable and
  * swallow the row's own tap; only a touch that lands on a link is taken.
  */
 class LinkSummaryListPreference(context: Context, attrs: AttributeSet?) :
-    CustomFontListPreference(context, attrs) {
+    ThemedListPreference(context, attrs) {
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)

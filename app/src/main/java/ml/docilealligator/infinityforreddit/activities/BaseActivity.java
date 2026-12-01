@@ -18,7 +18,6 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -29,7 +28,6 @@ import android.view.Display;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.SubMenu;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,7 +36,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -65,31 +62,23 @@ import java.lang.reflect.Field;
 import java.util.ArrayDeque;
 import java.util.Locale;
 import java.util.Objects;
-import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.account.Account;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.customviews.slidr.Slidr;
 import ml.docilealligator.infinityforreddit.customviews.slidr.widget.SliderPanel;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.FontStyle;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
+import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.TextToSpeechHelper;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PostLayoutBottomSheetFragment;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.TextToSpeechViewModel;
 import org.greenrobot.eventbus.EventBus;
 
-public abstract class BaseActivity extends AppCompatActivity implements CustomFontReceiver, Restorable {
+public abstract class BaseActivity extends AppCompatActivity implements Restorable {
 
     /** How far down its scrolling view a plain screen was. See {@link #saveResumeState}. */
     private static final String STATE_RESUME_SCROLL_Y = "RSY";
@@ -121,12 +110,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     private int systemVisibilityToolbarCollapsed = 0;
     private boolean shouldTrackFullscreenMediaPeekTouchEvent;
     public CustomThemeWrapper customThemeWrapper;
-    @Nullable
-    public Typeface typeface;
-    @Nullable
-    public Typeface titleTypeface;
-    @Nullable
-    public Typeface contentTypeface;
     @Nullable
     public SliderPanel mSliderPanel;
     @Nullable
@@ -174,16 +157,16 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
             case 0:
                 AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
                 getTheme().applyStyle(R.style.Theme_Normal, true);
-                customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                customThemeWrapper.setThemeType(CustomThemeWrapper.LIGHT);
                 break;
             case 1:
                 AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
                 if(mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
                     getTheme().applyStyle(R.style.Theme_Normal_AmoledDark, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.AMOLED);
                 } else {
                     getTheme().applyStyle(R.style.Theme_Normal_NormalDark, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.DARK);
                 }
                 break;
             case 2:
@@ -194,14 +177,14 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 }
                 if((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_NO) {
                     getTheme().applyStyle(R.style.Theme_Normal, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.LIGHT);
                 } else {
                     if(mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
                         getTheme().applyStyle(R.style.Theme_Normal_AmoledDark, true);
-                        customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
+                        customThemeWrapper.setThemeType(CustomThemeWrapper.AMOLED);
                     } else {
                         getTheme().applyStyle(R.style.Theme_Normal_NormalDark, true);
-                        customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
+                        customThemeWrapper.setThemeType(CustomThemeWrapper.DARK);
                     }
                 }
         }
@@ -214,23 +197,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
             changeStatusBarIconColor = false;
         }
 
-        getTheme().applyStyle(FontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, TitleFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, ContentFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(FontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()))).getResId(), true);
+        TextSize.applyTo(getTheme(), mSharedPreferences);
 
         Window window = getWindow();
         View decorView = window.getDecorView();
@@ -881,15 +848,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         if (toolbar.getOverflowIcon() != null) {
             toolbar.getOverflowIcon().setColorFilter(customThemeWrapper.getToolbarPrimaryTextAndIconColor(), android.graphics.PorterDuff.Mode.SRC_IN);
         }
-        if (typeface != null) {
-            toolbar.addOnLayoutChangeListener((view, i, i1, i2, i3, i4, i5, i6, i7) -> {
-                for (int j = 0; j < toolbar.getChildCount(); j++) {
-                    if (toolbar.getChildAt(j) instanceof TextView) {
-                        ((TextView) toolbar.getChildAt(j)).setTypeface(typeface);
-                    }
-                }
-            });
-        }
     }
 
     protected void applyAppBarScrollFlagsIfApplicable(CollapsingToolbarLayout collapsingToolbarLayout) {
@@ -919,13 +877,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 if (((MenuItemImpl) item).requestsActionButton()) {
                     MenuItemCompat.setIconTintList(item, ColorStateList
                             .valueOf(customThemeWrapper.getToolbarPrimaryTextAndIconColor()));
-                }
-                Utils.setTitleWithCustomFontToMenuItem(typeface, item, null);
-                SubMenu subMenu = item.getSubMenu();
-                if (subMenu != null) {
-                    for (int j = 0; j < subMenu.size(); j++) {
-                        Utils.setTitleWithCustomFontToMenuItem(typeface, subMenu.getItem(j), null);
-                    }
                 }
             }
         }
@@ -1048,13 +999,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                     SharedPreferencesUtils.getFloat(getDefaultSharedPreferences(), SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK_SENSITIVITY, "0.1")
             );
         }
-    }
-
-    @Override
-    public void setCustomFont(@Nullable Typeface typeface, @Nullable Typeface titleTypeface, @Nullable Typeface contentTypeface) {
-        this.typeface = typeface;
-        this.titleTypeface = titleTypeface;
-        this.contentTypeface = contentTypeface;
     }
 
 

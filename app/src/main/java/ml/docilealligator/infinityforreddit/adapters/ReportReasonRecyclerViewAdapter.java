@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemReportReasonBinding;
 import ml.docilealligator.infinityforreddit.thing.ReportReason;
@@ -15,14 +14,12 @@ import ml.docilealligator.infinityforreddit.thing.ReportReason;
 @SuppressWarnings("NullAway.Init")
 public class ReportReasonRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private final BaseActivity activity;
     private final ArrayList<ReportReason> generalReasons;
     private ArrayList<ReportReason> rules;
     private final int primaryTextColor;
     private final int colorAccent;
 
-    public ReportReasonRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper, ArrayList<ReportReason> generalReasons) {
-        this.activity = activity;
+    public ReportReasonRecyclerViewAdapter(CustomThemeWrapper customThemeWrapper, ArrayList<ReportReason> generalReasons) {
         this.generalReasons = generalReasons;
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         colorAccent = customThemeWrapper.getColorAccent();
@@ -94,10 +91,6 @@ public class ReportReasonRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
 
             binding.reasonTextViewItemReportReason.setTextColor(primaryTextColor);
             binding.checkBoxItemReportReason.setButtonTintList(ColorStateList.valueOf(colorAccent));
-
-            if (activity.typeface != null) {
-                binding.reasonTextViewItemReportReason.setTypeface(activity.typeface);
-            }
 
             binding.checkBoxItemReportReason.setOnClickListener(view -> {
                 for (int i = 0; i < generalReasons.size(); i++) {

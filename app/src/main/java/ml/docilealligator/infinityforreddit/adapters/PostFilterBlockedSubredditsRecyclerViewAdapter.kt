@@ -51,10 +51,6 @@ class PostFilterBlockedSubredditsRecyclerViewAdapter(
         init {
             binding.nameTextViewItemPostFilterBlockedSubreddit.setTextColor(primaryTextColor)
             binding.summaryTextViewItemPostFilterBlockedSubreddit.setTextColor(secondaryTextColor)
-            activity.typeface?.let {
-                binding.nameTextViewItemPostFilterBlockedSubreddit.typeface = it
-                binding.summaryTextViewItemPostFilterBlockedSubreddit.typeface = it
-            }
         }
 
         fun bind(blocked: PostFilterBlockedSubreddit) {

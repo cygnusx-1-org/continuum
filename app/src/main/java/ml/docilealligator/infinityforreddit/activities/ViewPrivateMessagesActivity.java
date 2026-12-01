@@ -351,9 +351,6 @@ public class ViewPrivateMessagesActivity extends BaseActivity implements Activit
         binding.editTextViewPrivateMessagesActivity.setHintTextColor(mSecondaryTextColor);
         mSendMessageIconColor = mCustomThemeWrapper.getSendMessageIconColor();
         binding.sendImageViewViewPrivateMessagesActivity.setColorFilter(mSendMessageIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        if (typeface != null) {
-            binding.editTextViewPrivateMessagesActivity.setTypeface(typeface);
-        }
     }
 
     @Override

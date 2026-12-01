@@ -28,17 +28,11 @@ import ml.docilealligator.infinityforreddit.adapters.PostCardPreviewStyle
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.databinding.ItemPostWithPreviewBinding
 import ml.docilealligator.infinityforreddit.databinding.MarkdownImageAndGifBlockBinding
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle
-import ml.docilealligator.infinityforreddit.font.FontFamily
-import ml.docilealligator.infinityforreddit.font.FontStyle
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle
+import ml.docilealligator.infinityforreddit.font.TextSize
 import ml.docilealligator.infinityforreddit.markdown.imageandgif.MarkdownMediaSize
 import ml.docilealligator.infinityforreddit.post.InlineBodyImageFixtures
 import ml.docilealligator.infinityforreddit.post.Post
 import ml.docilealligator.infinityforreddit.post.RedditPreviewFixtures
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -152,7 +146,7 @@ class PostPreviewSnapshotTest(private val case: Case) {
                                 arrayOf<Any>(
                                     Case(
                                         kind, fixture, swDp, LIGHT,
-                                        CustomThemeSharedPreferencesUtils.LIGHT, fixedHeight, hideText,
+                                        CustomThemeWrapper.LIGHT, fixedHeight, hideText,
                                     ),
                                 ),
                             )
@@ -165,7 +159,7 @@ class PostPreviewSnapshotTest(private val case: Case) {
                     arrayOf<Any>(
                         Case(
                             kind, fixture, 411, DARK,
-                            CustomThemeSharedPreferencesUtils.DARK,
+                            CustomThemeWrapper.DARK,
                             fixedHeight = false, hideTextPostContent = false,
                         ),
                     ),
@@ -179,7 +173,7 @@ class PostPreviewSnapshotTest(private val case: Case) {
                             arrayOf<Any>(
                                 Case(
                                     Kind.BODY_BLOCK, shape, swDp, LIGHT,
-                                    CustomThemeSharedPreferencesUtils.LIGHT, fixedHeight,
+                                    CustomThemeWrapper.LIGHT, fixedHeight,
                                     hideTextPostContent = false,
                                 ),
                             ),
@@ -192,8 +186,8 @@ class PostPreviewSnapshotTest(private val case: Case) {
         /** The theme overlay BaseActivity would layer on, as in [RoborazziLayoutTest]. */
         @StyleRes
         private fun themeOverlay(themeType: Int): Int = when (themeType) {
-            CustomThemeSharedPreferencesUtils.AMOLED -> R.style.Theme_Normal_AmoledDark
-            CustomThemeSharedPreferencesUtils.DARK -> R.style.Theme_Normal_NormalDark
+            CustomThemeWrapper.AMOLED -> R.style.Theme_Normal_AmoledDark
+            CustomThemeWrapper.DARK -> R.style.Theme_Normal_NormalDark
             else -> R.style.Theme_Normal
         }
     }
@@ -227,12 +221,8 @@ class PostPreviewSnapshotTest(private val case: Case) {
         val activity = controller.get()
         activity.setTheme(R.style.AppTheme)
         activity.theme.applyStyle(themeOverlay(case.themeType), true)
-        activity.theme.applyStyle(FontStyle.Normal.resId, true)
-        activity.theme.applyStyle(TitleFontStyle.Normal.resId, true)
-        activity.theme.applyStyle(ContentFontStyle.Normal.resId, true)
-        activity.theme.applyStyle(FontFamily.Default.resId, true)
-        activity.theme.applyStyle(TitleFontFamily.Default.resId, true)
-        activity.theme.applyStyle(ContentFontFamily.Default.resId, true)
+        // Nothing stored, so this is the default size of each kind of text.
+        TextSize.applyTo(activity.theme, activity.getSharedPreferences("text_size_test", 0))
         controller.create()
 
         val palette = Palette(case.themeType, activity.application)
@@ -407,11 +397,7 @@ class PostPreviewSnapshotTest(private val case: Case) {
 
     /** The real default palette for a theme type, read the way the app reads it. */
     private class Palette(themeType: Int, app: Application) {
-        private val wrapper = CustomThemeWrapper(
-            app.getSharedPreferences("light_theme_test", 0),
-            app.getSharedPreferences("dark_theme_test", 0),
-            app.getSharedPreferences("amoled_theme_test", 0),
-        ).apply { setThemeType(themeType) }
+        private val wrapper = CustomThemeWrapper().apply { setThemeType(themeType) }
 
         val pageBackground: Int = wrapper.backgroundColor
         val cardBackground: Int = wrapper.cardViewBackgroundColor

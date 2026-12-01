@@ -10,7 +10,6 @@ import android.app.job.JobScheduler;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
-import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -33,27 +32,20 @@ import app.futured.hauler.DragDirection;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedGson;
 import com.google.gson.JsonSyntaxException;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
-import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewRedditGalleryBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.FontStyle;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
 import ml.docilealligator.infinityforreddit.fragments.ViewRedditGalleryImageOrGifFragment;
 import ml.docilealligator.infinityforreddit.fragments.ViewRedditGalleryVideoFragment;
 import ml.docilealligator.infinityforreddit.post.Post;
@@ -68,7 +60,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 public class ViewRedditGalleryActivity extends AppCompatActivity
-        implements SetAsWallpaperCallback, CustomFontReceiver, Restorable, ResumeLaunchExtras {
+        implements SetAsWallpaperCallback, Restorable, ResumeLaunchExtras {
 
     public static final String EXTRA_POST = "EP";
     /**
@@ -85,8 +77,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     SharedPreferences sharedPreferences;
     @Inject
     Executor executor;
-    @Nullable
-    public Typeface typeface;
     // Assigned from the required EXTRA_POST intent extra after a finish()+return guard, so its
     // initialization along the early-return path can't be proven; live paths always set it.
     @SuppressWarnings("NullAway.Init")
@@ -102,7 +92,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     private int resumePage = -1;
     private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
             () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
-    // Settings > Post > Gallery Viewer: up and down change the item, sideways closes the gallery.
+    // Settings > Post > Gallery Viewer: up and down change the item instead of sideways.
     private boolean verticalSwipe;
     // Whether dragging the pager up or down is handled by the view that drags the screen away.
     private boolean haulerDismisses;
@@ -157,23 +147,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
                 }
         }
 
-        getTheme().applyStyle(FontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, TitleFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, ContentFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(FontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()))).getResId(), true);
+        TextSize.applyTo(getTheme(), sharedPreferences);
 
         binding = ActivityViewRedditGalleryBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -268,8 +242,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
                 break;
             case CLOSE:
                 finish();
-                overridePendingTransition(0, direction == MediaSwipeDetector.Direction.LEFT
-                        ? R.anim.slide_out_left : R.anim.slide_out_right);
+                overridePendingTransition(0, R.anim.slide_out_right);
                 break;
             case COMMENTS:
                 showComments();
@@ -451,11 +424,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     public int getCurrentPagePosition() {
         return binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
-    }
-
-    @Override
-    public void setCustomFont(@Nullable Typeface typeface, @Nullable Typeface titleTypeface, @Nullable Typeface contentTypeface) {
-        this.typeface = typeface;
     }
 
     public boolean isActionBarHidden() {

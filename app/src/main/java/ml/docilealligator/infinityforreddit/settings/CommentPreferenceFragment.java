@@ -9,10 +9,10 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat;
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
-public class CommentPreferenceFragment extends CustomFontPreferenceFragmentCompat {
+public class CommentPreferenceFragment extends ThemedPreferenceFragmentCompat {
 
     @Inject
     @Named("default")

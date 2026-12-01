@@ -5,7 +5,7 @@ import android.widget.Toast
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import ml.docilealligator.infinityforreddit.R
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.events.ChangePostFeedMaxResolutionEvent
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import org.greenrobot.eventbus.EventBus
@@ -14,7 +14,7 @@ import org.greenrobot.eventbus.EventBus
  * Settings that describe the device rather than the person using it, so they stay the same whichever
  * account is signed in: whether this hardware folds, and how large an image the feed will decode.
  */
-class DevicePreferenceFragment : CustomFontPreferenceFragmentCompat() {
+class DevicePreferenceFragment : ThemedPreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.device_preferences, rootKey)

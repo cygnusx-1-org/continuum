@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.preference.ListPreference
 import androidx.preference.SwitchPreference
 import ml.docilealligator.infinityforreddit.R
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.events.ChangeEnableSwipeActionSwitchEvent
 import ml.docilealligator.infinityforreddit.events.ChangeSwipeActionLevelsEvent
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
@@ -19,7 +19,7 @@ import org.greenrobot.eventbus.EventBus
  * nothing. Every level past the first starts empty, which is what makes a plain one-step swipe
  * the default without a mode to turn on first.
  */
-class PostSwipeActionPreferenceFragment : CustomFontPreferenceFragmentCompat() {
+class PostSwipeActionPreferenceFragment : ThemedPreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.post_swipe_action_preferences, rootKey)

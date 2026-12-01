@@ -311,10 +311,6 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
             binding.statusCommentMoreBottomSheetFragment.setVisibility(View.GONE);
         }
 
-        if (activity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), activity.typeface);
-        }
-
         return binding.getRoot();
     }
 

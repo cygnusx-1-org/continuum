@@ -246,7 +246,7 @@ public class SettingsActivity extends BaseActivity implements
                 } else if (fragment instanceof InterfacePreferenceFragment) {
                     setTitle(R.string.settings_interface_title);
                 } else if (fragment instanceof FontPreferenceFragment) {
-                    setTitle(R.string.settings_font_title);
+                    setTitle(R.string.settings_text_size_title);
                 } else if (fragment instanceof GesturesAndButtonsPreferenceFragment) {
                     setTitle(R.string.settings_gestures_and_buttons_title);
                 } else if (fragment instanceof PostPreferenceFragment) {

@@ -104,29 +104,6 @@ public abstract class PostBaseViewHolder extends PostViewHolder {
 
         setItemViewBackgroundColor(false);
 
-        if (mActivity.typeface != null) {
-            subredditTextView.setTypeface(mActivity.typeface);
-            userTextView.setTypeface(mActivity.typeface);
-            postTimeTextView.setTypeface(mActivity.typeface);
-            if (typeTextView != null) {
-                typeTextView.setTypeface(mActivity.typeface);
-            }
-            if (spoilerTextView != null) {
-                spoilerTextView.setTypeface(mActivity.typeface);
-            }
-            if (nsfwTextView != null) {
-                nsfwTextView.setTypeface(mActivity.typeface);
-            }
-            if (flairTextView != null) {
-                flairTextView.setTypeface(mActivity.typeface);
-            }
-            upvoteButton.setTypeface(mActivity.typeface);
-            commentsCountButton.setTypeface(mActivity.typeface);
-        }
-        if (mActivity.titleTypeface != null) {
-            titleTextView.setTypeface(mActivity.titleTypeface);
-        }
-
         subredditTextView.setTextColor(host.subredditColor());
         userTextView.setTextColor(host.usernameColor());
         postTimeTextView.setTextColor(host.secondaryTextColor());

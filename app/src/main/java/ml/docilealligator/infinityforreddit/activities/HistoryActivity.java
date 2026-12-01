@@ -198,10 +198,10 @@ public class HistoryActivity extends BaseActivity implements ActivityToolbarInte
             new TabLayoutMediator(binding.tabLayoutTabLayoutHistoryActivityActivity, binding.viewPagerHistoryActivity, (tab, position) -> {
                 switch (position) {
                     case 0:
-                        Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.posts));
+                        tab.setText(getString(R.string.posts));
                         break;
                     case 1:
-                        Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.comments));
+                        tab.setText(getString(R.string.comments));
                         break;
                 }
             }).attach();

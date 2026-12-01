@@ -74,10 +74,6 @@ public class NsfwAndSpoilerFragment extends Fragment {
 
         binding.getRoot().setBackgroundColor(mActivity.customThemeWrapper.getBackgroundColor());
 
-        if (mActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mActivity.typeface);
-        }
-
         boolean enableNsfw = nsfwAndBlurringSharedPreferences.getBoolean(AccountScope.key(mActivity.accountName, SharedPreferencesUtils.NSFW_BASE), false);
         blurNsfw = nsfwAndBlurringSharedPreferences.getBoolean(AccountScope.key(mActivity.accountName, SharedPreferencesUtils.BLUR_NSFW_BASE), true);
         doNotBlurNsfwInNsfwSubreddits = nsfwAndBlurringSharedPreferences.getBoolean(AccountScope.key(mActivity.accountName, SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS), false);

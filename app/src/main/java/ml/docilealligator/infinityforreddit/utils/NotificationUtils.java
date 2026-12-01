@@ -24,13 +24,11 @@ public class NotificationUtils {
     public static final String CHANNEL_ID_DOWNLOAD_GIF = "download_gif";
     public static final String CHANNEL_DOWNLOAD_GIF = "Download Gif";
     public static final String CHANNEL_ID_MATERIAL_YOU = "material_you";
-    public static final String CHANNEL_MATERIAL_YOU = "Material You";
     public static final int SUBMIT_POST_SERVICE_NOTIFICATION_ID = 10000;
     public static final int DOWNLOAD_REDDIT_VIDEO_NOTIFICATION_ID = 20000;
     public static final int DOWNLOAD_VIDEO_NOTIFICATION_ID = 30000;
     public static final int DOWNLOAD_IMAGE_NOTIFICATION_ID = 40000;
     public static final int DOWNLOAD_GIF_NOTIFICATION_ID = 50000;
-    public static final int MATERIAL_YOU_NOTIFICATION_ID = 60000;
     public static final int EDIT_PROFILE_SERVICE_NOTIFICATION_ID = 70000;
     public static final int REMINDER_NOTIFICATION_ID = 80000;
 

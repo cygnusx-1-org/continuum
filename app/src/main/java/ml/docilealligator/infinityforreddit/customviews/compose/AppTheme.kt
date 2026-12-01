@@ -1,34 +1,21 @@
 package ml.docilealligator.infinityforreddit.customviews.compose
 
-import androidx.compose.runtime.getValue
-import android.content.Context
-import android.content.SharedPreferences
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import android.content.res.Resources
+import android.util.TypedValue
+import androidx.annotation.AttrRes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.flow.onEach
-import ml.docilealligator.infinityforreddit.Infinity
-import ml.docilealligator.infinityforreddit.customtheme.CustomTheme
+import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
-import ml.docilealligator.infinityforreddit.customtheme.LocalCustomThemeRepository
-import ml.docilealligator.infinityforreddit.font.FontStyle
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils
-import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
+import ml.docilealligator.infinityforreddit.font.TextSize
 
-val LocalAppTheme = staticCompositionLocalOf<CustomTheme> {
+val LocalAppTheme = staticCompositionLocalOf<CustomThemeWrapper> {
     error("No default theme values")
 }
 
@@ -37,9 +24,6 @@ val LocalTypography = staticCompositionLocalOf<Typography> {
 }
 
 class Typography(
-    val fontFamily: FontFamily?,
-    val titleFontFamily: FontFamily?,
-    val contentFontFamily: FontFamily?,
     val fontSize: FontSize,
     val titleFontSize: TitleFontSize,
     val contentFontSize: ContentFontSize
@@ -71,108 +55,45 @@ class ContentFontSize(
 )
 
 @Composable
-fun AppTheme(themeType: Int, sharedPreferences: SharedPreferences, content: @Composable () -> Unit) {
-    val context = LocalContext.current
-    // Both of these are remembered rather than rebuilt each pass. collectAsState keys its collection
-    // on the flow instance, so a repository built fresh every recomposition yields a fresh flow and
-    // tears down and restarts the database collection every time anything here recomposes — starting
-    // with the recomposition that onEach itself triggers by setting themeLoaded.
-    val localCustomThemeRepository = remember(context) {
-        LocalCustomThemeRepository(((context.applicationContext) as Infinity).mRedditDataRoomDatabase)
-    }
-    // Held as the state object, not a `by` delegate, so onEach below writes to this remembered
-    // instance rather than to whatever the enclosing recomposition captured.
-    val themeLoadedState = remember { mutableStateOf(false) }
-    val themeLoaded by themeLoadedState
-    val typography by remember {
-        mutableStateOf(getTypography(context, sharedPreferences))
+fun AppTheme(themeType: Int, content: @Composable () -> Unit) {
+    val theme = LocalContext.current.theme
+    val typography = remember(theme) { getTypography(theme) }
+
+    val customThemeWrapper = remember(themeType) {
+        CustomThemeWrapper().apply { setThemeType(themeType) }
     }
 
-    val currentThemeFlow = remember(localCustomThemeRepository, themeType) {
-        when (themeType) {
-            CustomThemeSharedPreferencesUtils.LIGHT -> localCustomThemeRepository.currentLightCustomThemeFlow
-            CustomThemeSharedPreferencesUtils.DARK -> localCustomThemeRepository.currentDarkCustomThemeFlow
-            CustomThemeSharedPreferencesUtils.AMOLED -> localCustomThemeRepository.currentAmoledCustomThemeFlow
-            else -> localCustomThemeRepository.currentLightCustomThemeFlow
-        }.onEach {
-            themeLoadedState.value = true
+    CompositionLocalProvider(
+        LocalAppTheme provides customThemeWrapper,
+        LocalTypography provides typography
+    ) {
+        MaterialTheme {
+            content()
         }
-    }
-
-    val customTheme by currentThemeFlow.collectAsState(null)
-
-    if (themeLoaded) {
-        CompositionLocalProvider(
-            LocalAppTheme provides (customTheme ?: getDefaultTheme(context, themeType)),
-            LocalTypography provides typography
-        ) {
-            MaterialTheme {
-                content()
-            }
-        }
-    } else {
-        Box(modifier = Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.05f)))
     }
 }
 
-private fun getDefaultTheme(context: Context, themeType: Int): CustomTheme {
-    return when(themeType) {
-        CustomThemeSharedPreferencesUtils.LIGHT -> CustomThemeWrapper.getIndigo(context)
-        CustomThemeSharedPreferencesUtils.DARK -> CustomThemeWrapper.getIndigoDark(context)
-        CustomThemeSharedPreferencesUtils.AMOLED -> CustomThemeWrapper.getIndigoAmoled(context)
-        else -> CustomThemeWrapper.getIndigo(context)
+/** The text sizes of the activity's theme, which has the chosen [TextSize] steps applied. */
+private fun getTypography(theme: Resources.Theme): Typography {
+    fun size(@AttrRes attribute: Int): TextUnit {
+        val value = TypedValue()
+        theme.resolveAttribute(attribute, value, true)
+        // The text size styles give every size in sp.
+        return TypedValue.complexToFloat(value.data).sp
     }
-}
-
-private fun getTypography(context: Context, sharedPreferences: SharedPreferences): Typography {
-    val fontFamily = getFontFamily(context, sharedPreferences.getString(SharedPreferencesUtils.FONT_FAMILY_KEY, ml.docilealligator.infinityforreddit.font.FontFamily.Default.name))
-    val titleFontFamily = getFontFamily(context, sharedPreferences.getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, ml.docilealligator.infinityforreddit.font.TitleFontFamily.Default.name))
-    val contentFontFamily = getFontFamily(context, sharedPreferences.getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ml.docilealligator.infinityforreddit.font.ContentFontFamily.Default.name))
-
-    val fontSize = getFontSize(sharedPreferences)
-    val titleFontSize = getTitleFontSize(sharedPreferences)
-    val contentFontSize = getContentFontSize(sharedPreferences)
 
     return Typography(
-        fontFamily, titleFontFamily, contentFontFamily, fontSize, titleFontSize, contentFontSize
+        FontSize(
+            size(R.attr.font_default), size(R.attr.font_10), size(R.attr.font_12),
+            size(R.attr.font_16), size(R.attr.font_18), size(R.attr.font_20)
+        ),
+        TitleFontSize(
+            size(R.attr.title_font_default), size(R.attr.title_font_12), size(R.attr.title_font_16),
+            size(R.attr.title_font_18), size(R.attr.title_font_20)
+        ),
+        ContentFontSize(
+            size(R.attr.content_font_default), size(R.attr.content_font_12), size(R.attr.content_font_16),
+            size(R.attr.content_font_18), size(R.attr.content_font_20)
+        )
     )
-}
-
-private fun getFontFamily(context: Context, fontFamily: String?): FontFamily? {
-    return when (fontFamily) {
-        "Default" -> null
-        "Custom" -> (context.applicationContext as Infinity).typeface?.let { FontFamily(it) }
-        else -> null
-    }
-}
-
-private fun getFontSize(sharedPreferences: SharedPreferences): FontSize {
-    return when (sharedPreferences.getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name)) {
-        "XSmall" -> FontSize(10.sp, 8.sp, 10.sp, 12.sp, 14.sp, 16.sp)
-        "Small" -> FontSize(12.sp, 10.sp, 12.sp, 14.sp, 16.sp, 18.sp)
-        "Large" -> FontSize(16.sp, 12.sp, 14.sp, 18.sp, 20.sp, 22.sp)
-        "XLarge" -> FontSize(18.sp, 14.sp, 16.sp, 20.sp, 22.sp, 24.sp)
-        else -> FontSize(14.sp, 10.sp, 12.sp, 16.sp, 18.sp, 20.sp)
-    }
-}
-
-private fun getTitleFontSize(sharedPreferences: SharedPreferences): TitleFontSize {
-    return when (sharedPreferences.getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, FontStyle.Normal.name)) {
-        "XSmall" -> TitleFontSize(10.sp, 10.sp, 12.sp, 14.sp, 16.sp)
-        "Small" -> TitleFontSize(12.sp, 12.sp, 14.sp, 16.sp, 18.sp)
-        "Large" -> TitleFontSize(16.sp, 14.sp, 18.sp, 20.sp, 22.sp)
-        "XLarge" -> TitleFontSize(18.sp, 16.sp, 20.sp, 22.sp, 24.sp)
-        else -> TitleFontSize(14.sp, 12.sp, 16.sp, 18.sp, 20.sp)
-    }
-}
-
-private fun getContentFontSize(sharedPreferences: SharedPreferences): ContentFontSize {
-    return when (sharedPreferences.getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, FontStyle.Normal.name)) {
-        "XSmall" -> ContentFontSize(10.sp, 10.sp, 12.sp, 14.sp, 16.sp)
-        "Small" -> ContentFontSize(12.sp, 12.sp, 14.sp, 16.sp, 18.sp)
-        "Large" -> ContentFontSize(16.sp, 14.sp, 18.sp, 20.sp, 22.sp)
-        "XLarge" -> ContentFontSize(18.sp, 16.sp, 20.sp, 22.sp, 24.sp)
-        "XXLarge" -> ContentFontSize(20.sp, 18.sp, 22.sp, 24.sp, 26.sp)
-        else -> ContentFontSize(14.sp, 12.sp, 16.sp, 18.sp, 20.sp)
-    }
 }

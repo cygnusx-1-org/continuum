@@ -67,17 +67,6 @@ object AccountSettingsMigration {
         Scoped(SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_SEARCH_BASE),
     )
 
-    private val MAIN_PAGE_TABS = listOf(
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_TAB_NAMES),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_MULTIREDDITS),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_MULTIREDDITS),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_USERS_MULTIREDDITS),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_USERS_MULTIREDDITS),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_SUBSCRIBED_SUBREDDITS),
-        Scoped(SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_SUBSCRIBED_SUBREDDITS),
-    )
-
     /**
      * The bottom app bar's twelve keys. Its own convention was the fifth and last: one bar written
      * under the bare key and shared by every signed-in account, and a second under `"-"` for
@@ -109,7 +98,6 @@ object AccountSettingsMigration {
     private val RESCOPED_BACKUP_FILES = listOf(
         SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE to NSFW_AND_SPOILER,
         SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE to POST_HISTORY,
-        SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE to MAIN_PAGE_TABS,
         SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE to DEFAULT_FILE,
     )
 
@@ -172,7 +160,6 @@ object AccountSettingsMigration {
             val defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
             val nsfwAndSpoilerSharedPreferences = file(context, SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE)
             val postHistorySharedPreferences = file(context, SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE)
-            val mainPageTabsSharedPreferences = file(context, SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE)
 
             // Anonymous first: it is the namespace every old spelling disagreed about.
             val namespaces = mutableListOf<String?>(null)
@@ -181,7 +168,6 @@ object AccountSettingsMigration {
             if (!internalSharedPreferences.getBoolean(SharedPreferencesUtils.ACCOUNT_SCOPE_MIGRATED, false)) {
                 rescope(nsfwAndSpoilerSharedPreferences, NSFW_AND_SPOILER, namespaces)
                 rescope(postHistorySharedPreferences, POST_HISTORY, namespaces)
-                rescope(mainPageTabsSharedPreferences, MAIN_PAGE_TABS, namespaces)
                 rescope(defaultSharedPreferences, DEFAULT_FILE, namespaces)
 
                 internalSharedPreferences.edit()
@@ -360,12 +346,6 @@ object AccountSettingsMigration {
             scopeBottomAppBarForAnonymous(bottomAppBar, bottomAppBarKeys, oldBottomAppBarNumbering)
         }
 
-        val mainPageTabsKeys = restored[SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE]?.keys
-        val mainPageTabs = files[SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE]
-        if (mainPageTabsKeys != null && mainPageTabs != null) {
-            rebuildAnonymousTabsFrom(mainPageTabs, mainPageTabsKeys)
-        }
-
         if (backupBroughtAccounts) {
             rerunIfBackupPredatesAccountScope(internalSharedPreferences, restoredDefaults)
         } else {
@@ -516,28 +496,6 @@ object AccountSettingsMigration {
             value == random -> null
             else -> value - 1
         }
-    }
-
-    /**
-     * Lets the backup's numbered tab keys -- Infinity's, and this app's from before the ordered tab
-     * list -- decide anonymous's tabs. They are only read while an account has no ordered list yet,
-     * so anonymous's goes, and the next main page builds a new one from them. A backup holding an
-     * ordered list of its own has already handed it over through [rescopeAnonymous]; that one wins.
-     */
-    @SuppressLint("ApplySharedPref")
-    private fun rebuildAnonymousTabsFrom(preferences: SharedPreferences, restoredKeys: Set<String>) {
-        // Anonymous's numbered keys were written with no prefix at all.
-        if (SharedPreferencesUtils.MAIN_PAGE_TAB_COUNT !in restoredKeys &&
-            SharedPreferencesUtils.MAIN_PAGE_TAB_1_POST_TYPE !in restoredKeys
-        ) {
-            return
-        }
-        if (oldKeysFor(null, Scoped(SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER)).any { it in restoredKeys }) {
-            return
-        }
-        preferences.edit()
-            .remove(AccountScope.key(null, SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER))
-            .commit()
     }
 
     /** Whether the file holds not one key [AccountScope] built, which is what an older backup is. */

@@ -95,10 +95,6 @@ public class FlairBottomSheetRecyclerViewAdapter extends RecyclerView.Adapter<Fl
             super(binding.getRoot());
             this.binding = binding;
             binding.flairTextViewItemFlair.setTextColor(flairTextColor);
-
-            if (activity.typeface != null) {
-                binding.flairTextViewItemFlair.setTypeface(activity.typeface);
-            }
         }
     }
 }

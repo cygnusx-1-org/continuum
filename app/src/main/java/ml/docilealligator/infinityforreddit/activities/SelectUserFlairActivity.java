@@ -181,7 +181,7 @@ public class SelectUserFlairActivity extends BaseActivity implements ActivityToo
     }
 
     private void instantiateRecyclerView(ArrayList<UserFlair> userFlairs) {
-        UserFlairRecyclerViewAdapter adapter = new UserFlairRecyclerViewAdapter(this, mCustomThemeWrapper, userFlairs, (userFlair, editUserFlair) -> {
+        UserFlairRecyclerViewAdapter adapter = new UserFlairRecyclerViewAdapter(mCustomThemeWrapper, userFlairs, (userFlair, editUserFlair) -> {
             if (editUserFlair) {
                 // The adapter only passes editUserFlair == true from a flair row's edit button,
                 // never from the leading "clear flair" row, so the flair is always present here.

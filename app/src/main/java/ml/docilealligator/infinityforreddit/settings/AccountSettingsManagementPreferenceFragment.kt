@@ -19,7 +19,7 @@ import ml.docilealligator.infinityforreddit.account.AccountSettings
 import ml.docilealligator.infinityforreddit.account.AccountStoredData
 import ml.docilealligator.infinityforreddit.account.AccountViewModel
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.AccountChooserBottomSheetFragment
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent
 import ml.docilealligator.infinityforreddit.events.UserTagChangedEvent
 import ml.docilealligator.infinityforreddit.readpost.ReadPostType
@@ -37,7 +37,7 @@ import org.greenrobot.eventbus.EventBus
  * a restart. The deletions below do not — each is narrow enough that recreating the open activities
  * is all the running app needs, where it needs anything.
  */
-class AccountSettingsManagementPreferenceFragment : CustomFontPreferenceFragmentCompat(),
+class AccountSettingsManagementPreferenceFragment : ThemedPreferenceFragmentCompat(),
     AccountChooserBottomSheetFragment.AccountChooserListener {
 
     @Inject

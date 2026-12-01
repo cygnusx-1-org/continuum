@@ -102,10 +102,6 @@ public class PostFilterUsageEmbeddedRecyclerViewAdapter extends RecyclerView.Ada
 
             textView.setTextColor(baseActivity.customThemeWrapper.getSecondaryTextColor());
 
-            if (baseActivity.typeface != null) {
-                textView.setTypeface(baseActivity.typeface);
-            }
-
             textView.setOnClickListener(view -> {
                 Toast.makeText(baseActivity, textView.getText(), Toast.LENGTH_SHORT).show();
             });

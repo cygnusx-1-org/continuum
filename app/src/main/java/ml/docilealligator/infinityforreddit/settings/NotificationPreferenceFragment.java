@@ -36,14 +36,14 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat;
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.worker.PullNotificationWorker;
 
 /**
  * A simple {@link Fragment} subclass.
  */
-public class NotificationPreferenceFragment extends CustomFontPreferenceFragmentCompat {
+public class NotificationPreferenceFragment extends ThemedPreferenceFragmentCompat {
 
     @Inject
     @Named("default")

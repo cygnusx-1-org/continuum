@@ -21,7 +21,6 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -91,7 +90,6 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Provider;
 import ml.docilealligator.infinityforreddit.BuildConfig;
-import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.apis.StreamableAPIKt;
@@ -100,12 +98,7 @@ import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewVideoZoomableBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
 import ml.docilealligator.infinityforreddit.events.ShareMediaEvent;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.FontStyle;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
+import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
@@ -128,7 +121,7 @@ import retrofit2.Retrofit;
 
 @UnstableApi
 public class ViewVideoActivity extends AppCompatActivity
-        implements CustomFontReceiver, Restorable, ResumeLaunchExtras {
+        implements Restorable, ResumeLaunchExtras {
 
     /** Where playback had reached. See {@link #saveResumeState}. */
     private static final String STATE_RESUME_POSITION = "RVP";
@@ -176,8 +169,6 @@ public class ViewVideoActivity extends AppCompatActivity
     public static final int VIDEO_TYPE_NORMAL = 0;
     private static final int PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE = 0;
 
-    @Nullable
-    public Typeface typeface;
 
     private ExoPlayer player;
     // Resume where I left off: playback position carried across a cold launch. -1 means the
@@ -326,12 +317,7 @@ public class ViewVideoActivity extends AppCompatActivity
                 }
         }
 
-        getTheme().applyStyle(FontStyle.valueOf(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name()))).getResId(), true);
-        getTheme().applyStyle(TitleFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, TitleFontStyle.Normal.name()))).getResId(), true);
-        getTheme().applyStyle(ContentFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, ContentFontStyle.Normal.name()))).getResId(), true);
-        getTheme().applyStyle(FontFamily.of(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()))).getResId(), true);
-        getTheme().applyStyle(TitleFontFamily.of(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()))).getResId(), true);
-        getTheme().applyStyle(ContentFontFamily.of(Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()))).getResId(), true);
+        TextSize.applyTo(getTheme(), mSharedPreferences);
 
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
@@ -347,10 +333,6 @@ public class ViewVideoActivity extends AppCompatActivity
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         setTitle(" ");
-
-        if (typeface != null) {
-            binding.getTitleTextView().setTypeface(typeface);
-        }
 
         Resources resources = getResources();
 
@@ -1339,10 +1321,6 @@ public class ViewVideoActivity extends AppCompatActivity
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_video_activity, menu);
 
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(typeface, menu.getItem(i), null);
-        }
-
         return true;
     }
 
@@ -1676,11 +1654,6 @@ public class ViewVideoActivity extends AppCompatActivity
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt("currentRotation", currentRotation);
-    }
-
-    @Override
-    public void setCustomFont(@Nullable Typeface typeface, @Nullable Typeface titleTypeface, @Nullable Typeface contentTypeface) {
-        this.typeface = typeface;
     }
 
     @Subscribe

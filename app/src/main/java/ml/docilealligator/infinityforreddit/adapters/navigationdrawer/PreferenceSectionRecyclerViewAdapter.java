@@ -33,10 +33,9 @@ public class PreferenceSectionRecyclerViewAdapter extends RecyclerView.Adapter<R
     private static final int[] ROW_ORDER = {ROW_THEME, ROW_NSFW, ROW_THUMBNAIL, ROW_RESUME};
 
     private final BaseActivity baseActivity;
+    private final CustomThemeWrapper customThemeWrapper;
     private final Resources resources;
-    private final int primaryTextColor;
     private final int secondaryTextColor;
-    private final int primaryIconColor;
     private boolean isNSFWEnabled;
     private boolean showThumbnailOnTheLeft;
     private boolean resumeWhereILeftOff;
@@ -54,10 +53,9 @@ public class PreferenceSectionRecyclerViewAdapter extends RecyclerView.Adapter<R
                                                 SharedPreferences navigationDrawerSharedPreferences,
                                                 NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener) {
         this.baseActivity = baseActivity;
+        this.customThemeWrapper = customThemeWrapper;
         resources = baseActivity.getResources();
-        primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
-        primaryIconColor = customThemeWrapper.getPrimaryIconColor();
         isNSFWEnabled = nsfwAndSpoilerSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.NSFW_BASE), false);
         showThumbnailOnTheLeft = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_THUMBNAIL_ON_THE_LEFT_IN_COMPACT_LAYOUT, false);
         resumeWhereILeftOff = sharedPreferences.getBoolean(SharedPreferencesUtils.RESUME_WHERE_I_LEFT_OFF, false);
@@ -115,7 +113,7 @@ public class PreferenceSectionRecyclerViewAdapter extends RecyclerView.Adapter<R
                     .inflate(LayoutInflater.from(parent.getContext()), parent, false));
         } else {
             return new MenuItemViewHolder(ItemNavDrawerMenuItemBinding
-                    .inflate(LayoutInflater.from(parent.getContext()), parent, false));
+                    .inflate(LayoutInflater.from(parent.getContext()), parent, false), customThemeWrapper);
         }
     }
 
@@ -296,25 +294,8 @@ public class PreferenceSectionRecyclerViewAdapter extends RecyclerView.Adapter<R
         MenuGroupTitleViewHolder(@NonNull ItemNavDrawerMenuGroupTitleBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.titleTextViewItemNavDrawerMenuGroupTitle.setTypeface(baseActivity.typeface);
-            }
             binding.titleTextViewItemNavDrawerMenuGroupTitle.setTextColor(secondaryTextColor);
             binding.collapseIndicatorImageViewItemNavDrawerMenuGroupTitle.setColorFilter(secondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        }
-    }
-
-    class MenuItemViewHolder extends RecyclerView.ViewHolder {
-        ItemNavDrawerMenuItemBinding binding;
-
-        MenuItemViewHolder(@NonNull ItemNavDrawerMenuItemBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.textViewItemNavDrawerMenuItem.setTypeface(baseActivity.typeface);
-            }
-            binding.textViewItemNavDrawerMenuItem.setTextColor(primaryTextColor);
-            binding.imageViewItemNavDrawerMenuItem.setColorFilter(primaryIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
     }
 }

@@ -112,10 +112,6 @@ class VideoEntry(
             binding.captionTextViewMarkdownVideoBlock.setTextColor(postContentColor)
             binding.captionTextViewMarkdownVideoBlock.setLinkTextColor(linkColor)
 
-            if (baseActivity.contentTypeface != null) {
-                binding.captionTextViewMarkdownVideoBlock.setTypeface(baseActivity.contentTypeface)
-            }
-
             binding.frameLayoutMarkdownVideoBlock.setOnClickListener {
                 onItemClickListener.onItemClick(
                     videoBlock?.mediaMetadata, commentId, postId, postTitle

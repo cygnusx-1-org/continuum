@@ -1424,15 +1424,15 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
             mMenu.findItem(R.id.action_more_post_options_view_post_detail_fragment).setVisible(true);
 
             if (mPost.isHidden()) {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, hideItem, mActivity.getString(R.string.action_unhide_post));
+                hideItem.setTitle(mActivity.getString(R.string.action_unhide_post));
             } else {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, hideItem, mActivity.getString(R.string.action_hide_post));
+                hideItem.setTitle(mActivity.getString(R.string.action_hide_post));
             }
 
             if (mPost.isSaved()) {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, saveItem, mActivity.getString(R.string.action_unsave_post));
+                saveItem.setTitle(mActivity.getString(R.string.action_unsave_post));
             } else {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, saveItem, mActivity.getString(R.string.action_save_post));
+                saveItem.setTitle(mActivity.getString(R.string.action_save_post));
             }
 
             if (Account.ANONYMOUS_ACCOUNT.equals(mActivity.accountName)) {
@@ -1448,17 +1448,17 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
                 MenuItem nsfwItem = mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment);
                 nsfwItem.setVisible(true);
                 if (mPost.isNSFW()) {
-                    Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, nsfwItem, mActivity.getString(R.string.action_unmark_nsfw));
+                    nsfwItem.setTitle(mActivity.getString(R.string.action_unmark_nsfw));
                 } else {
-                    Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, nsfwItem, mActivity.getString(R.string.action_mark_nsfw));
+                    nsfwItem.setTitle(mActivity.getString(R.string.action_mark_nsfw));
                 }
 
                 MenuItem spoilerItem = mMenu.findItem(R.id.action_spoiler_view_post_detail_fragment);
                 spoilerItem.setVisible(true);
                 if (mPost.isSpoiler()) {
-                    Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, spoilerItem, mActivity.getString(R.string.action_unmark_spoiler));
+                    spoilerItem.setTitle(mActivity.getString(R.string.action_unmark_spoiler));
                 } else {
-                    Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, spoilerItem, mActivity.getString(R.string.action_mark_spoiler));
+                    spoilerItem.setTitle(mActivity.getString(R.string.action_mark_spoiler));
                 }
 
                 mMenu.findItem(R.id.action_edit_flair_view_post_detail_fragment).setVisible(true);
@@ -1469,14 +1469,14 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
             MenuItem readAloudItem = mMenu.findItem(R.id.action_read_aloud_view_post_detail_fragment);
             readAloudItem.setVisible(true);
             if (mActivity.getTextToSpeechHelper().isSpeaking()) {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, readAloudItem, mActivity.getString(R.string.stop_reading));
+                readAloudItem.setTitle(mActivity.getString(R.string.stop_reading));
             } else {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, readAloudItem, mActivity.getString(R.string.read_aloud));
+                readAloudItem.setTitle(mActivity.getString(R.string.read_aloud));
             }
 
             MenuItem translateItem = mMenu.findItem(R.id.action_translate_view_post_detail_fragment);
             translateItem.setVisible(true);
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, translateItem, mActivity.getString(R.string.translate));
+            translateItem.setTitle(mActivity.getString(R.string.translate));
 
             // Reddit rewrites both the title and the body to a "[ Removed by Reddit ... ]" sentence
             // on a legal / content-policy takedown (removed_by_category is "content_takedown", not
@@ -1486,7 +1486,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
                     || FetchRemovedPost.isRemovalPlaceholder(mPost.getTitle());
             MenuItem recoverPostItem = mMenu.findItem(R.id.action_recover_post_view_post_detail_fragment);
             recoverPostItem.setVisible(canRecoverPost);
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, recoverPostItem, mActivity.getString(R.string.recover_post));
+            recoverPostItem.setTitle(mActivity.getString(R.string.recover_post));
 
             // Offered whenever something is actually left to recover, rather than by thread size:
             // that covers the threads held back for being over the cap and the ones whose automatic
@@ -1495,7 +1495,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
             // the comments as they load.
             MenuItem recoverCommentsItem = mMenu.findItem(R.id.action_recover_comments_view_post_detail_fragment);
             recoverCommentsItem.setVisible(viewPostDetailFragmentViewModel.hasUnrecoveredComments());
-            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, recoverCommentsItem, mActivity.getString(R.string.recover_deleted_comments));
+            recoverCommentsItem.setTitle(mActivity.getString(R.string.recover_deleted_comments));
         }
     }
 
@@ -1505,9 +1505,9 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         MenuItem readAloudItem = menu.findItem(R.id.action_read_aloud_view_post_detail_fragment);
         if (readAloudItem != null && readAloudItem.isVisible()) {
             if (mActivity.getTextToSpeechHelper().isSpeaking()) {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, readAloudItem, mActivity.getString(R.string.stop_reading));
+                readAloudItem.setTitle(mActivity.getString(R.string.stop_reading));
             } else {
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, readAloudItem, mActivity.getString(R.string.read_aloud));
+                readAloudItem.setTitle(mActivity.getString(R.string.read_aloud));
             }
         }
     }
@@ -2073,7 +2073,6 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
                     MenuItemCompat.setIconTintList(item, ColorStateList
                             .valueOf(mCustomThemeWrapper.getToolbarPrimaryTextAndIconColor()));
                 }
-                Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, item, null);
             }
         }
         return true;
@@ -2408,9 +2407,6 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         binding.swipeRefreshLayoutViewPostDetailFragment.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutViewPostDetailFragment.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.fetchPostInfoTextViewViewPostDetailFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchPostInfoTextViewViewPostDetailFragment.setTypeface(mActivity.contentTypeface);
-        }
     }
 
     private void onWindowFocusChanged(boolean hasWindowsFocus) {

@@ -35,7 +35,6 @@
                 android:layout_gravity="center_vertical"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:fontFamily="?attr/font_family"
                 android:paddingStart="8dp"
                 android:paddingTop="0dp"
                 android:paddingEnd="8dp"
@@ -55,7 +54,6 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="4dp"
-                android:fontFamily="?attr/font_family"
                 android:textSize="?attr/font_default" />
 
             <!-- The gap in front of the timestamp belongs to the score, not to the timestamp: a
@@ -68,7 +66,6 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="8dp"
-                android:fontFamily="?attr/font_family"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"
                 android:textSize="?attr/font_default" />
@@ -78,7 +75,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical|end"
-                android:fontFamily="?attr/font_family"
                 android:paddingTop="0dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="0dp"

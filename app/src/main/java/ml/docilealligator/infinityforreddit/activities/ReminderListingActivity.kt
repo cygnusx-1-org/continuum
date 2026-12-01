@@ -130,7 +130,7 @@ class ReminderListingActivity : BaseActivity() {
         val is24Hour = ReminderTime.is24Hour(timeFormat, DateFormat.is24HourFormat(this))
 
         setContent {
-            AppTheme(customThemeWrapper.themeType, mSharedPreferences) {
+            AppTheme(customThemeWrapper.themeType) {
                 val context = LocalContext.current
                 val scrollBehavior = enterAlwaysScrollBehavior()
                 val reminders by mViewModel.reminders.collectAsStateWithLifecycle()

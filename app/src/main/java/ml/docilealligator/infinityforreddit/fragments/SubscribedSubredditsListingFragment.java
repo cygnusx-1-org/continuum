@@ -178,9 +178,6 @@ public class SubscribedSubredditsListingFragment extends Fragment implements Fra
             binding.swipeRefreshLayoutSubscribedSubredditsListingFragment.setEnabled(false);
         }
         binding.errorTextViewSubscribedSubredditsListingFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.errorTextViewSubscribedSubredditsListingFragment.setTypeface(mActivity.contentTypeface);
-        }
     }
 
     public void goBackToTop() {

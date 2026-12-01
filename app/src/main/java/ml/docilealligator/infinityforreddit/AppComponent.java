@@ -14,12 +14,8 @@ import ml.docilealligator.infinityforreddit.activities.CommentFilterPreferenceAc
 import ml.docilealligator.infinityforreddit.activities.CommentFilterUsageListingActivity;
 import ml.docilealligator.infinityforreddit.activities.CopyMultiRedditActivity;
 import ml.docilealligator.infinityforreddit.activities.CreateMultiRedditActivity;
-import ml.docilealligator.infinityforreddit.activities.CustomThemeListingActivity;
-import ml.docilealligator.infinityforreddit.activities.CustomThemePreviewActivity;
 import ml.docilealligator.infinityforreddit.activities.CustomizeCommentFilterActivity;
 import ml.docilealligator.infinityforreddit.activities.CustomizePostFilterActivity;
-import ml.docilealligator.infinityforreddit.activities.CustomizeTabsOrderActivity;
-import ml.docilealligator.infinityforreddit.activities.CustomizeThemeActivity;
 import ml.docilealligator.infinityforreddit.activities.EditCommentActivity;
 import ml.docilealligator.infinityforreddit.activities.EditMultiRedditActivity;
 import ml.docilealligator.infinityforreddit.activities.EditPostActivity;
@@ -79,7 +75,6 @@ import ml.docilealligator.infinityforreddit.bottomsheetfragments.ShareBottomShee
 import ml.docilealligator.infinityforreddit.broadcastreceivers.BootCompletedBroadcastReceiver;
 import ml.docilealligator.infinityforreddit.broadcastreceivers.ReminderAlarmReceiver;
 import ml.docilealligator.infinityforreddit.fragments.CommentsListingFragment;
-import ml.docilealligator.infinityforreddit.fragments.CustomThemeListingFragment;
 import ml.docilealligator.infinityforreddit.fragments.FollowedUsersListingFragment;
 import ml.docilealligator.infinityforreddit.fragments.HistoryPostFragment;
 import ml.docilealligator.infinityforreddit.fragments.InboxFragment;
@@ -104,9 +99,7 @@ import ml.docilealligator.infinityforreddit.settings.AccountSettingsManagementPr
 import ml.docilealligator.infinityforreddit.settings.BackupAndRestorePreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.CommentPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.CrashReportsFragment;
-import ml.docilealligator.infinityforreddit.settings.CustomizeMainPageTabsFragment;
 import ml.docilealligator.infinityforreddit.settings.DownloadLocationPreferenceFragment;
-import ml.docilealligator.infinityforreddit.settings.FontPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.GesturesAndButtonsPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.MainPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.MiscellaneousPreferenceFragment;
@@ -118,7 +111,6 @@ import ml.docilealligator.infinityforreddit.settings.SecurityPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.ThemePreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.TranslationFragment;
 import ml.docilealligator.infinityforreddit.settings.VideoPreferenceFragment;
-import ml.docilealligator.infinityforreddit.worker.MaterialYouWorker;
 import ml.docilealligator.infinityforreddit.worker.PullNotificationWorker;
 
 @Singleton
@@ -228,17 +220,11 @@ public interface AppComponent {
 
     void inject(ThemePreferenceFragment themePreferenceFragment);
 
-    void inject(CustomizeThemeActivity customizeThemeActivity);
-
-    void inject(CustomThemeListingActivity customThemeListingActivity);
-
     void inject(SidebarFragment sidebarFragment);
 
     void inject(BackupAndRestorePreferenceFragment backupAndRestorePreferenceFragment);
 
     void inject(APIKeysPreferenceFragment apiKeysPreferenceFragment);
-    void inject(CustomThemePreviewActivity customThemePreviewActivity);
-
     void inject(EditMultiRedditActivity editMultiRedditActivity);
 
     void inject(SelectedSubredditsAndUsersActivity selectedSubredditsAndUsersActivity);
@@ -264,8 +250,6 @@ public interface AppComponent {
     void inject(ViewRedditGalleryActivity viewRedditGalleryActivity);
 
     void inject(ViewRedditGalleryVideoFragment viewRedditGalleryVideoFragment);
-
-    void inject(CustomizeMainPageTabsFragment customizeMainPageTabsFragment);
 
     void inject(DownloadMediaService downloadMediaService);
 
@@ -319,15 +303,11 @@ public interface AppComponent {
 
     void inject(EditProfileActivity editProfileActivity);
 
-    void inject(FontPreferenceFragment fontPreferenceFragment);
-
     void inject(CommentPreferenceFragment commentPreferenceFragment);
 
     void inject(PostPollActivity postPollActivity);
 
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);
-
-    void inject(MaterialYouWorker materialYouWorker);
 
     void inject(HistoryPostFragment historyPostFragment);
 
@@ -341,8 +321,6 @@ public interface AppComponent {
     void inject(CustomizeCommentFilterActivity customizeCommentFilterActivity);
 
     void inject(CommentFilterUsageListingActivity commentFilterUsageListingActivity);
-
-    void inject(CustomThemeListingFragment customThemeListingFragment);
 
     void inject(LoginChromeCustomTabActivity loginChromeCustomTabActivity);
 
@@ -359,8 +337,6 @@ public interface AppComponent {
     void inject(PostDetailsPreferenceFragment postDetailsPreferenceFragment);
 
     void inject(ViewPostDetailFragmentNew viewPostDetailFragmentNew);
-
-    void inject(CustomizeTabsOrderActivity customizeTabsOrderActivity);
 
     void inject(ReminderListingActivity reminderListingActivity);
 

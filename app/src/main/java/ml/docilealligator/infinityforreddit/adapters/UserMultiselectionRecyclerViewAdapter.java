@@ -22,14 +22,12 @@ import ml.docilealligator.infinityforreddit.user.UserWithSelection;
 
 public class UserMultiselectionRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private final BaseActivity activity;
     private ArrayList<UserWithSelection> subscribedUsers = new ArrayList<>();
     private final RequestManager glide;
     private final int primaryTextColor;
     private final int colorAccent;
 
     public UserMultiselectionRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper) {
-        this.activity = activity;
         glide = Glide.with(activity);
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         colorAccent = customThemeWrapper.getColorAccent();
@@ -112,10 +110,6 @@ public class UserMultiselectionRecyclerViewAdapter extends RecyclerView.Adapter<
             this.binding = binding;
             binding.nameTextViewItemSubscribedUserMultiselection.setTextColor(primaryTextColor);
             binding.checkboxItemSubscribedUserMultiselection.setButtonTintList(ColorStateList.valueOf(colorAccent));
-
-            if (activity.typeface != null) {
-                binding.nameTextViewItemSubscribedUserMultiselection.setTypeface(activity.typeface);
-            }
 
             // Read the position at click time: setSubscribedUsers replaces the whole list and calls
             // notifyDataSetChanged(), which does not rebind until the next layout pass, so an index

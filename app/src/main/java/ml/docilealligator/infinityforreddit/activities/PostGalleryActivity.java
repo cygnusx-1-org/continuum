@@ -527,18 +527,6 @@ public class PostGalleryActivity extends BaseActivity implements FlairBottomShee
         binding.postTitleEditTextPostGalleryActivity.setHintTextColor(secondaryTextColor);
         binding.postContentEditTextPostGalleryActivity.setTextColor(primaryTextColor);
         binding.postContentEditTextPostGalleryActivity.setHintTextColor(secondaryTextColor);
-        if (typeface != null) {
-            binding.subredditNameTextViewPostGalleryActivity.setTypeface(typeface);
-            binding.rulesButtonPostGalleryActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostGalleryActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostGalleryActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostGalleryActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostGalleryActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostGalleryActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextPostGalleryActivity.setTypeface(contentTypeface);
-        }
     }
 
     public void selectImage() {

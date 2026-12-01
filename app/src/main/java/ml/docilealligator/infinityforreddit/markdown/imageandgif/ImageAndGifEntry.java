@@ -306,13 +306,6 @@ public class ImageAndGifEntry extends MarkwonAdapter.Entry<ImageAndGifBlock, Ima
             binding.captionTextViewMarkdownImageAndGifBlock.setTextColor(postContentColor);
             binding.captionTextViewMarkdownImageAndGifBlock.setLinkTextColor(linkColor);
 
-            if (baseActivity.typeface != null) {
-                binding.loadImageErrorTextViewMarkdownImageAndGifBlock.setTypeface(baseActivity.typeface);
-            }
-            if (baseActivity.contentTypeface != null) {
-                binding.captionTextViewMarkdownImageAndGifBlock.setTypeface(baseActivity.contentTypeface);
-            }
-
             // Round the corners at the view level so static images and animated gifs (which ignore
             // Glide bitmap transformations) get identical rounded corners. See issue #4.
             final float cornerRadius = Utils.convertDpToPixel(8, baseActivity);

@@ -30,8 +30,7 @@
                 android:hint="@string/post_filter_name_hint"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -42,8 +41,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/post_filter_name_explanation"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
     </LinearLayout>
 

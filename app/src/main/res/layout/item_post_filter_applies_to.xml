@@ -24,8 +24,7 @@
             android:text="@string/post_filter_section_applies_to"
             android:textSize="?attr/font_default"
             android:textStyle="bold"
-            android:textColor="?attr/primaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/primaryTextColor" />
 
         <TextView
             android:id="@+id/summary_text_view_item_post_filter_applies_to"
@@ -34,8 +33,7 @@
             android:layout_marginTop="4dp"
             android:text="@string/post_filter_applies_to_summary"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chip_group_item_post_filter_applies_to"

@@ -389,20 +389,20 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         new TabLayoutMediator(binding.tabLayoutSearchResultActivity, binding.viewPagerSearchResultActivity, (tab, position) -> {
             if (mReturnSubredditAndUserName) {
                 if (position == 0) {
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.subreddits));
+                    tab.setText(getString(R.string.subreddits));
                 } else {
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.users));
+                    tab.setText(getString(R.string.users));
                 }
             } else {
                 switch (position) {
                     case 0:
-                        Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.posts));
+                        tab.setText(getString(R.string.posts));
                         break;
                     case 1:
-                        Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.subreddits));
+                        tab.setText(getString(R.string.subreddits));
                         break;
                     case 2:
-                        Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.users));
+                        tab.setText(getString(R.string.users));
                         break;
                 }
             }

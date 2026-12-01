@@ -45,9 +45,6 @@ import ml.docilealligator.infinityforreddit.comment.AnonymousSavedComment;
 import ml.docilealligator.infinityforreddit.comment.CommentDraft;
 import ml.docilealligator.infinityforreddit.commentfilter.CommentFilter;
 import ml.docilealligator.infinityforreddit.commentfilter.CommentFilterUsage;
-import ml.docilealligator.infinityforreddit.customtheme.CustomTheme;
-import ml.docilealligator.infinityforreddit.customtheme.CustomThemeDao;
-import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.localsaved.LocalSavedThing;
 import ml.docilealligator.infinityforreddit.multireddit.AnonymousMultiredditSubreddit;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
@@ -60,7 +57,6 @@ import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
 import ml.docilealligator.infinityforreddit.subscribeduser.SubscribedUserData;
 import ml.docilealligator.infinityforreddit.utils.AppRestartHelper;
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SwipeActionSideMigration;
 import ml.docilealligator.infinityforreddit.utils.Utils;
@@ -86,11 +82,7 @@ public class RestoreSettings {
                                 ContentResolver contentResolver, Uri zipFileUri,
                                 RedditDataRoomDatabase redditDataRoomDatabase,
                                 SharedPreferences currentAccountSharedPreferences,
-                                SharedPreferences lightThemeSharedPreferences,
-                                SharedPreferences darkThemeSharedPreferences,
-                                SharedPreferences amoledThemeSharedPreferences,
                                 SharedPreferences postFeedScrolledPositionSharedPreferences,
-                                SharedPreferences mainActivityTabsSharedPreferences,
                                 SharedPreferences proxySharedPreferences,
                                 SharedPreferences nsfwAndSpoilerSharedPreferencs,
                                 SharedPreferences postHistorySharedPreferences,
@@ -156,9 +148,6 @@ public class RestoreSettings {
                         targets.put(SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE, defaultSharedPreferences);
                         targets.put(SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE + "_private",
                                 context.getSharedPreferences(SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE, Context.MODE_PRIVATE));
-                        targets.put(CustomThemeSharedPreferencesUtils.LIGHT_THEME_SHARED_PREFERENCES_FILE, lightThemeSharedPreferences);
-                        targets.put(CustomThemeSharedPreferencesUtils.DARK_THEME_SHARED_PREFERENCES_FILE, darkThemeSharedPreferences);
-                        targets.put(CustomThemeSharedPreferencesUtils.AMOLED_THEME_SHARED_PREFERENCES_FILE, amoledThemeSharedPreferences);
                         // The files nothing injects: opened raw, each under its own name.
                         for (String rawName : new String[]{
                                 SharedPreferencesUtils.SORT_TYPE_SHARED_PREFERENCES_FILE,
@@ -171,7 +160,6 @@ public class RestoreSettings {
                             targets.put(rawName, rawFile(context, rawName));
                         }
                         targets.put(SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_SHARED_PREFERENCES_FILE, postFeedScrolledPositionSharedPreferences);
-                        targets.put(SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE, mainActivityTabsSharedPreferences);
                         targets.put(SharedPreferencesUtils.PROXY_SHARED_PREFERENCES_FILE, proxySharedPreferences);
                         targets.put(SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE, nsfwAndSpoilerSharedPreferencs);
                         targets.put(SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE, postHistorySharedPreferences);
@@ -204,8 +192,6 @@ public class RestoreSettings {
                                 if (imported != null) {
                                     restoredFiles.put(backedUpFile, imported);
                                 }
-                            } else if (f.isDirectory() && f.getName().equals(BackupSettings.FONTS_DIRECTORY)) {
-                                result = restoreFonts(context, f) && result;
                             } else if (f.isDirectory() && f.getName().equals("database")) {
                                 // All of it or none of it. Written table by table with nothing
                                 // around it, a restore that failed part of the way through kept
@@ -215,7 +201,7 @@ public class RestoreSettings {
                                 // constraint or a malformed file escaping the executor was a crash.
                                 try {
                                     Account currentAccount = redditDataRoomDatabase.runInTransaction(
-                                            () -> restoreDatabase(context, redditDataRoomDatabase, f));
+                                            () -> restoreDatabase(redditDataRoomDatabase, f));
                                     if (currentAccount != null) {
                                         restoredAccounts = true;
                                         // Also update the current account shared preferences for
@@ -303,7 +289,7 @@ public class RestoreSettings {
      * one as it is.
      */
     @Nullable
-    private static Account restoreDatabase(Context context, RedditDataRoomDatabase redditDataRoomDatabase,
+    private static Account restoreDatabase(RedditDataRoomDatabase redditDataRoomDatabase,
                                            File databaseDir) {
         // A backup taken before the anonymous account was renamed holds its rows under "-", and
         // every one of them has a foreign key onto an accounts row of that name. Nothing creates it
@@ -317,7 +303,6 @@ public class RestoreSettings {
         File anonymousSubscribedUsersFile = new File(databaseDir, "anonymous_subscribed_users.json");
         File anonymousMultiredditsFile = new File(databaseDir, "anonymous_multireddits.json");
         File anonymousMultiredditSubredditsFile = new File(databaseDir, "anonymous_multireddit_subreddits.json");
-        File customThemesFile = new File(databaseDir, "custom_themes.json");
         File postFiltersFile = new File(databaseDir, "post_filters.json");
         File postFilterUsageFile = new File(databaseDir, "post_filter_usage.json");
         File commentFiltersFile = new File(databaseDir, "comment_filters.json");
@@ -354,16 +339,6 @@ public class RestoreSettings {
                 List<AnonymousMultiredditSubreddit> anonymousMultiredditSubreddits = getListFromFile(anonymousMultiredditSubredditsFile, new TypeToken<List<AnonymousMultiredditSubreddit>>() {}.getType());
                 redditDataRoomDatabase.anonymousMultiredditSubredditDao().insertAll(anonymousMultiredditSubreddits);
             }
-        }
-        if (customThemesFile.exists()) {
-            List<CustomTheme> customThemes = getListFromFile(customThemesFile, new TypeToken<List<CustomTheme>>() {}.getType());
-            // Taken before each type of post had a colour of its own -- every Infinity backup -- a
-            // theme has none, and Gson leaves an int it does not find at 0, which is transparent.
-            // The six came in together, so one stands for them all.
-            if (!rowsHave(customThemesFile, "imageTypeBackgroundColor")) {
-                fillPostTypeColors(context, customThemes);
-            }
-            restoreCustomThemes(context, redditDataRoomDatabase, customThemes);
         }
         Account currentAccount = null;
         if (accountsFile.exists()) {
@@ -512,95 +487,9 @@ public class RestoreSettings {
         }
     }
 
-    /**
-     * Merges the backed up themes into whatever is already here. Restored themes carry their own
-     * light/dark/amoled flags, so the matching flags have to be cleared first — two rows claiming a
-     * slot make the LIMIT 1 lookups for it return whichever SQLite reaches first — but only for the
-     * slots the backup actually fills, or a backup holding no theme for a slot would leave it empty
-     * while its restored colours stay in the preferences.
-     */
-    private static void restoreCustomThemes(Context context, RedditDataRoomDatabase redditDataRoomDatabase,
-                                            List<CustomTheme> customThemes) {
-        CustomThemeDao customThemeDao = redditDataRoomDatabase.customThemeDao();
-        String defaultThemeName = context.getString(R.string.theme_name_solarized_amoled);
-
-        CustomTheme existingDefaultTheme = customThemeDao.getCustomTheme(defaultThemeName);
-
-        boolean restoresLightTheme = false;
-        boolean restoresDarkTheme = false;
-        boolean restoresAmoledTheme = false;
-        boolean restoresDefaultTheme = false;
-        for (CustomTheme customTheme : customThemes) {
-            restoresLightTheme |= customTheme.isLightTheme;
-            restoresDarkTheme |= customTheme.isDarkTheme;
-            restoresAmoledTheme |= customTheme.isAmoledTheme;
-            restoresDefaultTheme |= defaultThemeName.equalsIgnoreCase(customTheme.name);
-        }
-
-        if (restoresLightTheme) {
-            customThemeDao.unsetLightTheme();
-        }
-        if (restoresDarkTheme) {
-            customThemeDao.unsetDarkTheme();
-        }
-        if (restoresAmoledTheme) {
-            customThemeDao.unsetAmoledTheme();
-        }
-        customThemeDao.insertAll(customThemes);
-
-        // The seeded theme is left over from this install's first launch, not something the user made
-        // or backed up, so drop it once the restored themes have taken every slot it held. The backup
-        // has no theme of that name here, so insertAll left the row alone and the slots it still holds
-        // are the ones it came in with, minus whatever was just unset. Serializing to tell the seeded
-        // row from a theme the user named the same is the expensive part, so it comes last, on the
-        // only path that can delete anything.
-        if (existingDefaultTheme != null && !restoresDefaultTheme
-                && !(existingDefaultTheme.isLightTheme && !restoresLightTheme)
-                && !(existingDefaultTheme.isDarkTheme && !restoresDarkTheme)
-                && !(existingDefaultTheme.isAmoledTheme && !restoresAmoledTheme)
-                && isSeededTheme(context, existingDefaultTheme)) {
-            // Its stored name, not the resource string: the lookup above matches case-insensitively.
-            customThemeDao.deleteCustomTheme(existingDefaultTheme.name);
-        }
-    }
-
-    /**
-     * Whether the row is the theme the first launch seeded rather than one the user wrote and gave the
-     * same name. Its colours are what identify it: the slot flags are the part switching themes is
-     * meant to change, so they are matched to the row before comparing rather than tested.
-     */
-    private static boolean isSeededTheme(Context context, CustomTheme customTheme) {
-        CustomTheme seededTheme = CustomThemeWrapper.getSolarizedAmoled(context);
-        seededTheme.isLightTheme = customTheme.isLightTheme;
-        seededTheme.isDarkTheme = customTheme.isDarkTheme;
-        seededTheme.isAmoledTheme = customTheme.isAmoledTheme;
-        return customTheme.getJSONModel().equals(seededTheme.getJSONModel());
-    }
-
     /** The file itself, past any account scoping the injected instance would apply. */
     private static SharedPreferences rawFile(Context context, String fileName) {
         return context.getSharedPreferences(fileName, Context.MODE_PRIVATE);
-    }
-
-    /**
-     * Puts the backup's custom font files where the app looks for them. Files this device has that
-     * the backup does not are left: a backup from before fonts were carried holds none.
-     */
-    private static boolean restoreFonts(Context context, File backedUpFonts) {
-        File fontsDirectory = context.getExternalFilesDir(BackupSettings.FONTS_DIRECTORY);
-        File[] fonts = backedUpFonts.listFiles(File::isFile);
-        if (fontsDirectory == null || fonts == null) {
-            return false;
-        }
-        try {
-            for (File font : fonts) {
-                FileUtils.copyFile(font, new File(fontsDirectory, font.getName()));
-            }
-            return true;
-        } catch (IOException e) {
-            Log.e("RestoreSettings", "restoreFonts failed", e);
-            return false;
-        }
     }
 
     /**
@@ -695,19 +584,6 @@ public class RestoreSettings {
         } catch (Exception e) {
             Log.e("RestoreSettings", "rowsHave failed", e);
             return true;
-        }
-    }
-
-    /** Gives each theme the post type colours every built-in theme has. */
-    private static void fillPostTypeColors(Context context, List<CustomTheme> customThemes) {
-        CustomTheme defaults = CustomThemeWrapper.getSolarizedAmoled(context);
-        for (CustomTheme customTheme : customThemes) {
-            customTheme.textTypeBackgroundColor = defaults.textTypeBackgroundColor;
-            customTheme.imageTypeBackgroundColor = defaults.imageTypeBackgroundColor;
-            customTheme.linkTypeBackgroundColor = defaults.linkTypeBackgroundColor;
-            customTheme.videoTypeBackgroundColor = defaults.videoTypeBackgroundColor;
-            customTheme.gifTypeBackgroundColor = defaults.gifTypeBackgroundColor;
-            customTheme.galleryTypeBackgroundColor = defaults.galleryTypeBackgroundColor;
         }
     }
 

@@ -48,7 +48,6 @@
                         android:hint="@string/search"
                         android:maxLines="1"
                         android:textSize="?attr/font_20"
-                        android:fontFamily="?attr/font_family"
                         android:inputType="textNoSuggestions"
                         android:imeOptions="actionSearch" />
 
@@ -58,8 +57,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="4dp"
-                        android:text="@string/action_match_prefix_only"
-                        android:fontFamily="?attr/font_family" />
+                        android:text="@string/action_match_prefix_only" />
 
                 </LinearLayout>
 

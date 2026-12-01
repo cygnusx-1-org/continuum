@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:icon="@drawable/ic_info_preference_day_night_24dp"
         app:summary="@string/settings_comment_swipe_actions_info_summary"
         app:enabled="false" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="enable_comment_swipe_action"
         app:summary="@string/settings_enable_swipe_actions_turns_off_swipe_between_posts_summary"
         app:title="@string/settings_enable_comment_swipe_actions_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_swipe_actions_left_side" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="1"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"
@@ -24,7 +24,7 @@
         app:title="@string/settings_swipe_actions_first_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="-1"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"
@@ -33,7 +33,7 @@
         app:title="@string/settings_swipe_actions_second_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="-1"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"
@@ -42,10 +42,10 @@
         app:title="@string/settings_swipe_actions_third_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_swipe_actions_right_side" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"
@@ -54,7 +54,7 @@
         app:title="@string/settings_swipe_actions_first_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="-1"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"
@@ -63,7 +63,7 @@
         app:title="@string/settings_swipe_actions_second_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="-1"
         app:dependency="enable_comment_swipe_action"
         app:entries="@array/settings_comment_swipe_actions"

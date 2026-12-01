@@ -493,18 +493,6 @@ public class SubmitCrosspostActivity extends BaseActivity implements FlairBottom
         binding.postContentTextViewSubmitCrosspostActivity.setHintTextColor(secondaryTextColor);
         binding.playButtonImageViewSubmitCrosspostActivity.setColorFilter(mCustomThemeWrapper.getMediaIndicatorIconColor(), PorterDuff.Mode.SRC_IN);
         binding.playButtonImageViewSubmitCrosspostActivity.setBackgroundTintList(ColorStateList.valueOf(mCustomThemeWrapper.getMediaIndicatorBackgroundColor()));
-        if (typeface != null) {
-            binding.subredditNameTextViewSubmitCrosspostActivity.setTypeface(typeface);
-            binding.rulesButtonSubmitCrosspostActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewSubmitCrosspostActivity.setTypeface(typeface);
-            binding.flairCustomTextViewSubmitCrosspostActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewSubmitCrosspostActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewSubmitCrosspostActivity.setTypeface(typeface);
-            binding.postTitleEditTextSubmitCrosspostActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentTextViewSubmitCrosspostActivity.setTypeface(contentTypeface);
-        }
     }
 
     private void displaySubredditIcon() {

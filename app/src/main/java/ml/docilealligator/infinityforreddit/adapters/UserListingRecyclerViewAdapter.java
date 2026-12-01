@@ -227,10 +227,6 @@ public class UserListingRecyclerViewAdapter extends PagedListAdapter<UserData, R
             binding.userNameTextViewItemUserListing.setTextColor(primaryTextColor);
             binding.subscribeImageViewItemUserListing.setColorFilter(unsubscribedColor, android.graphics.PorterDuff.Mode.SRC_IN);
 
-            if (activity.typeface != null) {
-                binding.userNameTextViewItemUserListing.setTypeface(activity.typeface);
-            }
-
             if (isMultiSelection) {
                 binding.checkboxItemUserListing.setVisibility(View.VISIBLE);
             }
@@ -248,11 +244,6 @@ public class UserListingRecyclerViewAdapter extends PagedListAdapter<UserData, R
             binding.errorTextViewItemFooterError.setTextColor(primaryTextColor);
             binding.retryButtonItemFooterError.setTextColor(buttonTextColor);
             binding.retryButtonItemFooterError.setBackgroundTintList(ColorStateList.valueOf(colorPrimaryLightTheme));
-
-            if (activity.typeface != null) {
-                binding.retryButtonItemFooterError.setTypeface(activity.typeface);
-                binding.errorTextViewItemFooterError.setTypeface(activity.typeface);
-            }
         }
     }
 

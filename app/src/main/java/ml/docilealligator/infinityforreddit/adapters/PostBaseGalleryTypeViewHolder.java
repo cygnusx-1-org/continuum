@@ -114,15 +114,11 @@ public abstract class PostBaseGalleryTypeViewHolder extends PostBaseViewHolder i
         if (host.hideImageCountInGallery()) {
             imageIndexTextView.setVisibility(View.GONE);
         }
-        if (mActivity.typeface != null) {
-            imageIndexTextView.setTypeface(mActivity.typeface);
-        }
 
         noPreviewImageView.setBackgroundColor(host.noPreviewPostTypeBackgroundColor());
         noPreviewImageView.setColorFilter(host.noPreviewPostTypeIconTint(), android.graphics.PorterDuff.Mode.SRC_IN);
 
-        adapter = new PostGalleryTypeImageRecyclerViewAdapter(host.glide(), mActivity.typeface,
-                host.saveMemoryDownsampleStrategy(), host.colorAccent(), host.primaryTextColor());
+        adapter = new PostGalleryTypeImageRecyclerViewAdapter(host.glide(), host.saveMemoryDownsampleStrategy(), host.colorAccent(), host.primaryTextColor());
         toroPlayer = new GalleryGifAutoplay(rootView, galleryRecyclerView, adapter) {
             @Override
             protected boolean canPlay() {

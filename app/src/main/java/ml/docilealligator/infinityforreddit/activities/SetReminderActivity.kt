@@ -195,7 +195,7 @@ class SetReminderActivity: BaseActivity() {
         )
 
         setContent {
-            AppTheme(customThemeWrapper.themeType, mSharedPreferences) {
+            AppTheme(customThemeWrapper.themeType) {
                 val context = LocalContext.current
 
                 val content = remember {

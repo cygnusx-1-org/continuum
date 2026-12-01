@@ -9,7 +9,7 @@ package ml.docilealligator.infinityforreddit
  * silent null. Deliberately NOT initialised here:
  *  - the static `Infinity.instance`, so [Infinity.getAppContext] returns null (its only callers are
  *    in SavedPostCache; a test exercising that needs to set the field or call super.onCreate);
- *  - the activity lifecycle callbacks that apply the custom font and secure-mode flag;
+ *  - the activity lifecycle callbacks that apply the secure-mode flag;
  *  - the network/notification receivers and WorkManager the real app starts.
  */
 class TestInfinity : Infinity() {

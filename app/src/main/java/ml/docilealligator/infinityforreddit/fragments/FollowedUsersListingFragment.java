@@ -173,9 +173,6 @@ public class FollowedUsersListingFragment extends Fragment implements FragmentCo
             binding.swipeRefreshLayoutFollowedUsersListingFragment.setEnabled(false);
         }
         binding.errorTextViewFollowedUsersListingFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.errorTextViewFollowedUsersListingFragment.setTypeface(mActivity.typeface);
-        }
     }
 
     public void goBackToTop() {

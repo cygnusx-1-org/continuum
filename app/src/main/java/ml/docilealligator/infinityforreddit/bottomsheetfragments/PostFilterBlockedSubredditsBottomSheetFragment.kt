@@ -15,7 +15,6 @@ import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRounded
 import ml.docilealligator.infinityforreddit.databinding.FragmentPostFilterBlockedSubredditsBottomSheetBinding
 import ml.docilealligator.infinityforreddit.postfilter.FilterRule
 import ml.docilealligator.infinityforreddit.postfilter.PostFilterBlockedSubreddit
-import ml.docilealligator.infinityforreddit.utils.Utils
 
 /**
  * Shows every subreddit one wildcard rule has actually hidden posts from, worst offender first.
@@ -114,7 +113,6 @@ class PostFilterBlockedSubredditsBottomSheetFragment :
             host.onEditRuleRequested(rule)
         }
 
-        activity.typeface?.let { Utils.setFontToAllTextViews(binding.root, it) }
         return binding.root
     }
 

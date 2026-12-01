@@ -31,8 +31,7 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:textSize="?attr/font_default"
-            android:textColor="?attr/primaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/primaryTextColor" />
 
         <TextView
             android:id="@+id/summary_text_view_item_post_filter_rule"
@@ -42,8 +41,7 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
     </LinearLayout>
 

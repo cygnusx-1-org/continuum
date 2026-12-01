@@ -85,10 +85,6 @@ public class PostFilterWithUsageRecyclerViewAdapter extends RecyclerView.Adapter
             this.binding = binding;
             binding.postFilterNameTextViewItemPostFilter.setTextColor(customThemeWrapper.getPrimaryTextColor());
 
-            if (activity.typeface != null) {
-                binding.postFilterNameTextViewItemPostFilter.setTypeface(activity.typeface);
-            }
-
             binding.getRoot().setOnClickListener(view -> {
                 onItemClickListener.onItemClick(postFilterWithUsageList.get(getBindingAdapterPosition() - 1).postFilter);
             });

@@ -22,14 +22,12 @@ import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubred
 
 public class SubredditMultiselectionRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private final BaseActivity activity;
     private ArrayList<SubredditWithSelection> subscribedSubreddits = new ArrayList<>();
     private final RequestManager glide;
     private final int primaryTextColor;
     private final int colorAccent;
 
     public SubredditMultiselectionRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper) {
-        this.activity = activity;
         glide = Glide.with(activity);
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         colorAccent = customThemeWrapper.getColorAccent();
@@ -110,10 +108,6 @@ public class SubredditMultiselectionRecyclerViewAdapter extends RecyclerView.Ada
             this.binding = binding;
             binding.nameTextViewItemSubscribedSubredditMultiselection.setTextColor(primaryTextColor);
             binding.checkboxItemSubscribedSubredditMultiselection.setButtonTintList(ColorStateList.valueOf(colorAccent));
-
-            if (activity.typeface != null) {
-                binding.nameTextViewItemSubscribedSubredditMultiselection.setTypeface(activity.typeface);
-            }
 
             // Read the position at click time: setSubscribedSubreddits replaces the whole list and
             // calls notifyDataSetChanged(), which does not rebind until the next layout pass, so an

@@ -32,8 +32,7 @@
                 android:drawablePadding="32dp"
                 android:text="@string/settings_save_read_posts_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/mark_posts_as_read_switch_post_history_fragment"
@@ -64,7 +63,6 @@
                 android:layout_marginEnd="16dp"
                 android:layout_weight="1"
                 android:drawablePadding="32dp"
-                android:fontFamily="?attr/font_family"
                 android:text="@string/settings_limit_history_size_title"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/font_16" />
@@ -92,7 +90,6 @@
                 android:id="@+id/read_posts_limit_text_input_edit_text_post_history_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="?attr/font_family"
                 android:hint="@string/settings_limit_history_size_hint"
                 android:imeOptions="actionDone"
                 android:inputType="number"
@@ -122,8 +119,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="@string/settings_mark_posts_as_read_after_voting_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/mark_posts_as_read_after_voting_switch_post_history_fragment"
@@ -154,8 +150,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="@string/settings_mark_posts_as_read_on_scroll_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/mark_posts_as_read_on_scroll_switch_post_history_fragment"
@@ -186,8 +181,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="@string/settings_hide_read_posts_automatically_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/hide_read_posts_automatically_switch_post_history_fragment"
@@ -218,8 +212,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="@string/settings_hide_read_posts_automatically_in_subreddits_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/hide_read_posts_automatically_in_subreddits_switch_post_history_fragment"
@@ -248,7 +241,6 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="16dp"
                 android:layout_weight="1"
-                android:fontFamily="?attr/font_family"
                 android:text="@string/settings_hide_read_posts_automatically_in_users_title"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/font_16" />
@@ -282,8 +274,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="@string/settings_hide_read_posts_automatically_in_search_title"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/font_16"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_16" />
 
             <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                 android:id="@+id/hide_read_posts_automatically_in_search_switch_post_history_fragment"

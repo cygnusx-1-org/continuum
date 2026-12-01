@@ -9,14 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.TextUnit
 
 @Composable
 fun CustomFilledButton(
     modifier: Modifier = Modifier,
     text: String,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -30,7 +28,6 @@ fun CustomFilledButton(
     ) {
         Text(
             text,
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }
@@ -40,7 +37,6 @@ fun CustomFilledButton(
 fun CustomFilledButton(
     modifier: Modifier = Modifier,
     @StringRes stringResId: Int,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -54,7 +50,6 @@ fun CustomFilledButton(
     ) {
         Text(
             stringResource(stringResId),
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }
@@ -64,7 +59,6 @@ fun CustomFilledButton(
 fun CustomPositiveTextButton(
     modifier: Modifier = Modifier,
     @StringRes stringResId: Int,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -77,7 +71,6 @@ fun CustomPositiveTextButton(
     ) {
         Text(
             stringResource(stringResId),
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }
@@ -87,7 +80,6 @@ fun CustomPositiveTextButton(
 fun CustomPositiveTextButton(
     modifier: Modifier = Modifier,
     text: String,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -100,7 +92,6 @@ fun CustomPositiveTextButton(
     ) {
         Text(
             text,
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }
@@ -110,7 +101,6 @@ fun CustomPositiveTextButton(
 fun CustomNeutralTextButton(
     modifier: Modifier = Modifier,
     @StringRes stringResId: Int,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -123,7 +113,6 @@ fun CustomNeutralTextButton(
     ) {
         Text(
             stringResource(stringResId),
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }
@@ -138,7 +127,6 @@ fun CustomNeutralTextButton(
 fun CustomNegativeTextButton(
     modifier: Modifier = Modifier,
     @StringRes stringResId: Int,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     onclick: () -> Unit
 ) {
@@ -151,7 +139,6 @@ fun CustomNegativeTextButton(
     ) {
         Text(
             stringResource(stringResId),
-            fontFamily = fontFamily,
             fontSize = fontSize
         )
     }

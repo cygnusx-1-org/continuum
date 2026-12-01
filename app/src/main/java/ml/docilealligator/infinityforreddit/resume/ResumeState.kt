@@ -785,7 +785,7 @@ object ResumeState {
      *
      * Every other capture hangs off a transition: an activity resumes, one is destroyed, the app
      * stops, a feed comes to rest. Moving between a screen's *own* pages is none of those -- the
-     * tab strip and a settings sub-screen both change what [Restorable.saveResumeState] would say
+     * main page's feeds and a settings sub-screen both change what [Restorable.saveResumeState] would say
      * without the activity going anywhere -- so nothing reached disk until the next transition
      * happened to come along. A process killed before then came back to where the user was two
      * moves ago, which is the whole failure this exists to prevent.

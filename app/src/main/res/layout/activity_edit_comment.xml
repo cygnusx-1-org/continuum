@@ -47,8 +47,7 @@
                 android:nextFocusRight="@id/comment_edit_text_edit_comment_activity"
                 android:padding="16dp"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/content_font_18"
-                android:fontFamily="?attr/content_font_family" />
+                android:textSize="?attr/content_font_18" />
 
         </androidx.core.widget.NestedScrollView>
 

@@ -8,5 +8,4 @@
     android:paddingTop="16dp"
     android:paddingBottom="16dp"
     android:textSize="?attr/font_default"
-    android:textColor="?attr/secondaryTextColor"
-    android:fontFamily="?attr/font_family" />
+    android:textColor="?attr/secondaryTextColor" />

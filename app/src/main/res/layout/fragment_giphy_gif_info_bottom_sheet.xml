@@ -27,7 +27,6 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:text="@string/select_giphy_gif_explanation"
-            android:fontFamily="?attr/font_family"
             android:textSize="?attr/font_default"
             android:textColor="?attr/secondaryTextColor" />
 

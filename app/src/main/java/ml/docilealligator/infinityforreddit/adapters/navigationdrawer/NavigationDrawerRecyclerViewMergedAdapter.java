@@ -4,19 +4,23 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.ConcatAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
+import java.util.Arrays;
 import java.util.List;
 import ml.docilealligator.infinityforreddit.account.Account;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
+import ml.docilealligator.infinityforreddit.feed.MainFeed;
 import ml.docilealligator.infinityforreddit.recentsubreddits.RecentSubreddits;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
 public class NavigationDrawerRecyclerViewMergedAdapter {
     private final HeaderSectionRecyclerViewAdapter headerSectionRecyclerViewAdapter;
+    private final FeedSectionRecyclerViewAdapter feedSectionRecyclerViewAdapter;
     private final AccountSectionRecyclerViewAdapter accountSectionRecyclerViewAdapter;
     private final RedditSectionRecyclerViewAdapter redditSectionRecyclerViewAdapter;
     private final PostSectionRecyclerViewAdapter postSectionRecyclerViewAdapter;
@@ -49,10 +53,11 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                         NavigationDrawerRecyclerViewMergedAdapter.this.closeAccountManagement(false);
                     }
                 });
+        feedSectionRecyclerViewAdapter = new FeedSectionRecyclerViewAdapter(customThemeWrapper, itemClickListener);
         accountSectionRecyclerViewAdapter = new AccountSectionRecyclerViewAdapter(baseActivity, customThemeWrapper,
                 navigationDrawerSharedPreferences, !accountName.equals(Account.ANONYMOUS_ACCOUNT),
                 itemClickListener);
-        redditSectionRecyclerViewAdapter = new RedditSectionRecyclerViewAdapter(baseActivity, customThemeWrapper,
+        redditSectionRecyclerViewAdapter = new RedditSectionRecyclerViewAdapter(customThemeWrapper,
                 navigationDrawerSharedPreferences, itemClickListener);
         postSectionRecyclerViewAdapter = new PostSectionRecyclerViewAdapter(baseActivity, customThemeWrapper,
                 navigationDrawerSharedPreferences, itemClickListener);
@@ -61,16 +66,26 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         recentSubredditsSectionRecyclerViewAdapter = new RecentSubredditsSectionRecyclerViewAdapter(
                 baseActivity, glide, customThemeWrapper, navigationDrawerSharedPreferences, itemClickListener);
         favoriteSubredditsSectionRecyclerViewAdapter = new SubredditListSectionRecyclerViewAdapter(
-                baseActivity, glide, customThemeWrapper, navigationDrawerSharedPreferences,
+                glide, customThemeWrapper, navigationDrawerSharedPreferences,
                 DrawerSection.FAVORITES, R.string.favorites, itemClickListener);
         subscribedSubredditsRecyclerViewAdapter = new SubredditListSectionRecyclerViewAdapter(
-                baseActivity, glide, customThemeWrapper, navigationDrawerSharedPreferences,
+                glide, customThemeWrapper, navigationDrawerSharedPreferences,
                 DrawerSection.SUBSCRIBED, R.string.subscriptions, itemClickListener);
         accountManagementSectionRecyclerViewAdapter = new AccountManagementSectionRecyclerViewAdapter(baseActivity,
                 customThemeWrapper, glide, !accountName.equals(Account.ANONYMOUS_ACCOUNT), itemClickListener);
 
-        mainPageConcatAdapter = new ConcatAdapter(
-                headerSectionRecyclerViewAdapter,
+        mainPageConcatAdapter = new ConcatAdapter(headerSectionRecyclerViewAdapter);
+        addMainSections();
+    }
+
+    public ConcatAdapter getConcatAdapter() {
+        return mainPageConcatAdapter;
+    }
+
+    // Everything below the header, which the account management page stands in for.
+    private List<RecyclerView.Adapter<? extends RecyclerView.ViewHolder>> mainSections() {
+        return Arrays.asList(
+                feedSectionRecyclerViewAdapter,
                 accountSectionRecyclerViewAdapter,
                 redditSectionRecyclerViewAdapter,
                 postSectionRecyclerViewAdapter,
@@ -80,18 +95,16 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                 subscribedSubredditsRecyclerViewAdapter);
     }
 
-    public ConcatAdapter getConcatAdapter() {
-        return mainPageConcatAdapter;
+    private void addMainSections() {
+        for (RecyclerView.Adapter<? extends RecyclerView.ViewHolder> section : mainSections()) {
+            mainPageConcatAdapter.addAdapter(section);
+        }
     }
 
     public void openAccountSection() {
-        mainPageConcatAdapter.removeAdapter(accountSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(redditSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(postSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(preferenceSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(recentSubredditsSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(favoriteSubredditsSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.removeAdapter(subscribedSubredditsRecyclerViewAdapter);
+        for (RecyclerView.Adapter<? extends RecyclerView.ViewHolder> section : mainSections()) {
+            mainPageConcatAdapter.removeAdapter(section);
+        }
 
         mainPageConcatAdapter.addAdapter(accountManagementSectionRecyclerViewAdapter);
     }
@@ -110,14 +123,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
 
     public void closeAccountManagement(boolean refreshHeader) {
         mainPageConcatAdapter.removeAdapter(accountManagementSectionRecyclerViewAdapter);
-
-        mainPageConcatAdapter.addAdapter(accountSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(redditSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(postSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(preferenceSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(recentSubredditsSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(favoriteSubredditsSectionRecyclerViewAdapter);
-        mainPageConcatAdapter.addAdapter(subscribedSubredditsRecyclerViewAdapter);
+        addMainSections();
 
         if (refreshHeader) {
             headerSectionRecyclerViewAdapter.closeAccountManagement(true);
@@ -192,6 +198,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
     public interface ItemClickListener {
         void onMenuClick(int stringId);
         void onMenuLongClick(int stringId);
+        void onFeedClick(MainFeed feed);
         void onSubscribedSubredditClick(String subredditName);
         void onRecentUserClick(String username);
         void onRecentPinToggle(String name, int type, boolean pin);

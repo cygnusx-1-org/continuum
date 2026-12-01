@@ -316,10 +316,6 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
         binding.coordinatorLayoutEditCommentActivity.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayoutEditCommentActivity, null, binding.toolbarEditCommentActivity);
         binding.commentEditTextEditCommentActivity.setTextColor(mCustomThemeWrapper.getCommentColor());
-
-        if (contentTypeface != null) {
-            binding.commentEditTextEditCommentActivity.setTypeface(contentTypeface);
-        }
     }
 
     @Override

@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
@@ -20,7 +19,6 @@ import androidx.compose.ui.unit.TextUnit
 fun PrimaryText(
     stringResourceId: Int,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -30,7 +28,6 @@ fun PrimaryText(
         stringResource(stringResourceId),
         modifier = modifier,
         color = Color(LocalAppTheme.current.primaryTextColor),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,
@@ -42,7 +39,6 @@ fun PrimaryText(
 fun PrimaryText(
     text: String,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -52,7 +48,6 @@ fun PrimaryText(
         text = text,
         modifier = modifier,
         color = Color(LocalAppTheme.current.primaryTextColor),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,
@@ -64,7 +59,6 @@ fun PrimaryText(
 fun SecondaryText(
     stringResourceId: Int,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -74,7 +68,6 @@ fun SecondaryText(
         stringResource(stringResourceId),
         modifier = modifier,
         color = Color(LocalAppTheme.current.secondaryTextColor),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,
@@ -86,7 +79,6 @@ fun SecondaryText(
 fun SecondaryText(
     text: String,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -96,7 +88,6 @@ fun SecondaryText(
         text,
         modifier = modifier,
         color = Color(LocalAppTheme.current.secondaryTextColor),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,
@@ -108,7 +99,6 @@ fun SecondaryText(
 fun SecondaryText(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -118,7 +108,6 @@ fun SecondaryText(
         text,
         modifier = modifier,
         color = Color(LocalAppTheme.current.secondaryTextColor),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,
@@ -139,7 +128,6 @@ fun SecondaryText(
 fun ColorAccentText(
     stringResourceId: Int,
     modifier: Modifier = Modifier,
-    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
     fontSize: TextUnit = LocalTypography.current.fontSize.default,
     textAlign: TextAlign? = null,
     fontWeight: FontWeight? = null,
@@ -149,7 +137,6 @@ fun ColorAccentText(
         stringResource(stringResourceId),
         modifier = modifier,
         color = Color(LocalAppTheme.current.colorAccent),
-        fontFamily = fontFamily,
         fontSize = fontSize,
         textAlign = textAlign,
         fontWeight = fontWeight,

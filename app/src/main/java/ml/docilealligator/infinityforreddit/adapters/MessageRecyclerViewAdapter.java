@@ -359,12 +359,6 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<Message, Recycl
         DataViewHolder(@NonNull ItemMessageBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.authorTextViewItemMessage.setTypeface(mActivity.typeface);
-                binding.subjectTextViewItemMessage.setTypeface(mActivity.typeface);
-                binding.titleTextViewItemMessage.setTypeface(mActivity.titleTypeface);
-                binding.contentCustomMarkwonViewItemMessage.setTypeface(mActivity.contentTypeface);
-            }
             itemView.setBackgroundColor(mMessageBackgroundColor);
             binding.subjectTextViewItemMessage.setTextColor(mPrimaryTextColor);
             binding.titleTextViewItemMessage.setTextColor(mPrimaryTextColor);
@@ -465,10 +459,6 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<Message, Recycl
         ErrorViewHolder(@NonNull ItemFooterErrorBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.errorTextViewItemFooterError.setTypeface(mActivity.typeface);
-                binding.retryButtonItemFooterError.setTypeface(mActivity.typeface);
-            }
             binding.errorTextViewItemFooterError.setText(R.string.load_comments_failed);
             binding.errorTextViewItemFooterError.setTextColor(mSecondaryTextColor);
             binding.retryButtonItemFooterError.setOnClickListener(view -> mRetryLoadingMoreCallback.retryLoadingMore());

@@ -154,9 +154,6 @@ public class LoginChromeCustomTabActivity extends BaseActivity {
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayoutLoginChromeCustomTabActivity, null, binding.toolbarLoginChromeCustomTabActivity);
         binding.openWebpageButtonLoginChromeCustomTabActivity.setTextColor(mCustomThemeWrapper.getButtonTextColor());
         binding.openWebpageButtonLoginChromeCustomTabActivity.setBackgroundColor(mCustomThemeWrapper.getColorPrimaryLightTheme());
-        if (typeface != null) {
-            binding.openWebpageButtonLoginChromeCustomTabActivity.setTypeface(typeface);
-        }
     }
 
     private void handleRedirectUri(@NonNull Uri uri) {

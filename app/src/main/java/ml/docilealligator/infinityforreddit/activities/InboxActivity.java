@@ -288,10 +288,10 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         new TabLayoutMediator(binding.tabLayoutInboxActivity, binding.viewPagerInboxActivity, (tab, position) -> {
             switch (position) {
                 case 0:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.notifications));
+                    tab.setText(getString(R.string.notifications));
                     break;
                 case 1:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.messages));
+                    tab.setText(getString(R.string.messages));
                     break;
             }
         }).attach();

@@ -274,10 +274,6 @@ public class CustomizeCommentFilterActivity extends BaseActivity {
             Utils.setCursorDrawableColor(binding.minVoteTextInputEditTextCustomizeCommentFilterActivity, primaryTextColor);
             Utils.setCursorDrawableColor(binding.maxVoteTextInputEditTextCustomizeCommentFilterActivity, primaryTextColor);
         }
-
-        if (typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), typeface);
-        }
     }
 
     @Override

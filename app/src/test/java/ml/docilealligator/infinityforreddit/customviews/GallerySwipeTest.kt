@@ -43,9 +43,17 @@ class GallerySwipeTest {
     }
 
     @Test
-    fun `vertical swiping closes on either sideways swipe from any item`() {
-        assertEquals(Action.CLOSE, vertical(Direction.LEFT))
+    fun `vertical swiping opens the comments on a swipe left from any item`() {
+        assertEquals(Action.COMMENTS, vertical(Direction.LEFT))
+        assertEquals(Action.COMMENTS, vertical(Direction.LEFT, atStart = true))
+        assertEquals(Action.COMMENTS, vertical(Direction.LEFT, atEnd = true))
+    }
+
+    @Test
+    fun `vertical swiping closes on a swipe right from any item`() {
         assertEquals(Action.CLOSE, vertical(Direction.RIGHT))
+        assertEquals(Action.CLOSE, vertical(Direction.RIGHT, atStart = true))
+        assertEquals(Action.CLOSE, vertical(Direction.RIGHT, atEnd = true))
     }
 
     @Test

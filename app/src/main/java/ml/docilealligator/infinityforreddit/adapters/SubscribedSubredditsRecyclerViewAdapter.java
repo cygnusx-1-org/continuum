@@ -481,9 +481,6 @@ public class SubscribedSubredditsRecyclerViewAdapter extends RecyclerView.Adapte
         SubredditViewHolder(@NonNull ItemSubscribedThingBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.thingNameTextViewItemSubscribedThing.setTypeface(mActivity.typeface);
-            }
             binding.thingNameTextViewItemSubscribedThing.setTextColor(primaryTextColor);
         }
     }
@@ -494,9 +491,6 @@ public class SubscribedSubredditsRecyclerViewAdapter extends RecyclerView.Adapte
         FavoriteSubredditViewHolder(@NonNull ItemSubscribedThingBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.thingNameTextViewItemSubscribedThing.setTypeface(mActivity.typeface);
-            }
             binding.thingNameTextViewItemSubscribedThing.setTextColor(primaryTextColor);
         }
     }
@@ -507,9 +501,6 @@ public class SubscribedSubredditsRecyclerViewAdapter extends RecyclerView.Adapte
         FavoriteSubredditsDividerViewHolder(@NonNull ItemFavoriteThingDividerBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.dividerTextViewItemFavoriteThingDivider.setTypeface(mActivity.typeface);
-            }
             binding.dividerTextViewItemFavoriteThingDivider.setText(R.string.favorites);
             binding.dividerTextViewItemFavoriteThingDivider.setTextColor(secondaryTextColor);
         }
@@ -521,9 +512,6 @@ public class SubscribedSubredditsRecyclerViewAdapter extends RecyclerView.Adapte
         AllSubredditsDividerViewHolder(@NonNull ItemFavoriteThingDividerBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.dividerTextViewItemFavoriteThingDivider.setTypeface(mActivity.typeface);
-            }
             binding.dividerTextViewItemFavoriteThingDivider.setText(R.string.all);
             binding.dividerTextViewItemFavoriteThingDivider.setTextColor(secondaryTextColor);
         }

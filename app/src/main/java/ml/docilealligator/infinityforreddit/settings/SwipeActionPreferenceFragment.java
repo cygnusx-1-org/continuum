@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.preference.ListPreference;
 import androidx.preference.SwitchPreference;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat;
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.events.ChangeSwipeActionThresholdEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeVibrateWhenActionTriggeredEvent;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -15,7 +15,7 @@ import org.greenrobot.eventbus.EventBus;
  * What posts and comments share: how far a swipe has to travel and whether it buzzes. The actions themselves are on the two screens this links to, which
  * have a different list each.
  */
-public class SwipeActionPreferenceFragment extends CustomFontPreferenceFragmentCompat {
+public class SwipeActionPreferenceFragment extends ThemedPreferenceFragmentCompat {
 
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {

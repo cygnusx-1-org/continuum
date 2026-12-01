@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import com.google.android.material.button.MaterialButton;
 import com.libRG.CustomTextView;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customviews.AspectRatioGifImageView;
 import ml.docilealligator.infinityforreddit.databinding.ItemPostTextBinding;
 
@@ -19,18 +18,15 @@ class PostTextTypeViewHolder extends PostBaseViewHolder {
     TextView contentTextView;
 
     private final PostRowHost host;
-    private final BaseActivity mActivity;
 
     PostTextTypeViewHolder(@NonNull View itemView, PostRowHost host) {
         super(itemView, host);
         this.host = host;
-        this.mActivity = host.activity();
     }
 
     PostTextTypeViewHolder(@NonNull ItemPostTextBinding binding, PostRowHost host) {
         super(binding.getRoot(), host);
         this.host = host;
-        this.mActivity = host.activity();
         setBaseView(
                 binding.iconGifImageViewItemPostTextType,
                 binding.subredditNameTextViewItemPostTextType,
@@ -100,9 +96,6 @@ class PostTextTypeViewHolder extends PostBaseViewHolder {
 
         this.contentTextView = contentTextView;
 
-        if (mActivity.contentTypeface != null) {
-            contentTextView.setTypeface(mActivity.titleTypeface);
-        }
         contentTextView.setTextColor(host.postContentColor());
     }
 

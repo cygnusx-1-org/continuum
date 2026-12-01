@@ -8,22 +8,19 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemUserFlairBinding;
 import ml.docilealligator.infinityforreddit.user.UserFlair;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class UserFlairRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private final BaseActivity activity;
     private final CustomThemeWrapper customThemeWrapper;
     private final ArrayList<UserFlair> userFlairs;
     private final ItemClickListener itemClickListener;
 
-    public UserFlairRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper,
+    public UserFlairRecyclerViewAdapter(CustomThemeWrapper customThemeWrapper,
                                         ArrayList<UserFlair> userFlairs,
                                         ItemClickListener itemClickListener) {
-        this.activity = activity;
         this.customThemeWrapper = customThemeWrapper;
         this.userFlairs = userFlairs;
         this.itemClickListener = itemClickListener;
@@ -76,10 +73,6 @@ public class UserFlairRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerV
 
             binding.userFlairHtmlTextViewItemUserFlair.setTextColor(customThemeWrapper.getPrimaryTextColor());
             binding.editUserFlairImageViewItemUserFlair.setColorFilter(customThemeWrapper.getPrimaryTextColor(), android.graphics.PorterDuff.Mode.SRC_IN);
-
-            if (activity.typeface != null) {
-                binding.userFlairHtmlTextViewItemUserFlair.setTypeface(activity.typeface);
-            }
 
             itemView.setOnClickListener(view -> {
                 int position = getBindingAdapterPosition();

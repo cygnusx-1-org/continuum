@@ -204,16 +204,16 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
         new TabLayoutMediator(binding.accountSavedThingTabLayout, binding.accountSavedThingViewPager2, (tab, position) -> {
             switch (position) {
                 case 0:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.posts));
+                    tab.setText(getString(R.string.posts));
                     break;
                 case 1:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.comments));
+                    tab.setText(getString(R.string.comments));
                     break;
                 case 2:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.local_posts));
+                    tab.setText(getString(R.string.local_posts));
                     break;
                 case 3:
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, getString(R.string.local_comments));
+                    tab.setText(getString(R.string.local_comments));
                     break;
             }
         }).attach();

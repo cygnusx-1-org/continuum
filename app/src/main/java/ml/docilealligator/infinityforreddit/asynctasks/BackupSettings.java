@@ -34,7 +34,6 @@ import ml.docilealligator.infinityforreddit.BuildConfig;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.RedditDataRoomDatabase;
 import ml.docilealligator.infinityforreddit.account.Account;
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import net.lingala.zip4j.ZipFile;
@@ -42,7 +41,7 @@ import net.lingala.zip4j.model.ZipParameters;
 import org.apache.commons.io.FileUtils;
 
 /**
- * Writes every preference file, database table and custom font to a zip.
+ * Writes every preference file and database table to a zip.
  *
  * What it leaves out is on purpose: the files that only bookkeep (the internal migration flags, the
  * cookies, the random-subreddit cache, the signed-in account, which {@code accounts.json} carries),
@@ -58,9 +57,6 @@ public class BackupSettings {
 
     /** Suffix every preference file in a backup carries; the name before it is the file's own. */
     static final String PREFERENCES_FILE_SUFFIX = ".txt";
-
-    /** The directory of a backup that holds the custom font files. */
-    static final String FONTS_DIRECTORY = "fonts";
 
     /**
      * Settings that only mean something on the device that wrote them, so a backup does not carry
@@ -80,11 +76,7 @@ public class BackupSettings {
     public static void backupSettings(Context context, Executor executor, Handler handler,
                                     ContentResolver contentResolver, Uri destinationDirUri,
                                     RedditDataRoomDatabase redditDataRoomDatabase,
-                                    SharedPreferences lightThemeSharedPreferences,
-                                    SharedPreferences darkThemeSharedPreferences,
-                                    SharedPreferences amoledThemeSharedPreferences,
                                     SharedPreferences postFeedScrolledPositionSharedPreferences,
-                                    SharedPreferences mainActivityTabsSharedPreferences,
                                     SharedPreferences proxySharedPreferences,
                                     SharedPreferences nsfwAndSpoilerSharedPreferences,
                                     SharedPreferences postHistorySharedPreferences,
@@ -125,14 +117,10 @@ public class BackupSettings {
             boolean resPrivate = saveMapToFile(defaultPrefsPrivate.getAll(), backupDir, SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE + "_private");
 
 
-            boolean res1 = saveMapToFile(lightThemeSharedPreferences.getAll(), backupDir, CustomThemeSharedPreferencesUtils.LIGHT_THEME_SHARED_PREFERENCES_FILE);
-            boolean res2 = saveMapToFile(darkThemeSharedPreferences.getAll(), backupDir, CustomThemeSharedPreferencesUtils.DARK_THEME_SHARED_PREFERENCES_FILE);
-            boolean res3 = saveMapToFile(amoledThemeSharedPreferences.getAll(), backupDir, CustomThemeSharedPreferencesUtils.AMOLED_THEME_SHARED_PREFERENCES_FILE);
             boolean res4 = saveMapToFile(sortTypeSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.SORT_TYPE_SHARED_PREFERENCES_FILE);
             boolean res5 = saveMapToFile(postLayoutSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.POST_LAYOUT_SHARED_PREFERENCES_FILE);
             boolean res6 = saveMapToFile(postDetailsSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.POST_DETAILS_SHARED_PREFERENCES_FILE);
             boolean res7 = saveMapToFile(postFeedScrolledPositionSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_SHARED_PREFERENCES_FILE);
-            boolean res8 = saveMapToFile(mainActivityTabsSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE);
             boolean res9 = saveMapToFile(proxySharedPreferences.getAll(), backupDir, SharedPreferencesUtils.PROXY_SHARED_PREFERENCES_FILE);
             boolean res10 = saveMapToFile(nsfwAndSpoilerSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE);
             boolean res11 = saveMapToFile(bottomAppBarSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.BOTTOM_APP_BAR_SHARED_PREFERENCES_FILE);
@@ -140,7 +128,6 @@ public class BackupSettings {
             boolean res13 = saveMapToFile(navigationDrawerSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.NAVIGATION_DRAWER_SHARED_PREFERENCES_FILE);
             boolean res31 = saveMapToFile(userTagsSharedPreferences.getAll(), backupDir, SharedPreferencesUtils.USER_TAGS_SHARED_PREFERENCES_FILE);
             boolean res33 = saveMapToFile(securitySharedPreferences.getAll(), backupDir, SharedPreferencesUtils.SECURITY_SHARED_PREFERENCES_FILE);
-            boolean res34 = saveFonts(context, backupDir);
 
             boolean res14 = saveTable(redditDataRoomDatabase.subscribedSubredditDao().getAllSubscribedSubredditsList(Account.ANONYMOUS_ACCOUNT), databaseDirFile.getAbsolutePath(), "/anonymous_subscribed_subreddits.json");
 
@@ -149,8 +136,6 @@ public class BackupSettings {
             boolean res16 = saveTable(redditDataRoomDatabase.multiRedditDao().getAllMultiRedditsList(Account.ANONYMOUS_ACCOUNT), databaseDirFile.getAbsolutePath(), "/anonymous_multireddits.json");
 
             boolean res17 = saveTable(redditDataRoomDatabase.anonymousMultiredditSubredditDao().getAllSubreddits(), databaseDirFile.getAbsolutePath(), "/anonymous_multireddit_subreddits.json");
-
-            boolean res18 = saveTable(redditDataRoomDatabase.customThemeDao().getAllCustomThemesList(), databaseDirFile.getAbsolutePath(), "/custom_themes.json");
 
             boolean res19 = saveTable(redditDataRoomDatabase.postFilterDao().getAllPostFiltersForBackup(), databaseDirFile.getAbsolutePath(), "/post_filters.json");
 
@@ -187,10 +172,10 @@ public class BackupSettings {
             }
 
             handler.post(() -> {
-                boolean finalResult = res && res1 && res2 && res3 && res4 && res5 && res6 && res7 && res8
+                boolean finalResult = res && res4 && res5 && res6 && res7
                         && res9 && res10 && res11 && res12 && res13 && res14 && res15 && res16 && res17
-                        && res18 && res19 && res20 && res21 && res22 && res23 && res24 && res25
-                        && res27 && res28 && res30 && res31 && res32 && res33 && res34 && zipRes && resPrivate;
+                        && res19 && res20 && res21 && res22 && res23 && res24 && res25
+                        && res27 && res28 && res30 && res31 && res32 && res33 && zipRes && resPrivate;
                 if (finalResult) {
                     backupSettingsListener.success();
                 } else {
@@ -218,28 +203,6 @@ public class BackupSettings {
             return true;
         } catch (IOException e) {
             e.printStackTrace();
-            return false;
-        }
-    }
-
-    /**
-     * The custom font files into the backup. A font setting set to Custom names a file in this
-     * app's own storage, so without the file it falls back to the default font on any device that
-     * does not have it.
-     */
-    private static boolean saveFonts(Context context, String backupDir) {
-        File fontsDirectory = context.getExternalFilesDir(FONTS_DIRECTORY);
-        File[] fonts = fontsDirectory == null ? null : fontsDirectory.listFiles(File::isFile);
-        if (fonts == null || fonts.length == 0) {
-            return true;
-        }
-        try {
-            for (File font : fonts) {
-                FileUtils.copyFile(font, new File(backupDir + "/" + FONTS_DIRECTORY, font.getName()));
-            }
-            return true;
-        } catch (IOException e) {
-            Log.e("BackupSettings", "saveFonts failed", e);
             return false;
         }
     }

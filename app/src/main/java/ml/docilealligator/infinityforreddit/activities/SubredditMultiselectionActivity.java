@@ -214,9 +214,6 @@ public class SubredditMultiselectionActivity extends BaseActivity implements Act
                 binding.collapsingToolbarLayoutSubscribedSubredditsMultiselectionActivity, binding.toolbarSubscribedSubredditsMultiselectionActivity);
         applyAppBarScrollFlagsIfApplicable(binding.collapsingToolbarLayoutSubscribedSubredditsMultiselectionActivity);
         binding.errorTextViewSubscribedSubredditsMultiselectionActivity.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (typeface != null) {
-            binding.errorTextViewSubscribedSubredditsMultiselectionActivity.setTypeface(typeface);
-        }
     }
 
     @Override

@@ -179,9 +179,6 @@ public class CommentsListingRecyclerViewAdapter extends PagedListAdapter<Comment
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
             public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (mActivity.contentTypeface != null) {
-                    textView.setTypeface(mActivity.contentTypeface);
-                }
                 textView.setTextColor(mCommentColor);
                 textView.setHighlightColor(Color.TRANSPARENT);
             }
@@ -689,12 +686,6 @@ public class CommentsListingRecyclerViewAdapter extends PagedListAdapter<Comment
                 commentDivider.setVisibility(View.VISIBLE);
             }
 
-            if (mActivity.typeface != null) {
-                authorTextView.setTypeface(mActivity.typeface);
-                authorFlairTextView.setTypeface(mActivity.typeface);
-                commentTimeTextView.setTypeface(mActivity.typeface);
-                upvoteButton.setTypeface(mActivity.typeface);
-            }
             itemView.setBackgroundColor(mCommentBackgroundColor);
             authorTextView.setTextColor(mUsernameColor);
             authorFlairTextView.setTextColor(mAuthorFlairColor);
@@ -978,10 +969,6 @@ public class CommentsListingRecyclerViewAdapter extends PagedListAdapter<Comment
     class ErrorViewHolder extends RecyclerView.ViewHolder {
         ErrorViewHolder(@NonNull ItemFooterErrorBinding binding) {
             super(binding.getRoot());
-            if (mActivity.typeface != null) {
-                binding.errorTextViewItemFooterError.setTypeface(mActivity.typeface);
-                binding.retryButtonItemFooterError.setTypeface(mActivity.typeface);
-            }
             binding.errorTextViewItemFooterError.setText(R.string.load_comments_failed);
             binding.retryButtonItemFooterError.setOnClickListener(view -> mRetryLoadingMoreCallback.retryLoadingMore());
             binding.errorTextViewItemFooterError.setTextColor(mSecondaryTextColor);

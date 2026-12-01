@@ -114,7 +114,7 @@ class AppAuthLoginActivity : BaseActivity() {
         windowInsetsController.isAppearanceLightStatusBars = customThemeWrapper.isLightStatusBar
 
         setContent {
-            AppTheme(customThemeWrapper.themeType, mSharedPreferences) {
+            AppTheme(customThemeWrapper.themeType) {
                 val context = LocalContext.current
                 val scrollBehavior = enterAlwaysScrollBehavior()
                 val accountFetched by mViewModel.accountFetched.collectAsStateWithLifecycle()

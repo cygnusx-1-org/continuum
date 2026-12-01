@@ -25,7 +25,6 @@ import ml.docilealligator.infinityforreddit.databinding.FragmentFlairBottomSheet
 import ml.docilealligator.infinityforreddit.events.FlairSelectedEvent;
 import ml.docilealligator.infinityforreddit.subreddit.FetchFlairs;
 import ml.docilealligator.infinityforreddit.subreddit.Flair;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 import org.greenrobot.eventbus.EventBus;
 import retrofit2.Retrofit;
 
@@ -58,10 +57,6 @@ public class FlairBottomSheetFragment extends LandscapeExpandedRoundedBottomShee
         binding = FragmentFlairBottomSheetBinding.inflate(inflater, container, false);
 
         ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
-
-        if (mActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mActivity.typeface);
-        }
 
         long callingFragmentId = getArguments().getLong(EXTRA_CALLING_FRAGMENT_ID, -1);
         mAdapter = new FlairBottomSheetRecyclerViewAdapter(mActivity, mCustomThemeWrapper, flair -> {

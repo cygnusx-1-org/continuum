@@ -10,21 +10,18 @@ import java.util.List;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.account.Account;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemNavDrawerAccountBinding;
 
 public class AccountChooserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private final BaseActivity baseActivity;
     private List<Account> accounts = new ArrayList<>();
     private final RequestManager glide;
     private final int primaryTextColor;
     private final ItemClickListener itemClickListener;
 
-    public AccountChooserRecyclerViewAdapter(BaseActivity baseActivity, CustomThemeWrapper customThemeWrapper,
+    public AccountChooserRecyclerViewAdapter(CustomThemeWrapper customThemeWrapper,
                                              RequestManager glide, ItemClickListener itemClickListener) {
-        this.baseActivity = baseActivity;
         this.glide = glide;
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         this.itemClickListener = itemClickListener;
@@ -67,9 +64,6 @@ public class AccountChooserRecyclerViewAdapter extends RecyclerView.Adapter<Recy
         AccountViewHolder(@NonNull ItemNavDrawerAccountBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.usernameTextViewItemAccount.setTypeface(baseActivity.typeface);
-            }
             binding.usernameTextViewItemAccount.setTextColor(primaryTextColor);
 
             // Read the position at click time, not the one captured during bind: the accounts

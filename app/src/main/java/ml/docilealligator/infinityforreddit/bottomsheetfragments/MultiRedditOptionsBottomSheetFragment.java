@@ -18,7 +18,6 @@ import ml.docilealligator.infinityforreddit.activities.SubscribedThingListingAct
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentMultiRedditOptionsBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -73,10 +72,6 @@ public class MultiRedditOptionsBottomSheetFragment extends LandscapeExpandedRoun
             }
             dismiss();
         });
-
-        if (subscribedThingListingActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), subscribedThingListingActivity.typeface);
-        }
 
         return binding.getRoot();
     }

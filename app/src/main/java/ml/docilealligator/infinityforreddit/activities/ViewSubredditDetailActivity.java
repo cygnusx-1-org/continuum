@@ -656,13 +656,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         binding.descriptionTextViewViewSubredditDetailActivity.setTextColor(primaryTextColor);
         applyTabLayoutTheme(binding.tabLayoutViewSubredditDetailActivity);
         applyFABTheme(fab);
-        if (typeface != null) {
-            binding.subredditNameTextViewViewSubredditDetailActivity.setTypeface(typeface);
-            binding.subscribeSubredditChipViewSubredditDetailActivity.setTypeface(typeface);
-            binding.subscriberCountTextViewViewSubredditDetailActivity.setTypeface(typeface);
-            binding.sinceTextViewViewSubredditDetailActivity.setTypeface(typeface);
-            binding.descriptionTextViewViewSubredditDetailActivity.setTypeface(typeface);
-        }
         unsubscribedColor = mCustomThemeWrapper.getUnsubscribed();
         subscribedColor = mCustomThemeWrapper.getSubscribed();
     }

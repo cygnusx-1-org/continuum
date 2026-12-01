@@ -433,7 +433,7 @@ public class SearchActivity extends BaseActivity {
     }
 
     private void bindView() {
-        adapter = new SearchActivityRecyclerViewAdapter(this, mCustomThemeWrapper, new SearchActivityRecyclerViewAdapter.ItemOnClickListener() {
+        adapter = new SearchActivityRecyclerViewAdapter(mCustomThemeWrapper, new SearchActivityRecyclerViewAdapter.ItemOnClickListener() {
             @Override
             public void onClick(RecentSearchQuery recentSearchQuery, boolean searchImmediately) {
                 if (searchImmediately) {
@@ -624,9 +624,6 @@ public class SearchActivity extends BaseActivity {
         binding.viewAllSearchHistoryButtonSearchActivity.setIconTint(ColorStateList.valueOf(mCustomThemeWrapper.getPrimaryIconColor()));
         binding.deleteAllRecentSearchesButtonSearchActivity.setIconTint(ColorStateList.valueOf(mCustomThemeWrapper.getPrimaryIconColor()));
         binding.dividerSearchActivity.setBackgroundColor(mCustomThemeWrapper.getDividerColor());
-        if (typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), typeface);
-        }
     }
 
     @Override

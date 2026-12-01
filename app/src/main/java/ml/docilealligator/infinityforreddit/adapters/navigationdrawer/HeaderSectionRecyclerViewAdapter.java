@@ -213,11 +213,6 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
             super(binding.getRoot());
             this.binding = binding;
 
-            if (baseActivity.typeface != null) {
-                binding.nameTextViewNavHeaderMain.setTypeface(baseActivity.typeface);
-                binding.karmaTextViewNavHeaderMain.setTypeface(baseActivity.typeface);
-            }
-
             itemView.setBackgroundColor(customThemeWrapper.getColorPrimary());
             binding.nameTextViewNavHeaderMain.setTextColor(customThemeWrapper.getToolbarPrimaryTextAndIconColor());
             binding.karmaTextViewNavHeaderMain.setTextColor(customThemeWrapper.getToolbarSecondaryTextColor());

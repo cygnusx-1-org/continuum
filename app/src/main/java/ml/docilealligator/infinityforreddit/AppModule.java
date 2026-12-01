@@ -33,7 +33,6 @@ import ml.docilealligator.infinityforreddit.markdown.commentface.CommentFaceRepo
 import ml.docilealligator.infinityforreddit.reminder.ReminderManager;
 import ml.docilealligator.infinityforreddit.user.UserProfileImagesBatchLoader;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.videoautoplay.Config;
 import ml.docilealligator.infinityforreddit.videoautoplay.ExoCreator;
@@ -81,27 +80,6 @@ abstract class AppModule {
     }
 
     @Provides
-    @Named("light_theme")
-    @Singleton
-    static SharedPreferences provideLightThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.LIGHT_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("dark_theme")
-    @Singleton
-    static SharedPreferences provideDarkThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.DARK_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("amoled_theme")
-    @Singleton
-    static SharedPreferences provideAmoledThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.AMOLED_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
     @Named("sort_type")
     static SharedPreferences provideSortTypeSharedPreferences(Application application,
                                                               @Named("current_account") SharedPreferences currentAccountSharedPreferences) {
@@ -123,12 +101,6 @@ abstract class AppModule {
     @Named("post_feed_scrolled_position_cache")
     static SharedPreferences providePostFeedScrolledPositionSharedPreferences(Application application) {
         return application.getSharedPreferences(SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("main_activity_tabs")
-    static SharedPreferences provideMainActivityTabsSharedPreferences(Application application) {
-        return application.getSharedPreferences(SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
     }
 
     @Provides
@@ -222,10 +194,8 @@ abstract class AppModule {
 
     @Provides
     @Singleton
-    static CustomThemeWrapper provideCustomThemeWrapper(@Named("light_theme") SharedPreferences lightThemeSharedPreferences,
-                                                 @Named("dark_theme") SharedPreferences darkThemeSharedPreferences,
-                                                 @Named("amoled_theme") SharedPreferences amoledThemeSharedPreferences) {
-        return new CustomThemeWrapper(lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences);
+    static CustomThemeWrapper provideCustomThemeWrapper() {
+        return new CustomThemeWrapper();
     }
 
     @Provides

@@ -344,9 +344,5 @@ public class EditMultiRedditActivity extends BaseActivity {
         binding.descriptionEditTextEditMultiRedditActivity.setHintTextColor(secondaryTextColor);
         binding.visibilityTextViewEditMultiRedditActivity.setTextColor(primaryTextColor);
         binding.selectSubredditTextViewEditMultiRedditActivity.setTextColor(primaryTextColor);
-
-        if (typeface != null) {
-            Utils.setFontToAllTextViews(binding.coordinatorLayoutEditMultiRedditActivity, typeface);
-        }
     }
 }

@@ -2,16 +2,16 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_notification_master_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="enable_notification"
         app:icon="@drawable/ic_notifications_day_night_24dp"
         app:title="@string/settings_notification_enable_notification_title"/>
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="1"
         app:entries="@array/settings_notification_interval"
         app:entryValues="@array/settings_notification_interval_values"
@@ -21,15 +21,15 @@
         app:useSimpleSummaryProvider="true"
         app:isPreferenceVisible="false" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_proxy_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="proxy_enabled"
         app:title="@string/settings_proxy_enabled" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="HTTP"
         app:entries="@array/settings_proxy_type"
         app:entryValues="@array/settings_proxy_type_values"
@@ -37,13 +37,13 @@
         app:title="@string/settings_proxy_type"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         app:defaultValue="127.0.0.1"
         app:key="proxy_hostname"
         app:title="@string/settings_proxy_hostname"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         app:defaultValue="1080"
         app:key="proxy_port"
         app:title="@string/settings_proxy_port"
