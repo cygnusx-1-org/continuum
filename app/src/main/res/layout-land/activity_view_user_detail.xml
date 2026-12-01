@@ -53,7 +53,6 @@
                         android:layout_marginStart="16dp"
                         android:paddingTop="8dp"
                         android:textSize="?attr/font_18"
-                        android:fontFamily="?attr/font_family"
                         app:layout_constraintVertical_chainStyle="packed"
                         app:layout_constraintStart_toEndOf="@id/icon_gif_image_view_view_user_detail_activity"
                         app:layout_constraintTop_toTopOf="@id/icon_gif_image_view_view_user_detail_activity"
@@ -102,7 +101,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         app:layout_constraintEnd_toStartOf="@id/cakeday_text_view_view_user_detail_activity"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/barrier5"
@@ -115,7 +113,6 @@
                         android:layout_marginTop="16dp"
                         android:gravity="end"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/barrier5" />
 
@@ -125,7 +122,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         android:visibility="gone"
                         app:layout_constraintTop_toBottomOf="@id/barrier6"
                         app:layout_constraintStart_toStartOf="parent"

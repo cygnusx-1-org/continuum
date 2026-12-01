@@ -2,23 +2,23 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="immersive_interface"
         app:title="@string/settings_immersive_interface_title"
         app:summary="@string/settings_immersive_interface_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="disable_immersive_interface_in_landscape_mode"
         app:title="@string/settings_disable_immersive_interface_in_landscape_mode" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_fab_in_post_feed"
         app:title="@string/settings_hide_fab_in_post_feed" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:entries="@array/settings_fab_action"
         app:entryValues="@array/settings_fab_action_values"
@@ -26,7 +26,7 @@
         app:title="@string/settings_main_activity_fab_action_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:entries="@array/settings_fab_action"
         app:entryValues="@array/settings_fab_action_values"
@@ -34,24 +34,24 @@
         app:title="@string/settings_other_activities_fab_action_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_subreddit_banner"
         app:title="@string/settings_hide_subreddit_banner_title"
         app:summary="@string/settings_hide_subreddit_banner_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_subreddit_icon"
         app:title="@string/settings_hide_subreddit_icon_title"
         app:summary="@string/settings_hide_subreddit_icon_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_subreddit_description"
         app:title="@string/settings_hide_subreddit_description_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:entries="@array/settings_default_search_result_tab"
         app:entryValues="@array/settings_default_search_result_tab_values"
@@ -59,12 +59,12 @@
         app:title="@string/settings_default_search_result_tab"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_elapsed_time"
         app:title="@string/settings_show_elapsed_time" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="MMM d, yyyy, HH:mm"
         app:entries="@array/settings_time_format"
         app:entryValues="@array/settings_time_format_values"
@@ -72,7 +72,7 @@
         app:title="@string/settings_time_format_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="2.5"
         android:entries="@array/settings_lazy_mode_interval"
         app:entryValues="@array/settings_lazy_mode_interval_values"
@@ -81,30 +81,30 @@
         app:title="@string/settings_lazy_mode_interval_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_post_and_comment_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="vote_buttons_on_the_right"
         app:title="@string/settings_vote_buttons_on_the_right_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="show_absolute_number_of_votes"
         app:title="@string/settings_show_absolute_number_of_votes_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_post_and_comment_toolbar_items_based_on_space"
         app:title="@string/settings_show_post_and_comment_toolbar_items_based_on_available_space_title"
         app:summary="@string/settings_show_post_and_comment_toolbar_items_based_on_available_space_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:key="display_category"
         app:title="@string/settings_category_display_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="force_max_refresh_rate"
         app:title="@string/settings_force_max_refresh_rate_title"

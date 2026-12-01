@@ -12,7 +12,6 @@
         android:layout_gravity="center_horizontal"
         android:gravity="center"
         android:text="@string/load_comments_failed"
-        android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family" />
+        android:textSize="?attr/font_default" />
 
 </LinearLayout>

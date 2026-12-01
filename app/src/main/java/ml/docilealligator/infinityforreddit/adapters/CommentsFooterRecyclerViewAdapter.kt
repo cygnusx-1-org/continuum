@@ -2,7 +2,6 @@ package ml.docilealligator.infinityforreddit.adapters
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -85,7 +84,6 @@ class CommentsFooterRecyclerViewAdapter(
                 activity.customThemeWrapper.secondaryTextColor,
                 activity.customThemeWrapper.colorPrimaryLightTheme,
                 activity.customThemeWrapper.buttonTextColor,
-                activity.typeface,
                 onRetryFetchingMoreComments
             )
         }
@@ -120,17 +118,12 @@ class CommentsFooterRecyclerViewAdapter(
         secondaryTextColor: Int,
         colorPrimaryLightTheme: Int,
         buttonTextColor: Int,
-        typeface: Typeface?,
         onRetryFetchingMoreComments: () -> Unit
     ) : RecyclerView.ViewHolder(binding.getRoot()) {
         var binding: ItemCommentFooterErrorBinding?
 
         init {
             this.binding = binding
-            typeface?.let {
-                binding.errorTextViewItemCommentFooterError.setTypeface(it)
-                binding.retryButtonItemCommentFooterError.setTypeface(it)
-            }
             binding.errorTextViewItemCommentFooterError.setText(R.string.load_comments_failed)
             binding.retryButtonItemCommentFooterError.setOnClickListener {
                 onRetryFetchingMoreComments()

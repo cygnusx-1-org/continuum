@@ -129,9 +129,5 @@ public class LockScreenActivity extends BaseActivity {
         binding.textViewLockScreenActivity.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
         binding.unlockButtonLockScreenActivity.setTextColor(mCustomThemeWrapper.getButtonTextColor());
         binding.unlockButtonLockScreenActivity.setBackgroundColor(mCustomThemeWrapper.getColorPrimaryLightTheme());
-        if (typeface != null) {
-            binding.textViewLockScreenActivity.setTypeface(typeface);
-            binding.unlockButtonLockScreenActivity.setTypeface(typeface);
-        }
     }
 }

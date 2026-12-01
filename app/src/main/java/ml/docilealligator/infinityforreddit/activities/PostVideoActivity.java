@@ -537,19 +537,6 @@ public class PostVideoActivity extends BaseActivity implements FlairBottomSheetF
         applyFABTheme(binding.captureFabPostVideoActivity);
         applyFABTheme(binding.selectFromLibraryFabPostVideoActivity);
         binding.selectAgainTextViewPostVideoActivity.setTextColor(mCustomThemeWrapper.getColorAccent());
-        if (typeface != null) {
-            binding.subredditNameTextViewPostVideoActivity.setTypeface(typeface);
-            binding.rulesButtonPostVideoActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostVideoActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostVideoActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostVideoActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostVideoActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostVideoActivity.setTypeface(typeface);
-            binding.selectAgainTextViewPostVideoActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextPostVideoActivity.setTypeface(contentTypeface);
-        }
     }
 
     @OptIn(markerClass = UnstableApi.class)

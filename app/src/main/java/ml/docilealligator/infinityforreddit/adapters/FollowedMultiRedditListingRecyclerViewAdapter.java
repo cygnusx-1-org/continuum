@@ -37,7 +37,6 @@ public class FollowedMultiRedditListingRecyclerViewAdapter extends RecyclerView.
     private static final int VIEW_TYPE_HEADER = 0;
     private static final int VIEW_TYPE_MULTI_REDDIT = 1;
 
-    private final BaseActivity mActivity;
     private final Executor mExecutor;
     private final RedditDataRoomDatabase mRedditDataRoomDatabase;
     private final RequestManager mGlide;
@@ -50,7 +49,6 @@ public class FollowedMultiRedditListingRecyclerViewAdapter extends RecyclerView.
                                                          RedditDataRoomDatabase redditDataRoomDatabase,
                                                          CustomThemeWrapper customThemeWrapper,
                                                          MultiRedditListingRecyclerViewAdapter.OnItemClickListener onItemClickListener) {
-        mActivity = activity;
         mExecutor = executor;
         mRedditDataRoomDatabase = redditDataRoomDatabase;
         mGlide = Glide.with(activity);
@@ -241,9 +239,6 @@ public class FollowedMultiRedditListingRecyclerViewAdapter extends RecyclerView.
         HeaderViewHolder(@NonNull ItemFavoriteThingDividerBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.dividerTextViewItemFavoriteThingDivider.setTypeface(mActivity.typeface);
-            }
             binding.dividerTextViewItemFavoriteThingDivider.setTextColor(mSecondaryTextColor);
         }
     }
@@ -254,9 +249,6 @@ public class FollowedMultiRedditListingRecyclerViewAdapter extends RecyclerView.
         MultiRedditViewHolder(@NonNull ItemMultiRedditBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.multiRedditNameTextViewItemMultiReddit.setTypeface(mActivity.typeface);
-            }
             binding.multiRedditNameTextViewItemMultiReddit.setTextColor(mPrimaryTextColor);
         }
     }

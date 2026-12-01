@@ -47,8 +47,7 @@
                 android:paddingEnd="16dp"
                 android:paddingBottom="16dp"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/content_font_18"
-                android:fontFamily="?attr/content_font_family" />
+                android:textSize="?attr/content_font_18" />
 
             <View
                 android:id="@+id/divider_1_send_private_message_activity"
@@ -69,8 +68,7 @@
                 android:paddingBottom="16dp"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/content_font_18"
-                android:maxLength="100"
-                android:fontFamily="?attr/content_font_family" />
+                android:maxLength="100" />
 
             <View
                 android:id="@+id/divider_2_send_private_message_activity"
@@ -90,8 +88,7 @@
                 android:paddingEnd="16dp"
                 android:paddingBottom="16dp"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="?attr/content_font_18"
-                android:fontFamily="?attr/content_font_family" />
+                android:textSize="?attr/content_font_18" />
 
         </LinearLayout>
 

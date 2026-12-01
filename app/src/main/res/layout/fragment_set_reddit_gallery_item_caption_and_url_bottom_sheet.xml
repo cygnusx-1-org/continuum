@@ -31,7 +31,6 @@
                 android:id="@+id/caption_text_input_edit_text_set_reddit_gallery_item_caption_and_url_bottom_sheet_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="?attr/font_family"
                 android:textSize="?attr/font_default"
                 android:textColor="?attr/primaryTextColor"
                 android:hint="@string/reddit_gallery_item_caption_hint"
@@ -55,7 +54,6 @@
                 android:id="@+id/url_text_input_edit_text_set_reddit_gallery_item_caption_and_url_bottom_sheet_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="?attr/font_family"
                 android:textSize="?attr/font_default"
                 android:textColor="?attr/primaryTextColor"
                 android:hint="@string/reddit_gallery_item_url_hint" />
@@ -70,7 +68,6 @@
             android:layout_margin="16dp"
             android:backgroundTint="?attr/colorPrimaryLightTheme"
             android:text="@string/ok"
-            android:fontFamily="?attr/font_family"
             android:textSize="?attr/font_default"
             android:textColor="#FFFFFF" />
 

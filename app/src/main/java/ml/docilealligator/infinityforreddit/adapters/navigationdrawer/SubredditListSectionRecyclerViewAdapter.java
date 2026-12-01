@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemNavDrawerMenuGroupTitleBinding;
 import ml.docilealligator.infinityforreddit.databinding.ItemNavDrawerSubscribedThingBinding;
@@ -26,7 +25,6 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
     private static final int VIEW_TYPE_MENU_GROUP_TITLE = 1;
     private static final int VIEW_TYPE_SUBREDDIT = 2;
 
-    private final BaseActivity baseActivity;
     private final RequestManager glide;
     private final int primaryTextColor;
     private final int secondaryTextColor;
@@ -38,12 +36,10 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
     private ArrayList<SubscribedSubredditData> subreddits = new ArrayList<>();
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
 
-    public SubredditListSectionRecyclerViewAdapter(BaseActivity baseActivity, RequestManager glide,
-                                                   CustomThemeWrapper customThemeWrapper,
+    public SubredditListSectionRecyclerViewAdapter(RequestManager glide, CustomThemeWrapper customThemeWrapper,
                                                    SharedPreferences navigationDrawerSharedPreferences,
                                                    DrawerSection section, @StringRes int titleRes,
                                                    NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener) {
-        this.baseActivity = baseActivity;
         this.glide = glide;
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
@@ -147,9 +143,6 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
         MenuGroupTitleViewHolder(@NonNull ItemNavDrawerMenuGroupTitleBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.titleTextViewItemNavDrawerMenuGroupTitle.setTypeface(baseActivity.typeface);
-            }
             binding.titleTextViewItemNavDrawerMenuGroupTitle.setTextColor(secondaryTextColor);
             binding.collapseIndicatorImageViewItemNavDrawerMenuGroupTitle.setColorFilter(secondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
@@ -161,9 +154,6 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
         SubredditViewHolder(@NonNull ItemNavDrawerSubscribedThingBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.thingNameTextViewItemNavDrawerSubscribedThing.setTypeface(baseActivity.typeface);
-            }
             binding.thingNameTextViewItemNavDrawerSubscribedThing.setTextColor(primaryTextColor);
         }
     }

@@ -232,9 +232,6 @@ public class UserListingFragment extends Fragment implements FragmentCommunicato
         binding.swipeRefreshLayoutUserListingFragment.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutUserListingFragment.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.fetchUserListingInfoTextViewUserListingFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchUserListingInfoTextViewUserListingFragment.setTypeface(mActivity.contentTypeface);
-        }
     }
 
     public void goBackToTop() {

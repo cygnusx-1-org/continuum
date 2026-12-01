@@ -5,7 +5,6 @@ import android.app.job.JobScheduler;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -33,7 +32,6 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
-import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
@@ -41,12 +39,7 @@ import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.FontStyle;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
+import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.fragments.ViewImgurImageFragment;
 import ml.docilealligator.infinityforreddit.fragments.ViewImgurVideoFragment;
 import ml.docilealligator.infinityforreddit.post.FetchImageHostMedia;
@@ -71,7 +64,7 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 
 public class ViewImgurMediaActivity extends AppCompatActivity
-        implements SetAsWallpaperCallback, CustomFontReceiver, Restorable {
+        implements SetAsWallpaperCallback, Restorable {
 
     /** Which image of the album the user was on. See {@link #saveResumeState}. */
     private static final String STATE_RESUME_PAGE = "RP";
@@ -94,8 +87,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     public static final int IMGUR_TYPE_IMAGE = 2;
     private static final String IMGUR_IMAGES_STATE = "IIS";
 
-    @Nullable
-    public Typeface typeface;
     @Nullable
     private SectionsPagerAdapter sectionsPagerAdapter;
     @Nullable
@@ -151,23 +142,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
         getTheme().applyStyle(R.style.Theme_Normal, true);
 
-        getTheme().applyStyle(FontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, TitleFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontStyle.valueOf(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, ContentFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(FontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontFamily.of(Objects.requireNonNull(sharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()))).getResId(), true);
+        TextSize.applyTo(getTheme(), sharedPreferences);
 
         binding = ActivityViewImgurMediaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -624,11 +599,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         }
 
         return null;
-    }
-
-    @Override
-    public void setCustomFont(@Nullable Typeface typeface, @Nullable Typeface titleTypeface, @Nullable Typeface contentTypeface) {
-        this.typeface = typeface;
     }
 
     public boolean isActionBarHidden() {

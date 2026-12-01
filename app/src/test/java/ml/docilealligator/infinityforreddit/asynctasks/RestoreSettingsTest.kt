@@ -16,9 +16,7 @@ import java.util.concurrent.Executor
 import ml.docilealligator.infinityforreddit.RedditDataRoomDatabase
 import ml.docilealligator.infinityforreddit.account.Account
 import ml.docilealligator.infinityforreddit.account.AccountScope
-import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.resume.ResumeState
-import ml.docilealligator.infinityforreddit.settings.MainPageTabsUtils
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import net.lingala.zip4j.ZipFile
 import org.junit.After
@@ -62,7 +60,6 @@ class RestoreSettingsTest {
     private lateinit var internal: SharedPreferences
     private lateinit var currentAccount: SharedPreferences
     private lateinit var bottomAppBar: SharedPreferences
-    private lateinit var mainPageTabs: SharedPreferences
 
     @Before
     fun setUp() {
@@ -72,11 +69,9 @@ class RestoreSettingsTest {
         internal = file(SharedPreferencesUtils.INTERNAL_SHARED_PREFERENCES_FILE)
         currentAccount = file(CURRENT_ACCOUNT_FILE)
         bottomAppBar = file(SharedPreferencesUtils.BOTTOM_APP_BAR_SHARED_PREFERENCES_FILE)
-        // The name restore() hands the restore for the main page tabs, not the app's own file.
-        mainPageTabs = file("main_page_tabs_test")
 
         for (preferences in listOf(defaultPreferences, sortType, nsfwAndSpoiler, internal, currentAccount,
-            bottomAppBar, mainPageTabs)) {
+            bottomAppBar)) {
             preferences.edit().clear().commit()
         }
         internal.edit()
@@ -111,7 +106,6 @@ class RestoreSettingsTest {
         database: RedditDataRoomDatabase,
         databaseJson: List<Pair<String, String>>,
         backedUpFiles: List<Pair<String, Map<String, Serializable>>> = emptyList(),
-        fonts: Map<String, ByteArray> = emptyMap(),
     ) {
         val source = File(context.cacheDir, "backup-source")
         source.deleteRecursively()
@@ -120,13 +114,6 @@ class RestoreSettingsTest {
         for ((name, contents) in backedUpFiles) {
             ObjectOutputStream(FileOutputStream(File(versionDir, name + ".txt"))).use {
                 it.writeObject(HashMap(contents))
-            }
-        }
-        if (fonts.isNotEmpty()) {
-            val fontsDir = File(versionDir, "fonts")
-            fontsDir.mkdirs()
-            for ((name, bytes) in fonts) {
-                File(fontsDir, name).writeBytes(bytes)
             }
         }
         if (databaseJson.isNotEmpty()) {
@@ -154,11 +141,7 @@ class RestoreSettingsTest {
             uri,
             database,
             currentAccount,
-            file("light_theme_test"),
-            file("dark_theme_test"),
-            file("amoled_theme_test"),
             file("scrolled_position_test"),
-            file("main_page_tabs_test"),
             file("proxy_test"),
             nsfwAndSpoiler,
             file("post_history_test"),
@@ -258,16 +241,6 @@ class RestoreSettingsTest {
         val security = file(SharedPreferencesUtils.SECURITY_SHARED_PREFERENCES_FILE)
         assertTrue(security.getBoolean(SharedPreferencesUtils.APP_LOCK, false))
         assertEquals("60000", security.getString(SharedPreferencesUtils.APP_LOCK_TIMEOUT, null))
-    }
-
-    @Test
-    fun `the custom font files come back where the app looks for them`() {
-        val fontsDirectory = context.getExternalFilesDir("fonts")!!
-        fontsDirectory.deleteRecursively()
-
-        restore(mock<RedditDataRoomDatabase>(), emptyList(), fonts = mapOf("font_family.ttf" to byteArrayOf(1, 2, 3)))
-
-        assertTrue(File(fontsDirectory, "font_family.ttf").readBytes().contentEquals(byteArrayOf(1, 2, 3)))
     }
 
     @Test
@@ -684,29 +657,6 @@ class RestoreSettingsTest {
         assertFalse(bottomAppBar.contains("-" + SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB))
     }
 
-    @Test
-    fun `an older backup's numbered tabs replace anonymous's tab list`() {
-        mainPageTabs.edit()
-            .putString(key(null, SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), "[]")
-            .commit()
-
-        restore(
-            SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE to mapOf(
-                SharedPreferencesUtils.THEME_KEY to "2"
-            ),
-            SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE to mapOf(
-                SharedPreferencesUtils.MAIN_PAGE_TAB_COUNT to 2,
-                SharedPreferencesUtils.MAIN_PAGE_TAB_1_POST_TYPE to SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SUBREDDIT,
-                SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME to "pics",
-            ),
-        )
-
-        val tabs = MainPageTabsUtils.load(mainPageTabs, Account.ANONYMOUS_ACCOUNT)
-        assertEquals(2, tabs.size)
-        assertEquals(SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SUBREDDIT, tabs[0].postType)
-        assertEquals("pics", tabs[0].name)
-    }
-
     /**
      * Infinity's backup has no accounts.json, but read posts and reminders for every account it
      * had. One such row failing its foreign key took the whole database restore back with it.
@@ -746,22 +696,6 @@ class RestoreSettingsTest {
 
             val user = database.subscribedUserDao().getSubscribedUser("spez", Account.ANONYMOUS_ACCOUNT)
             assertTrue(user!!.isFollowed)
-        } finally {
-            database.close()
-        }
-    }
-
-    @Test
-    fun `themes from before posts were coloured by type get the built-in colours`() {
-        val database = realDatabase()
-        try {
-            restore(database, listOf(
-                "custom_themes.json" to """[{"name":"Mine","isLightTheme":false,"isDarkTheme":false,"isAmoledTheme":false}]""",
-            ))
-
-            val theme = database.customThemeDao().getCustomTheme("Mine")
-            assertEquals(CustomThemeWrapper.getSolarizedAmoled(context).imageTypeBackgroundColor,
-                theme!!.imageTypeBackgroundColor)
         } finally {
             database.close()
         }

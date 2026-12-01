@@ -18,7 +18,6 @@ import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRounded
 import ml.docilealligator.infinityforreddit.databinding.FragmentSearchPostSortTypeBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.thing.SortType;
 import ml.docilealligator.infinityforreddit.thing.SortTypeSelectionCallback;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 
 /**
@@ -88,10 +87,6 @@ public class SearchPostSortTypeBottomSheetFragment extends LandscapeExpandedRoun
             ((SortTypeSelectionCallback) activity).sortTypeSelected(SortType.Type.COMMENTS.name());
             dismiss();
         });
-
-        if (activity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), activity.typeface);
-        }
 
         return binding.getRoot();
     }

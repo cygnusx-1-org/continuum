@@ -421,9 +421,6 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
             public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (mActivity.contentTypeface != null) {
-                    textView.setTypeface(mActivity.contentTypeface);
-                }
                 textView.setTextColor(markdownColor);
                 textView.setHighlightColor(Color.TRANSPARENT);
                 textView.setOnLongClickListener(view -> {
@@ -2594,22 +2591,6 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                 constraintSet.applyTo(bottomConstraintLayout);
             }
 
-            if (mActivity.typeface != null) {
-                subredditTextView.setTypeface(mActivity.typeface);
-                userTextView.setTypeface(mActivity.typeface);
-                authorFlairTextView.setTypeface(mActivity.typeface);
-                postTimeTextView.setTypeface(mActivity.typeface);
-                typeTextView.setTypeface(mActivity.typeface);
-                spoilerTextView.setTypeface(mActivity.typeface);
-                nSFWTextView.setTypeface(mActivity.typeface);
-                flairTextView.setTypeface(mActivity.typeface);
-                upvoteRatioTextView.setTypeface(mActivity.typeface);
-                upvoteButton.setTypeface(mActivity.typeface);
-                commentsCountButton.setTypeface(mActivity.typeface);
-            }
-            if (mActivity.titleTypeface != null) {
-                titleTextView.setTypeface(mActivity.typeface);
-            }
             itemView.setBackgroundColor(mCardViewColor);
             subredditTextView.setTextColor(mSubredditColor);
             userTextView.setTextColor(mUsernameColor);
@@ -3391,9 +3372,6 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     binding.saveButtonItemPostDetailLink,
                     binding.shareButtonItemPostDetailLink);
 
-            if (mActivity.typeface != null) {
-                binding.linkTextViewItemPostDetailLink.setTypeface(mActivity.typeface);
-            }
             binding.linkTextViewItemPostDetailLink.setTextColor(mSecondaryTextColor);
             binding.progressBarItemPostDetailLink.setIndicatorColor(mColorAccent);
             binding.loadImageErrorTextViewItemPostDetailLink.setTextColor(mPrimaryTextColor);
@@ -3464,9 +3442,6 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     binding.saveButtonItemPostDetailNoPreview,
                     binding.shareButtonItemPostDetailNoPreview);
 
-            if (mActivity.typeface != null) {
-                binding.linkTextViewItemPostDetailNoPreview.setTypeface(mActivity.typeface);
-            }
             binding.linkTextViewItemPostDetailNoPreview.setTextColor(mSecondaryTextColor);
             binding.imageViewNoPreviewPostTypeItemPostDetailNoPreview.setBackgroundColor(mNoPreviewPostTypeBackgroundColor);
             binding.imageViewNoPreviewPostTypeItemPostDetailNoPreview.setColorFilter(mNoPreviewPostTypeIconTint, PorterDuff.Mode.SRC_IN);
@@ -3525,17 +3500,13 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     binding.saveButtonItemPostDetailGallery,
                     binding.shareButtonItemPostDetailGallery);
 
-            if (mActivity.typeface != null) {
-                binding.imageIndexTextViewItemPostDetailGallery.setTypeface(mActivity.typeface);
-            }
-
             binding.imageIndexTextViewItemPostDetailGallery.setTextColor(mMediaIndicatorIconTint);
             binding.imageIndexTextViewItemPostDetailGallery.setBackgroundColor(mMediaIndicatorBackgroundColor);
             binding.imageIndexTextViewItemPostDetailGallery.setBorderColor(mMediaIndicatorBackgroundColor);
             binding.noPreviewPostTypeImageViewItemPostDetailGallery.setBackgroundColor(mNoPreviewPostTypeBackgroundColor);
             binding.noPreviewPostTypeImageViewItemPostDetailGallery.setColorFilter(mNoPreviewPostTypeIconTint, PorterDuff.Mode.SRC_IN);
 
-            adapter = new PostGalleryTypeImageRecyclerViewAdapter(mGlide, mActivity.typeface, mPostDetailMarkwon,
+            adapter = new PostGalleryTypeImageRecyclerViewAdapter(mGlide, mPostDetailMarkwon,
                     mSaveMemoryCenterInsideDownsampleStrategy, mColorAccent, mPrimaryTextColor,
                     mCardViewColor, mCommentColor);
             toroPlayer = new GalleryGifAutoplay(binding.getRoot(),

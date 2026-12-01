@@ -21,8 +21,7 @@
         android:paddingStart="4dp"
         android:paddingEnd="4dp"
         android:textColor="#FFFFFF"
-        android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family" />
+        android:textSize="?attr/font_default" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -148,8 +147,7 @@
             android:textSize="14sp"
             android:textStyle="bold"
             android:includeFontPadding="false"
-            android:textColor="#FFFFFF"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="#FFFFFF" />
 
         <androidx.media3.ui.DefaultTimeBar
             android:id="@id/exo_progress"
@@ -168,8 +166,7 @@
             android:textSize="14sp"
             android:textStyle="bold"
             android:includeFontPadding="false"
-            android:textColor="#FFFFFF"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 

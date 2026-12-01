@@ -1,6 +1,5 @@
 package ml.docilealligator.infinityforreddit.bottomsheetfragments;
 
-
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -21,7 +20,6 @@ import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.activities.ViewRedditGalleryActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentCopyTextBottomSheetBinding;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -30,6 +28,7 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
     public static final String EXTRA_RAW_TEXT = "ERT";
     public static final String EXTRA_MARKDOWN = "EM";
 
+    @Nullable
     private BaseActivity baseActivity;
     @SuppressWarnings("NullAway.Init")
     private ViewRedditGalleryActivity viewRedditGalleryActivity;
@@ -90,12 +89,6 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
         } else {
             binding.copyMarkdownTextViewCopyTextBottomSheetFragment.setVisibility(View.GONE);
             binding.copyAllMarkdownTextViewCopyTextBottomSheetFragment.setVisibility(View.GONE);
-        }
-
-        if (baseActivity != null && baseActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), baseActivity.typeface);
-        } else if (viewRedditGalleryActivity != null && viewRedditGalleryActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), viewRedditGalleryActivity.typeface);
         }
 
         return binding.getRoot();

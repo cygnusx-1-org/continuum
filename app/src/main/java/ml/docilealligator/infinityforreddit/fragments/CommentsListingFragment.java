@@ -267,7 +267,7 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
             touchHelper.attachToRecyclerView(binding.recyclerViewCommentsListingFragment, mSwipeActionSensitivity);
         }
 
-        // This screen can be a main page tab, and MainActivity outlives a settings change.
+        // This screen can outlive a settings change.
         SharedPreferencesLiveDataKt.stringLiveData(mSharedPreferences,
                         SharedPreferencesUtils.SWIPE_ACTION_SENSITIVITY_IN_COMMENTS, "5")
                 .observe(getViewLifecycleOwner(), sensitivity -> {
@@ -592,9 +592,6 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
         binding.swipeRefreshLayoutViewCommentsListingFragment.setProgressBackgroundColorSchemeColor(customThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutViewCommentsListingFragment.setColorSchemeColors(customThemeWrapper.getColorAccent());
         binding.fetchCommentsInfoTextViewCommentsListingFragment.setTextColor(customThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchCommentsInfoTextViewCommentsListingFragment.setTypeface(mActivity.typeface);
-        }
     }
 
     private void showErrorView(int stringResId) {

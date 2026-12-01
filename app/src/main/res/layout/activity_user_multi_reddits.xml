@@ -47,7 +47,6 @@
             android:padding="16dp"
             android:gravity="center"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone" />
 
     </FrameLayout>

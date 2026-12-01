@@ -23,10 +23,10 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
     private static final int VIEW_TYPE_MENU_ITEM = 2;
 
     private final BaseActivity baseActivity;
+    private final CustomThemeWrapper customThemeWrapper;
     private ArrayList<Account> accounts;
     private final RequestManager glide;
     private final int primaryTextColor;
-    private final int primaryIconColor;
     private final boolean isLoggedIn;
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
 
@@ -34,9 +34,9 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
                                                        RequestManager glide, boolean isLoggedIn,
                                                        NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener) {
         this.baseActivity = baseActivity;
+        this.customThemeWrapper = customThemeWrapper;
         this.glide = glide;
         primaryTextColor = customThemeWrapper.getPrimaryTextColor();
-        primaryIconColor = customThemeWrapper.getPrimaryIconColor();
         this.isLoggedIn = isLoggedIn;
         this.itemClickListener = itemClickListener;
     }
@@ -57,7 +57,7 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
             return new AccountViewHolder(ItemNavDrawerAccountBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
         }
 
-        return new MenuItemViewHolder(ItemNavDrawerMenuItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+        return new MenuItemViewHolder(ItemNavDrawerMenuItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false), customThemeWrapper);
     }
 
     @Override
@@ -130,9 +130,6 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
         AccountViewHolder(@NonNull ItemNavDrawerAccountBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.usernameTextViewItemAccount.setTypeface(baseActivity.typeface);
-            }
             binding.usernameTextViewItemAccount.setTextColor(primaryTextColor);
 
             itemView.setOnClickListener(view ->
@@ -142,20 +139,6 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
                 itemClickListener.onAccountLongClick(accounts.get(getBindingAdapterPosition()).getAccountName());
                 return true;
             });
-        }
-    }
-
-    class MenuItemViewHolder extends RecyclerView.ViewHolder {
-        ItemNavDrawerMenuItemBinding binding;
-
-        MenuItemViewHolder(@NonNull ItemNavDrawerMenuItemBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.textViewItemNavDrawerMenuItem.setTypeface(baseActivity.typeface);
-            }
-            binding.textViewItemNavDrawerMenuItem.setTextColor(primaryTextColor);
-            binding.imageViewItemNavDrawerMenuItem.setColorFilter(primaryIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
     }
 }

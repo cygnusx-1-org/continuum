@@ -1,6 +1,5 @@
 package ml.docilealligator.infinityforreddit.customviews.compose
 
-import android.R.attr.fontFamily
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -54,8 +53,7 @@ fun ThemedTopAppBar(
         ),
         title = {
             Text(
-                stringResource(titleStringResId),
-                fontFamily = LocalTypography.current.fontFamily
+                stringResource(titleStringResId)
             )
         },
         navigationIcon = {

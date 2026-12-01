@@ -56,7 +56,6 @@
                 android:text="@string/random_subreddit"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family"
                 app:drawableStartCompat="@drawable/ic_random_day_night_24dp"
                 android:drawablePadding="32dp"
                 android:clickable="true"
@@ -75,7 +74,6 @@
                 android:text="@string/random_subscribed_subreddit"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family"
                 app:drawableStartCompat="@drawable/ic_random_day_night_24dp"
                 android:drawablePadding="32dp"
                 android:clickable="true"
@@ -94,7 +92,6 @@
                 android:text="@string/random_nsfw_subreddit"
                 android:textColor="?attr/primaryTextColor"
                 android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family"
                 app:drawableStartCompat="@drawable/ic_random_day_night_24dp"
                 android:drawablePadding="32dp"
                 android:clickable="true"
@@ -111,8 +108,7 @@
                 android:paddingEnd="16dp"
                 android:text="@string/random_subreddit_sfw_not_guaranteed"
                 android:textColor="?attr/secondaryTextColor"
-                android:textSize="?attr/font_12"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_12" />
 
         </LinearLayout>
 

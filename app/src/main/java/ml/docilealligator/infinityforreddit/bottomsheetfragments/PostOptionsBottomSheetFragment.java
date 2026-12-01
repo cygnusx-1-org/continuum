@@ -584,10 +584,6 @@ public class PostOptionsBottomSheetFragment extends LandscapeExpandedRoundedBott
             }
         }
 
-        if (mBaseActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mBaseActivity.typeface);
-        }
-
         return binding.getRoot();
     }
 

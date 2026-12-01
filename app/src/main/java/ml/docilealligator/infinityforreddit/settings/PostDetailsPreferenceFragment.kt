@@ -7,11 +7,11 @@ import androidx.preference.Preference.SummaryProvider
 import ml.docilealligator.infinityforreddit.Infinity
 import ml.docilealligator.infinityforreddit.PostDetailCommentsCacheManager
 import ml.docilealligator.infinityforreddit.R
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import javax.inject.Inject
 
-class PostDetailsPreferenceFragment : CustomFontPreferenceFragmentCompat() {
+class PostDetailsPreferenceFragment : ThemedPreferenceFragmentCompat() {
     @Inject
     lateinit var mPostDetailCommentsCacheManager: PostDetailCommentsCacheManager
 

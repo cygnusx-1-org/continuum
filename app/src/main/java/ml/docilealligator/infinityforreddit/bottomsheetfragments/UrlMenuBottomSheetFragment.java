@@ -15,15 +15,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.activities.LinkResolverActivity;
-import ml.docilealligator.infinityforreddit.activities.ViewRedditGalleryActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentUrlMenuBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.NewWindowUtils;
 import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -114,16 +111,6 @@ public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSh
             }
             dismiss();
         });
-
-        if (activity instanceof BaseActivity) {
-            if (((BaseActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((BaseActivity) activity).typeface);
-            }
-        } else if (activity instanceof ViewRedditGalleryActivity) {
-            if (((ViewRedditGalleryActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewRedditGalleryActivity) activity).typeface);
-            }
-        }
 
         return binding.getRoot();
     }

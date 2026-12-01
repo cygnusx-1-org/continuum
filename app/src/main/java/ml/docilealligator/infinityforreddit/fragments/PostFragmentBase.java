@@ -430,7 +430,7 @@ public abstract class PostFragmentBase extends Fragment {
             return false;
         }
 
-        Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, lazyModeItem, getString(R.string.action_stop_lazy_mode));
+        lazyModeItem.setTitle(getString(R.string.action_stop_lazy_mode));
 
         if (getPostAdapter() != null && getPostAdapter().isAutoplay()) {
             getPostAdapter().setAutoplay(false);
@@ -453,7 +453,7 @@ public abstract class PostFragmentBase extends Fragment {
     }
 
     public void stopLazyMode() {
-        Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, lazyModeItem, getString(R.string.action_start_lazy_mode));
+        lazyModeItem.setTitle(getString(R.string.action_start_lazy_mode));
         if (getPostAdapter() != null) {
             String autoplayString = Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER));
             if (autoplayString.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON) ||

@@ -60,10 +60,6 @@ public class CommentFilterWithUsageRecyclerViewAdapter extends RecyclerView.Adap
             this.binding = binding;
             binding.commentFilterNameTextViewItemCommentFilter.setTextColor(activity.customThemeWrapper.getPrimaryTextColor());
 
-            if (activity.typeface != null) {
-                binding.commentFilterNameTextViewItemCommentFilter.setTypeface(activity.typeface);
-            }
-
             binding.getRoot().setOnClickListener(view -> {
                 onItemClickListener.onItemClick(commentFilterWithUsageList.get(getBindingAdapterPosition()).commentFilter);
             });

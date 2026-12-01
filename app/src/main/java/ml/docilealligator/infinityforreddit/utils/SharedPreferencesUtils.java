@@ -32,18 +32,12 @@ public class SharedPreferencesUtils {
     public static final String FONT_SIZE_KEY = "font_size";
     public static final String TITLE_FONT_SIZE_KEY = "title_font_size";
     public static final String CONTENT_FONT_SIZE_KEY = "content_font_size";
-    public static final String FONT_FAMILY_KEY = "font_family";
-    public static final String TITLE_FONT_FAMILY_KEY = "title_font_family";
-    public static final String CONTENT_FONT_FAMILY_KEY = "content_font_family";
     public static final String AMOLED_DARK_KEY = "amoled_dark";
     public static final String IMMERSIVE_INTERFACE_KEY = "immersive_interface";
     public static final String DISABLE_IMMERSIVE_INTERFACE_IN_LANDSCAPE_MODE = "disable_immersive_interface_in_landscape_mode";
     public static final String VOTE_BUTTONS_ON_THE_RIGHT_KEY = "vote_buttons_on_the_right";
     public static final String SHOW_AVATAR_ON_THE_RIGHT = "show_avatar_on_the_right";
     public static final String DEFAULT_SEARCH_RESULT_TAB = "default_search_result_tab";
-    public static final String CUSTOM_FONT_FAMILY_KEY = "custom_font_family";
-    public static final String CUSTOM_TITLE_FONT_FAMILY_KEY = "custom_title_font_family";
-    public static final String CUSTOM_CONTENT_FONT_FAMILY_KEY = "custom_content_font_family";
     public static final String MAIN_ACTIVITY_FAB_ACTION = "main_activity_fab_action";
     public static final String OTHER_ACTIVITIES_FAB_ACTION = "other_activities_fab_action";
     public static final String HIDE_FAB_IN_POST_FEED = "hide_fab_in_post_feed";
@@ -152,11 +146,6 @@ public class SharedPreferencesUtils {
     public static final String SHOW_COMMENT_DIVIDER = "show_comment_divider";
     public static final String SHOW_COMMENT_TOP_PADDING = "show_comment_top_padding";
     public static final String SHOW_ABSOLUTE_NUMBER_OF_VOTES = "show_absolute_number_of_votes";
-    public static final String CUSTOMIZE_LIGHT_THEME = "customize_light_theme";
-    public static final String CUSTOMIZE_DARK_THEME = "customize_dark_theme";
-    public static final String CUSTOMIZE_AMOLED_THEME = "customize_amoled_theme";
-    public static final String MANAGE_THEMES = "manage_themes";
-    public static final String DELETE_ALL_THEMES_IN_DATABASE = "delete_all_themes_in_database";
     public static final String RESET_ALL_SETTINGS = "reset_all_settings";
     public static final String COPY_SETTINGS_FROM_ACCOUNT = "copy_settings_from_account";
     public static final String RESET_ACCOUNT_SETTINGS = "reset_account_settings";
@@ -296,8 +285,6 @@ public class SharedPreferencesUtils {
     public static final String LOVE_ANIMATION = "love_animation";
     public static final String SWIPE_BETWEEN_POSTS = "swipe_between_posts";
     public static final String SHOW_ONLY_ONE_COMMENT_LEVEL_INDICATOR = "show_only_one_comment_level_indicator";
-    public static final String ENABLE_MATERIAL_YOU = "enable_material_you";
-    public static final String APPLY_MATERIAL_YOU = "apply_material_you";
     public static final String VIDEO_PLAYER_AUTOMATIC_LANDSCAPE_ORIENTATION = "video_player_automatic_landscape_orientation";
     public static final String REMEMBER_MUTING_OPTION_IN_POST_FEED = "remember_muting_option_in_post_feed";
     public static final String REMEMBERED_MUTE_STATE = "remembered_mute_state";
@@ -456,52 +443,6 @@ public class SharedPreferencesUtils {
 
     public static final String DEFAULT_PREFERENCES_FILE = "ml.docilealligator.infinityforreddit_preferences";
     public static final String SHARED_PREFERENCES_FILE = DEFAULT_PREFERENCES_FILE;
-    public static final String MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE = "ml.docilealligator.infinityforreddit.main_page_tabs";
-    public static final String MAIN_PAGE_TAB_COUNT = "_main_page_tab_count";
-    public static final String MAIN_PAGE_SHOW_TAB_NAMES = "_main_page_show_tab_names";
-    public static final String MAIN_PAGE_TAB_1_POST_TYPE = "_main_page_tab_1_post_type";
-    public static final String MAIN_PAGE_TAB_2_POST_TYPE = "_main_page_tab_2_post_type";
-    public static final String MAIN_PAGE_TAB_3_POST_TYPE = "_main_page_tab_3_post_type";
-    public static final String MAIN_PAGE_TAB_4_POST_TYPE = "_main_page_tab_4_post_type";
-    public static final String MAIN_PAGE_TAB_5_POST_TYPE = "_main_page_tab_5_post_type";
-    public static final String MAIN_PAGE_TAB_6_POST_TYPE = "_main_page_tab_6_post_type";
-    public static final String MAIN_PAGE_TAB_1_NAME = "_main_page_tab_1_name";
-    public static final String MAIN_PAGE_TAB_2_NAME = "_main_page_tab_2_name";
-    public static final String MAIN_PAGE_TAB_3_NAME = "_main_page_tab_3_name";
-    public static final String MAIN_PAGE_TAB_4_NAME = "_main_page_tab_4_name";
-    public static final String MAIN_PAGE_TAB_5_NAME = "_main_page_tab_5_name";
-    public static final String MAIN_PAGE_TAB_6_NAME = "_main_page_tab_6_name";
-    public static final int MAIN_PAGE_TAB_POST_TYPE_HOME = 0;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_POPULAR = 1;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_ALL = 2;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_SUBREDDIT = 3;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_MULTIREDDIT = 4;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_USER = 5;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_UPVOTED = 6;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_DOWNVOTED = 7;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_HIDDEN = 8;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_SAVED = 9;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_SAVED_COMMENTS = 10;
-    public static final int MAIN_PAGE_TAB_POST_TYPE_GILDED = 11;
-    public static final String MAIN_PAGE_SHOW_MULTIREDDITS = "_main_page_show_multireddits";
-    public static final String MAIN_PAGE_SHOW_FAVORITE_MULTIREDDITS = "_main_page_show_favorite_multireddits";
-    public static final String MAIN_PAGE_SHOW_USERS_MULTIREDDITS = "_main_page_show_users_multireddits";
-    public static final String MAIN_PAGE_SHOW_FAVORITE_USERS_MULTIREDDITS = "_main_page_show_favorite_users_multireddits";
-    public static final String MAIN_PAGE_SHOW_SUBSCRIBED_SUBREDDITS = "_main_page_show_subscribed_subreddits";
-    public static final String MAIN_PAGE_SHOW_FAVORITE_SUBSCRIBED_SUBREDDITS = "_main_page_show_favorite_subscribed_subreddits";
-    // Ordered, variable-length replacement for the fixed MAIN_PAGE_TAB_N_* slots. Stores a
-    // JSON List<MainPageTabInput> (account-prefixed). The legacy keys above are kept only so a
-    // first launch can migrate the old configuration into this list (see MainPageTabsUtils).
-    public static final String MAIN_PAGE_TABS_ORDER = "_main_page_tabs_order";
-    // MainPageTabInput.source: where a list entry came from. USER = a single tab the user added;
-    // the GROUP_* values are placeholders that expand into a "Show ..." toggle's dynamic list.
-    public static final int MAIN_PAGE_TAB_SOURCE_USER = 0;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_MULTIREDDITS = 1;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_MULTIREDDITS = 2;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_SUBSCRIBED_SUBREDDITS = 3;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_SUBSCRIBED_SUBREDDITS = 4;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_USERS_MULTIREDDITS = 5;
-    public static final int MAIN_PAGE_TAB_SOURCE_GROUP_USERS_MULTIREDDITS = 6;
 
     public static final String BOTTOM_APP_BAR_SHARED_PREFERENCES_FILE = "ml.docilealligator.infinityforreddit.bottom_app_bar";
     public static final String MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB = "main_activity_bottom_app_bar_fab";
@@ -598,9 +539,6 @@ public class SharedPreferencesUtils {
 
     public static final String INTERNAL_SHARED_PREFERENCES_FILE = "ml.docilealligator.infinityforreddit.internal";
     public static final String HAS_REQUESTED_NOTIFICATION_PERMISSION = "has_requested_notification_permission";
-    public static final String MATERIAL_YOU_SENTRY_COLOR = "material_you_sentry_color";
-    public static final String DEFAULT_THEME_APPLIED = "default_theme_applied";
-    public static final String DEFAULT_THEME_IN_PROGRESS = "default_theme_in_progress";
     public static final String ACCOUNT_SCOPE_MIGRATED = "account_scope_migrated";
     public static final String ACCOUNT_SCOPE_SEEDED = "account_scope_seeded";
     public static final String BOTTOM_APP_BAR_SCOPE_MIGRATED = "bottom_app_bar_scope_migrated";

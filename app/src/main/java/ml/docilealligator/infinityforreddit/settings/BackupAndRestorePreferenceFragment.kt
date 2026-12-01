@@ -18,24 +18,21 @@ import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.RedditDataRoomDatabase
 import ml.docilealligator.infinityforreddit.account.AccountSettings
 import ml.docilealligator.infinityforreddit.asynctasks.BackupSettings
-import ml.docilealligator.infinityforreddit.asynctasks.DeleteAllThemes
 import ml.docilealligator.infinityforreddit.asynctasks.RestoreSettings
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
-import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.utils.AppRestartHelper
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
-import org.greenrobot.eventbus.EventBus
 
 /**
  * Writing every setting out to an archive and reading one back, plus the two ways of wiping the
- * app-wide data: deleting every custom theme, and resetting every setting.
+ * app-wide data: resetting every setting.
  *
  * Whole-app rather than per-account: an archive holds every account's settings, which is what makes
  * it a way back from a mistake with one of them. The account-scoped preference files are absent from
  * the injected fields below on purpose — [BackupSettings] and [RestoreSettings] open those
  * themselves, because the injected instances show only the account that is signed in.
  */
-class BackupAndRestorePreferenceFragment : CustomFontPreferenceFragmentCompat() {
+class BackupAndRestorePreferenceFragment : ThemedPreferenceFragmentCompat() {
 
     companion object {
         private const val SELECT_BACKUP_SETTINGS_DIRECTORY_REQUEST_CODE = 1
@@ -49,25 +46,13 @@ class BackupAndRestorePreferenceFragment : CustomFontPreferenceFragmentCompat() 
     @Named("current_account")
     lateinit var mCurrentAccountSharedPreferences: SharedPreferences
 
-    @Inject
-    @Named("light_theme")
-    lateinit var lightThemeSharedPreferences: SharedPreferences
 
-    @Inject
-    @Named("dark_theme")
-    lateinit var darkThemeSharedPreferences: SharedPreferences
 
-    @Inject
-    @Named("amoled_theme")
-    lateinit var amoledThemeSharedPreferences: SharedPreferences
 
     @Inject
     @Named("post_feed_scrolled_position_cache")
     lateinit var postFeedScrolledPositionSharedPreferences: SharedPreferences
 
-    @Inject
-    @Named("main_activity_tabs")
-    lateinit var mainActivityTabsSharedPreferences: SharedPreferences
 
     @Inject
     @Named("proxy")
@@ -103,24 +88,6 @@ class BackupAndRestorePreferenceFragment : CustomFontPreferenceFragmentCompat() 
                 SELECT_BACKUP_SETTINGS_DIRECTORY_REQUEST_CODE)
             true
         }
-
-        findPreference<Preference>(SharedPreferencesUtils.DELETE_ALL_THEMES_IN_DATABASE)
-            ?.setOnPreferenceClickListener {
-                MaterialAlertDialogBuilder(mActivity, R.style.MaterialAlertDialogTheme)
-                    .setTitle(R.string.are_you_sure)
-                    .setPositiveButton(R.string.yes) { _, _ ->
-                        DeleteAllThemes.deleteAllThemes(executor, handler, mRedditDataRoomDatabase,
-                            lightThemeSharedPreferences, darkThemeSharedPreferences,
-                            amoledThemeSharedPreferences) {
-                            Toast.makeText(mActivity, R.string.delete_all_themes_success,
-                                Toast.LENGTH_SHORT).show()
-                            EventBus.getDefault().post(RecreateActivityEvent())
-                        }
-                    }
-                    .setNegativeButton(R.string.no, null)
-                    .show()
-                true
-            }
 
         findPreference<Preference>(SharedPreferencesUtils.RESET_ALL_SETTINGS)
             ?.setOnPreferenceClickListener {
@@ -162,9 +129,9 @@ class BackupAndRestorePreferenceFragment : CustomFontPreferenceFragmentCompat() 
             if (uri != null) {
                 BackupSettings.backupSettings(mActivity, executor, handler,
                     mActivity.contentResolver, uri, mRedditDataRoomDatabase,
-                    lightThemeSharedPreferences, darkThemeSharedPreferences,
-                    amoledThemeSharedPreferences, postFeedScrolledPositionSharedPreferences,
-                    mainActivityTabsSharedPreferences, proxySharedPreferences,
+
+                    postFeedScrolledPositionSharedPreferences,
+                    proxySharedPreferences,
                     nsfwAndBlurringSharedPreferences, postHistorySharedPreferences,
                     object : BackupSettings.BackupSettingsListener {
                         override fun success() {
@@ -188,8 +155,8 @@ class BackupAndRestorePreferenceFragment : CustomFontPreferenceFragmentCompat() 
 
         RestoreSettings.restoreSettings(mActivity, executor, handler, mActivity.contentResolver,
             fileUri, mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
-            lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences,
-            postFeedScrolledPositionSharedPreferences, mainActivityTabsSharedPreferences,
+
+            postFeedScrolledPositionSharedPreferences,
             proxySharedPreferences, nsfwAndBlurringSharedPreferences, postHistorySharedPreferences,
             object : RestoreSettings.RestoreSettingsListener {
                 override fun success() {

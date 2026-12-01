@@ -25,8 +25,7 @@
         android:layout_weight="1"
         android:layout_gravity="center_vertical"
         android:layout_marginEnd="32dp"
-        android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family" />
+        android:textSize="?attr/font_default" />
 
     <CheckBox
         android:id="@+id/checkbox_item_subscribed_subreddit_multiselection"

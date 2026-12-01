@@ -164,9 +164,6 @@ public class WikiActivity extends BaseActivity {
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
             public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (contentTypeface != null) {
-                    textView.setTypeface(contentTypeface);
-                }
                 textView.setTextColor(markdownColor);
             }
 
@@ -366,9 +363,6 @@ public class WikiActivity extends BaseActivity {
         binding.swipeRefreshLayoutWikiActivity.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutWikiActivity.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.fetchWikiTextViewWikiActivity.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (typeface != null) {
-            binding.fetchWikiTextViewWikiActivity.setTypeface(typeface);
-        }
     }
 
     @Subscribe

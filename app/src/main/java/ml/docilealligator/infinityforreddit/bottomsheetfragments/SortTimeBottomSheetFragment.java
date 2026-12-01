@@ -16,7 +16,6 @@ import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRounded
 import ml.docilealligator.infinityforreddit.databinding.FragmentSortTimeBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.thing.SortType;
 import ml.docilealligator.infinityforreddit.thing.SortTypeSelectionCallback;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -82,10 +81,6 @@ public class SortTimeBottomSheetFragment extends LandscapeExpandedRoundedBottomS
                     .sortTypeSelected(new SortType(SortType.Type.valueOf(sortType), SortType.Time.ALL));
             dismiss();
         });
-
-        if (activity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), activity.typeface);
-        }
 
         return binding.getRoot();
     }

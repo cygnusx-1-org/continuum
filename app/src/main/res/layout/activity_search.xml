@@ -34,7 +34,6 @@
                     android:hint="@string/search"
                     android:maxLines="1"
                     android:textSize="?attr/font_20"
-                    android:fontFamily="?attr/font_family"
                     android:inputType="textNoSuggestions"
                     android:imeOptions="actionSearch" />
 
@@ -117,7 +116,6 @@
                     android:layout_marginEnd="16dp"
                     android:layout_marginBottom="16dp"
                     android:layout_centerVertical="true"
-                    android:fontFamily="?attr/font_family"
                     android:text="@string/search_in"
                     android:textColor="?attr/colorAccent"
                     android:textSize="?attr/font_default" />
@@ -132,8 +130,7 @@
                     android:layout_toEndOf="@id/search_in_text_view_search_activity"
                     android:text="@string/all_subreddits"
                     android:textColor="?attr/primaryTextColor"
-                    android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family" />
+                    android:textSize="?attr/font_default" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/view_all_search_history_button_search_activity"

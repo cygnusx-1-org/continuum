@@ -2,6 +2,29 @@
 
 ---
 
+8.3.3.9.1.40 / 2026-11-30
+============
+**Added**
+* Home, Popular and All at the top of the navigation drawer
+* A preview on the text size screen, and a Largest step for menus and post titles
+
+**Changed**
+* Settings > Font is now Settings > Text size, with sliders for Menus and labels, Post titles, and Posts and comments
+* With Swipe Up and Down Through a Gallery on, swiping left on any image opens the comments. Swiping right still closes the gallery
+* The built-in light, dark and AMOLED themes are the only themes. Custom colors are no longer used, and Solarized Amoled is no longer the default
+
+**Fixed**
+* The Large post title size changed the size of menus and labels instead
+* The video autoplay area sliders now apply to open feeds right away
+
+**Removed**
+* Main page tabs and Customize Tabs. Back on Popular or All returns to Home
+* Custom themes, the theme editor and Material You
+* Custom font families
+* Themes and fonts in backups. Those in older backups are ignored
+
+---
+
 8.3.3.9.1.39 / 2026-11-29
 ============
 **Added**

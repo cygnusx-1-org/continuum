@@ -203,10 +203,5 @@ public class SendPrivateMessageActivity extends BaseActivity {
         int dividerColor = mCustomThemeWrapper.getDividerColor();
         binding.divider1SendPrivateMessageActivity.setBackgroundColor(dividerColor);
         binding.divider2SendPrivateMessageActivity.setBackgroundColor(dividerColor);
-        if (typeface != null) {
-            binding.usernameEditTextSendPrivateMessageActivity.setTypeface(typeface);
-            binding.subjetEditTextSendPrivateMessageActivity.setTypeface(typeface);
-            binding.contentEditTextSendPrivateMessageActivity.setTypeface(typeface);
-        }
     }
 }

@@ -24,8 +24,7 @@
             android:paddingBottom="8dp"
             android:textSize="?attr/font_default"
             android:textStyle="bold"
-            android:textColor="?attr/primaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/primaryTextColor" />
 
         <TextView
             android:id="@+id/polarity_label_text_view_add_post_filter_rule_bottom_sheet_fragment"
@@ -36,8 +35,7 @@
             android:paddingTop="8dp"
             android:text="@string/post_filter_rule_polarity_label"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/polarity_chip_group_add_post_filter_rule_bottom_sheet_fragment"
@@ -56,8 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/post_filter_rule_exclude"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/include_chip_add_post_filter_rule_bottom_sheet_fragment"
@@ -65,8 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/post_filter_rule_include"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
         </com.google.android.material.chip.ChipGroup>
 
@@ -78,8 +74,7 @@
             android:paddingEnd="32dp"
             android:paddingTop="8dp"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <TextView
             android:id="@+id/field_label_text_view_add_post_filter_rule_bottom_sheet_fragment"
@@ -90,8 +85,7 @@
             android:paddingTop="16dp"
             android:text="@string/post_filter_rule_field_label"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/field_chip_group_add_post_filter_rule_bottom_sheet_fragment"
@@ -115,8 +109,7 @@
             android:paddingTop="16dp"
             android:text="@string/post_filter_rule_match_label"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/match_chip_group_add_post_filter_rule_bottom_sheet_fragment"
@@ -137,8 +130,7 @@
             android:paddingEnd="32dp"
             android:paddingTop="8dp"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -162,8 +154,7 @@
                     android:layout_height="wrap_content"
                     android:inputType="text"
                     android:maxLines="3"
-                    android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family" />
+                    android:textSize="?attr/font_default" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -196,7 +187,6 @@
                 android:padding="12dp"
                 android:text="@string/cancel"
                 android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackground" />
@@ -209,7 +199,6 @@
                 android:padding="12dp"
                 android:text="@string/ok"
                 android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackground" />

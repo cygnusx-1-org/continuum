@@ -15,15 +15,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="?attr/primaryTextColor"
-        android:textSize="?attr/font_16"
-        android:fontFamily="?attr/font_family" />
+        android:textSize="?attr/font_16" />
 
     <TextView
         android:id="@+id/introduction_text_view_item_acknowledgement"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family" />
+        android:textSize="?attr/font_default" />
 
 </LinearLayout>

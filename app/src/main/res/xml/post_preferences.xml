@@ -2,7 +2,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         android:entries="@array/settings_default_post_layout"
         app:entryValues="@array/settings_default_post_layout_values"
@@ -10,7 +10,7 @@
         app:title="@string/settings_default_post_layout"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         android:entries="@array/settings_default_post_layout"
         app:entryValues="@array/settings_default_post_layout_values"
@@ -18,7 +18,7 @@
         app:title="@string/settings_default_post_layout_unfolded"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="-1"
         android:entries="@array/settings_default_link_post_layout"
         app:entryValues="@array/settings_default_link_post_layout_values"
@@ -26,7 +26,7 @@
         app:title="@string/settings_default_link_post_layout"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         android:entries="@array/settings_post_feed_top_buffer"
         app:entryValues="@array/settings_post_feed_top_buffer_values"
@@ -34,92 +34,92 @@
         app:summary="@string/settings_post_feed_top_buffer_summary"
         app:title="@string/settings_post_feed_top_buffer_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_post_type"
         app:title="@string/settings_hide_post_type" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="post_type_card_border"
         app:title="@string/settings_post_type_card_border_title"
         app:summary="@string/settings_post_type_card_border_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="collapse_stickied_posts"
         app:title="@string/settings_collapse_stickied_posts_title"
         app:summary="@string/settings_collapse_stickied_posts_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_nsfw_badge"
         app:title="@string/settings_hide_nsfw_badge_title"
         app:summary="@string/settings_hide_nsfw_badge_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="post_type_triangle_indicator"
         app:title="@string/settings_post_type_triangle_indicator"
         app:summary="@string/settings_post_type_triangle_indicator_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_post_type_indicator"
         app:summary="@string/settings_hide_post_type_indicator_summary"
         app:title="@string/settings_hide_post_type_indicator_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_image_count_in_gallery"
         app:summary="@string/settings_hide_image_count_in_gallery_summary"
         app:title="@string/settings_hide_image_count_in_gallery_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_post_flair"
         app:title="@string/settings_hide_post_flair" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_subreddit_and_user_prefix"
         app:title="@string/settings_hide_subreddit_and_user_prefix" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_the_number_of_votes"
         app:title="@string/settings_hide_the_number_of_votes" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_vote_buttons"
         app:title="@string/settings_hide_vote_buttons_title"
         app:summary="@string/settings_hide_vote_buttons_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_the_number_of_comments"
         app:title="@string/settings_hide_the_number_of_comments" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_text_post_content"
         app:title="@string/settings_hide_text_post_content" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="fixed_height_preview_in_card"
         app:title="@string/settings_fixed_height_preview_in_card_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="show_gallery_media_as_grid"
         app:title="@string/settings_show_gallery_media_as_grid" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/post_layout_compact_2" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="112"
         android:entries="@array/settings_post_compact_thumbnail_size"
         app:entryValues="@array/settings_post_compact_thumbnail_size_values"
@@ -127,30 +127,30 @@
         app:title="@string/settings_post_compact_thumbnail_size"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="show_divider_in_compact_layout"
         app:title="@string/settings_show_divider_in_compact_layout" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_thumbnail_on_the_left_in_compact_layout"
         app:title="@string/settings_show_thumbnail_on_the_left_in_compact_layout" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="long_press_to_hide_toolbar_in_compact_layout"
         app:title="@string/settings_long_press_to_hide_toolbar_in_compact_layout_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="post_compact_layout_toolbar_hidden_by_default"
         app:title="@string/settings_post_compact_layout_toolbar_hidden_by_default_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_gallery_viewer_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="swipe_vertically_through_gallery"
         app:summary="@string/settings_gallery_vertical_swipe_summary"

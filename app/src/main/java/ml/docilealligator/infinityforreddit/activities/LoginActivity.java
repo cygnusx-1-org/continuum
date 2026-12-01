@@ -293,12 +293,6 @@ public class LoginActivity extends BaseActivity {
         binding.internetDisconnectedErrorRetryButtonLoginActivity.setTextColor(mCustomThemeWrapper.getButtonTextColor());
         binding.internetDisconnectedErrorRetryButtonLoginActivity.setBackgroundColor(mCustomThemeWrapper.getColorPrimaryLightTheme());
         applyFABTheme(binding.fabLoginActivity);
-
-        if (typeface != null) {
-            binding.twoFaInfOTextViewLoginActivity.setTypeface(typeface);
-            binding.internetDisconnectedErrorTextViewLoginActivity.setTypeface(typeface);
-            binding.internetDisconnectedErrorRetryButtonLoginActivity.setTypeface(typeface);
-        }
     }
 
     // Non-static so onPossibleErrorPage can finish the activity / show a toast on the UI thread.

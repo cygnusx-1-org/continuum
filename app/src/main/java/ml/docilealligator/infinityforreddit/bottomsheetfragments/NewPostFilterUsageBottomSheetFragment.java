@@ -7,12 +7,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentNewPostFilterUsageBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.postfilter.PostFilterUsage;
 import ml.docilealligator.infinityforreddit.postfilter.PostFilterUsageGroups;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class NewPostFilterUsageBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -27,8 +25,6 @@ public class NewPostFilterUsageBottomSheetFragment extends LandscapeExpandedRoun
 
     @SuppressWarnings("NullAway.Init")
     private Host host;
-    @SuppressWarnings("NullAway.Init")
-    private BaseActivity activity;
 
     public NewPostFilterUsageBottomSheetFragment() {
         // Required empty public constructor
@@ -94,9 +90,6 @@ public class NewPostFilterUsageBottomSheetFragment extends LandscapeExpandedRoun
             host.newPostFilterUsage(PostFilterUsage.SAVED_TYPE);
             dismiss();
         });
-        if (activity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), activity.typeface);
-        }
 
         return binding.getRoot();
     }
@@ -105,6 +98,5 @@ public class NewPostFilterUsageBottomSheetFragment extends LandscapeExpandedRoun
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         host = (Host) context;
-        activity = (BaseActivity) context;
     }
 }

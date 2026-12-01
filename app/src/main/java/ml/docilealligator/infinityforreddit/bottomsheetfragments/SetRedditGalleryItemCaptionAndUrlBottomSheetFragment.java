@@ -53,10 +53,6 @@ public class SetRedditGalleryItemCaptionAndUrlBottomSheetFragment extends Landsc
             dismiss();
         });
 
-        if (mActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mActivity.typeface);
-        }
-
         return binding.getRoot();
     }
 

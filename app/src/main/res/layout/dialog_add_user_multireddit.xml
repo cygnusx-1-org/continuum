@@ -13,7 +13,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
-        android:fontFamily="?attr/font_family"
         android:hint="@string/add_user_multireddit_username_hint"
         android:textColor="?attr/primaryTextColor"
         android:textColorHint="?attr/secondaryTextColor"

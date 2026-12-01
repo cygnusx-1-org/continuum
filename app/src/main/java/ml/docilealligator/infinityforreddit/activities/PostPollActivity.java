@@ -531,25 +531,6 @@ public class PostPollActivity extends BaseActivity implements FlairBottomSheetFr
             Utils.setCursorDrawableColor(binding.option5TextInputLayoutEditTextPostPollActivity, primaryTextColor);
             Utils.setCursorDrawableColor(binding.option6TextInputLayoutEditTextPostPollActivity, primaryTextColor);
         }
-
-        if (typeface != null) {
-            binding.subredditNameTextViewPostPollActivity.setTypeface(typeface);
-            binding.rulesButtonPostPollActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostPollActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostPollActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostPollActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostPollActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostPollActivity.setTypeface(typeface);
-            binding.option1TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-            binding.option2TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-            binding.option3TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-            binding.option4TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-            binding.option5TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-            binding.option6TextInputLayoutEditTextPostPollActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextPostPollActivity.setTypeface(contentTypeface);
-        }
     }
 
     private void displaySubredditIcon() {

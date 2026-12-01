@@ -26,13 +26,7 @@ import com.google.android.material.loadingindicator.LoadingIndicator
 import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.customviews.SwipeActionPainter
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle
-import ml.docilealligator.infinityforreddit.font.FontFamily
-import ml.docilealligator.infinityforreddit.font.FontStyle
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils
+import ml.docilealligator.infinityforreddit.font.TextSize
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import org.junit.Before
 import org.junit.Test
@@ -145,8 +139,8 @@ class SwipeActionSnapshotTest(private val case: Case) {
         /** Narrow phone, common phone, this dev's phone: one column at every one of them. */
         private val WIDTHS = listOf(320, 411, 527)
 
-        private val LIGHT = "light" to CustomThemeSharedPreferencesUtils.LIGHT
-        private val DARK = "dark" to CustomThemeSharedPreferencesUtils.DARK
+        private val LIGHT = "light" to CustomThemeWrapper.LIGHT
+        private val DARK = "dark" to CustomThemeWrapper.DARK
 
         private val SCREENSHOT_OPTIONS = RoborazziOptions(
             captureType = RoborazziOptions.CaptureType.Screenshot(),
@@ -173,8 +167,8 @@ class SwipeActionSnapshotTest(private val case: Case) {
 
         @StyleRes
         private fun themeOverlay(themeType: Int): Int = when (themeType) {
-            CustomThemeSharedPreferencesUtils.AMOLED -> R.style.Theme_Normal_AmoledDark
-            CustomThemeSharedPreferencesUtils.DARK -> R.style.Theme_Normal_NormalDark
+            CustomThemeWrapper.AMOLED -> R.style.Theme_Normal_AmoledDark
+            CustomThemeWrapper.DARK -> R.style.Theme_Normal_NormalDark
             else -> R.style.Theme_Normal
         }
     }
@@ -192,21 +186,13 @@ class SwipeActionSnapshotTest(private val case: Case) {
         val activity = controller.get()
         activity.setTheme(R.style.AppTheme)
         activity.theme.applyStyle(themeOverlay(case.themeType), true)
-        activity.theme.applyStyle(FontStyle.Normal.resId, true)
-        activity.theme.applyStyle(TitleFontStyle.Normal.resId, true)
-        activity.theme.applyStyle(ContentFontStyle.Normal.resId, true)
-        activity.theme.applyStyle(FontFamily.Default.resId, true)
-        activity.theme.applyStyle(TitleFontFamily.Default.resId, true)
-        activity.theme.applyStyle(ContentFontFamily.Default.resId, true)
+        // Nothing stored, so this is the default size of each kind of text.
+        TextSize.applyTo(activity.theme, activity.getSharedPreferences("text_size_test", 0))
         controller.create()
 
         // Empty theme files, so the wrapper answers with the built-in palette for this theme type,
         // for the row's colours and for the painter's vote bands alike.
-        val wrapper = CustomThemeWrapper(
-            app.getSharedPreferences("light_theme_test", 0),
-            app.getSharedPreferences("dark_theme_test", 0),
-            app.getSharedPreferences("amoled_theme_test", 0),
-        ).apply { setThemeType(case.themeType) }
+        val wrapper = CustomThemeWrapper().apply { setThemeType(case.themeType) }
 
         val rowWidthPx = activity.resources.displayMetrics.widthPixels
         val view = LayoutInflater.from(activity).inflate(case.surface.layoutRes, FrameLayout(activity), false)

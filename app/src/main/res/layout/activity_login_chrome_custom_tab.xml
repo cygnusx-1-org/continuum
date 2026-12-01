@@ -31,7 +31,6 @@
         android:layout_marginEnd="16dp"
         android:text="@string/open_login_page"
         android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

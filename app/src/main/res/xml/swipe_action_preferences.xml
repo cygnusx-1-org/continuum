@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:icon="@drawable/ic_info_preference_day_night_24dp"
         app:summary="@string/settings_swipe_actions_info_summary"
         app:enabled="false" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:fragment="ml.docilealligator.infinityforreddit.settings.PostSwipeActionPreferenceFragment"
         app:title="@string/settings_post_swipe_actions_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:fragment="ml.docilealligator.infinityforreddit.settings.CommentSwipeActionPreferenceFragment"
         app:title="@string/settings_comment_swipe_actions_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0.3"
         app:entries="@array/settings_swipe_actions_threshold"
         app:entryValues="@array/settings_swipe_actions_threshold_values"
@@ -22,7 +22,7 @@
         app:summary="@string/settings_swipe_actions_threshold_summary"
         app:title="@string/settings_swipe_actions_threshold" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="vibrate_when_action_triggered"
         app:title="@string/settings_swipe_actions_haptic_feedback_title" />

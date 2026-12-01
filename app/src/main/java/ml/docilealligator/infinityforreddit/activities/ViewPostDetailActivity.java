@@ -529,10 +529,6 @@ public class ViewPostDetailActivity extends BaseActivity
         binding.previousResultImageViewViewPostDetailActivity.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         binding.nextResultImageViewViewPostDetailActivity.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         binding.closeSearchPanelImageViewViewPostDetailActivity.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        if (typeface != null) {
-            binding.searchTextInputLayoutViewPostDetailActivity.setTypeface(typeface);
-            binding.searchTextInputEditTextViewPostDetailActivity.setTypeface(typeface);
-        }
     }
 
     private void checkNewAccountAndBindView(@Nullable Bundle savedInstanceState) {

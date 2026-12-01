@@ -50,7 +50,6 @@
         android:text="@string/no_search_history"
         android:textSize="?attr/font_default"
         android:textColor="?attr/primaryTextColor"
-        android:fontFamily="?attr/font_family"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

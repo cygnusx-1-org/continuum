@@ -2,24 +2,24 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_top_level_comments_first"
         app:summary="@string/settings_show_only_parent_comments_summary"
         app:title="@string/settings_show_only_parent_comments_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_comment_divider"
         app:title="@string/settings_show_comment_divider_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_comment_top_padding"
         app:summary="@string/settings_show_comment_top_padding_summary"
         app:title="@string/settings_show_comment_top_padding_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:key="comment_divider_type"
         android:title="@string/settings_comment_divider_type"
@@ -28,37 +28,37 @@
         app:useSimpleSummaryProvider="true"
         app:isPreferenceVisible="false" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_only_one_comment_level_indicator"
         app:title="@string/settings_show_only_one_comment_level_indicator" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="comment_toolbar_hidden"
         app:title="@string/settings_comment_toolbar_hidden" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="comment_toolbar_hide_on_click"
         app:title="@string/settings_comment_toolbar_hide_on_click" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="fully_collapse_comment"
         android:title="@string/settings_fully_collapse_comment_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_author_avatar"
         android:title="@string/settings_show_author_avatar_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_user_prefix"
         android:title="@string/settings_show_user_prefix_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="hide_the_number_of_votes_in_comments"
         app:title="@string/settings_hide_the_number_of_votes" />
@@ -70,7 +70,7 @@
         app:title="@string/settings_show_fewer_toolbar_options_threshold_title"
         app:singleLineTitle="false" />-->
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="15"
         app:entries="@array/settings_embedded_media_type"
         app:entryValues="@array/settings_embedded_media_type_values"

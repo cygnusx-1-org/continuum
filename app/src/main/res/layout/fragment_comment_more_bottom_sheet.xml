@@ -29,7 +29,6 @@
             android:text="@string/edit"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_edit_day_night_24dp" />
 
@@ -48,7 +47,6 @@
             android:text="@string/delete"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_delete_day_night_24dp" />
 
@@ -68,7 +66,6 @@
             android:text="@string/reply"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_reply_day_night_24dp" />
 
@@ -87,8 +84,7 @@
             android:paddingBottom="16dp"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:visibility="gone"
-            android:fontFamily="?attr/font_family" />
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/share_text_view_comment_more_bottom_sheet_fragment"
@@ -106,7 +102,6 @@
             android:text="@string/share"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_share_day_night_24dp" />
 
         <TextView
@@ -125,7 +120,6 @@
             android:text="@string/share_as_image"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_image_day_night_24dp" />
 
         <TextView
@@ -144,7 +138,6 @@
             android:text="@string/share_as_image_with_thread"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_image_day_night_24dp" />
 
@@ -164,7 +157,6 @@
             android:text="@string/copy_text"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_copy_day_night_24dp" />
 
         <TextView
@@ -183,7 +175,6 @@
             android:text="@string/read_aloud"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_read_aloud_day_night_24dp" />
 
@@ -203,7 +194,6 @@
             android:text="@string/translate"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_language_day_night_24dp" />
 
         <TextView
@@ -222,7 +212,6 @@
             android:text="@string/recover_comment"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_history_day_night_24dp" />
 
@@ -242,7 +231,6 @@
             android:text="@string/report"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_report_day_night_24dp" />
 
         <TextView
@@ -261,7 +249,6 @@
             android:text="@string/add_to_comment_filter"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_filter_day_night_24dp" />
 
         <TextView
@@ -279,7 +266,6 @@
             android:paddingBottom="16dp"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_notifications_day_night_24dp" />
 
@@ -299,7 +285,6 @@
             android:text="@string/set_reminder"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             app:drawableStartCompat="@drawable/ic_reminder_day_night_24dp" />
 
         <TextView
@@ -318,7 +303,6 @@
             android:text="@string/jump_to_parent_comment"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_keyboard_double_arrow_up_day_night_24dp" />
 
@@ -332,7 +316,6 @@
             android:drawableStart="@drawable/ic_mod_24dp"
             android:drawablePadding="48dp"
             android:focusable="true"
-            android:fontFamily="?attr/font_family"
             android:paddingStart="32dp"
             android:paddingTop="16dp"
             android:paddingEnd="32dp"
@@ -349,7 +332,6 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:focusable="true"
-            android:fontFamily="?attr/font_family"
             android:paddingStart="32dp"
             android:paddingTop="16dp"
             android:paddingEnd="32dp"

@@ -72,9 +72,9 @@ object AccountScopedKeys {
         "show_elapsed_time", "time_format",
 
         // Fonts
-        "font_family", "custom_font_family", "font_size",
-        "title_font_family", "custom_title_font_family", "title_font_size",
-        "content_font_family", "custom_content_font_family", "content_font_size",
+        "font_size",
+        "title_font_size",
+        "content_font_size",
 
         // Comments
         "show_top_level_comments_first", "show_comment_divider", "show_comment_top_padding",
@@ -119,8 +119,8 @@ object AccountScopedKeys {
         "save_comment_sort", "comment_default_sort_type",
         "respect_subreddit_recommended_comment_sort_type",
 
-        // Theme. The choice only: the theme library itself stays global.
-        "theme", "amoled_dark", "enable_material_you", "apply_material_you",
+        // Theme.
+        "theme", "amoled_dark",
 
         // Miscellaneous. The link handler and browser pickers are absent on purpose: they are
         // already per-account through AccountScope keys of their own. use_old_reddit_domain is off

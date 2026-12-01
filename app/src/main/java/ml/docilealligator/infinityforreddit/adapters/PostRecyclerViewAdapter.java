@@ -652,9 +652,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         StickiedCollapsedViewHolder(ml.docilealligator.infinityforreddit.databinding.ItemPostStickiedCollapsedBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.titleTypeface != null) {
-                binding.titleTextViewItemPostStickiedCollapsed.setTypeface(mActivity.titleTypeface);
-            }
         }
 
         void bind(Post post) {

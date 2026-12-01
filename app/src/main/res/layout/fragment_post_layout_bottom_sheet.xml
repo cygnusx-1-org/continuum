@@ -29,8 +29,7 @@
             android:paddingBottom="16dp"
             android:text="@string/post_layout_card"
             android:textColor="?attr/primaryTextColor"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <TextView
             android:id="@+id/card_layout_3_text_view_post_layout_bottom_sheet_fragment"
@@ -45,8 +44,7 @@
             android:paddingBottom="16dp"
             android:text="@string/post_layout_card_3"
             android:textColor="?attr/primaryTextColor"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <TextView
             android:id="@+id/media_focused_layout_text_view_post_layout_bottom_sheet_fragment"
@@ -61,8 +59,7 @@
             android:paddingBottom="16dp"
             android:text="@string/post_layout_media_focused"
             android:textColor="?attr/primaryTextColor"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <TextView
             android:id="@+id/compact_layout_2_text_view_post_layout_bottom_sheet_fragment"
@@ -77,8 +74,7 @@
             android:paddingBottom="16dp"
             android:text="@string/post_layout_compact_2"
             android:textColor="?attr/primaryTextColor"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
     </LinearLayout>
 

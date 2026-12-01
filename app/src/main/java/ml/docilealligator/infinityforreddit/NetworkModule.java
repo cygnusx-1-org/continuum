@@ -15,7 +15,6 @@ import ml.docilealligator.infinityforreddit.network.AccessTokenAuthenticator;
 import ml.docilealligator.infinityforreddit.network.AnonymousAccessTokenInterceptor;
 import ml.docilealligator.infinityforreddit.network.PreferenceProxySelector;
 import ml.docilealligator.infinityforreddit.network.RedgifsAccessTokenAuthenticator;
-import ml.docilealligator.infinityforreddit.network.ServerAccessTokenAuthenticator;
 import ml.docilealligator.infinityforreddit.network.SortTypeConverterFactory;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import okhttp3.ConnectionPool;
@@ -130,20 +129,6 @@ abstract class NetworkModule {
         return httpClient.newBuilder()
             // Fetch clientId once and pass it to the authenticator
             .authenticator(new AccessTokenAuthenticator(APIUtils.getClientId(context), retrofit, redditDataRoomDatabase, currentAccountSharedPreferences))
-            .connectionPool(connectionPool)
-            .build();
-    }
-
-    @Provides
-    @Named("server")
-    @Singleton
-    static OkHttpClient provideServerOkHttpClient(@Named("base") OkHttpClient httpClient,
-        RedditDataRoomDatabase redditDataRoomDatabase,
-        @Named("current_account") SharedPreferences currentAccountSharedPreferences,
-        ConnectionPool connectionPool) {
-
-        return httpClient.newBuilder()
-            .authenticator(new ServerAccessTokenAuthenticator(redditDataRoomDatabase, currentAccountSharedPreferences))
             .connectionPool(connectionPool)
             .build();
     }
@@ -320,13 +305,6 @@ abstract class NetworkModule {
     @Singleton
     static Retrofit provideArcticShiftRetrofit(@Named("base") Retrofit retrofit) {
         return retrofit.newBuilder().baseUrl(APIUtils.ARCTIC_SHIFT_API_BASE_URI).build();
-    }
-
-    @Provides
-    @Named("online_custom_themes")
-    @Singleton
-    static Retrofit provideOnlineCustomThemesRetrofit(@Named("base") Retrofit retrofit, @Named("server") OkHttpClient httpClient) {
-        return retrofit.newBuilder().baseUrl(APIUtils.SERVER_API_BASE_URI).client(httpClient).build();
     }
 
     @Provides

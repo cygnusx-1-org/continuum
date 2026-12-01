@@ -185,9 +185,6 @@ public class InboxFragment extends Fragment implements FragmentCommunicator {
         binding.swipeRefreshLayoutInboxFragment.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutInboxFragment.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.fetchMessagesInfoTextViewInboxFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            binding.fetchMessagesInfoTextViewInboxFragment.setTypeface(mActivity.typeface);
-        }
     }
 
     public void goBackToTop() {

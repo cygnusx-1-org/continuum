@@ -33,7 +33,6 @@ class AccountSettingsTest {
     private lateinit var defaultPreferences: SharedPreferences
     private lateinit var sortType: SharedPreferences
     private lateinit var nsfwAndSpoiler: SharedPreferences
-    private lateinit var mainPageTabs: SharedPreferences
     private lateinit var bottomAppBar: SharedPreferences
     private lateinit var database: RedditDataRoomDatabase
 
@@ -42,10 +41,9 @@ class AccountSettingsTest {
         defaultPreferences = PreferenceManager.getDefaultSharedPreferences(context)
         sortType = file(SharedPreferencesUtils.SORT_TYPE_SHARED_PREFERENCES_FILE)
         nsfwAndSpoiler = file(SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE)
-        mainPageTabs = file(SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE)
         bottomAppBar = file(SharedPreferencesUtils.BOTTOM_APP_BAR_SHARED_PREFERENCES_FILE)
 
-        for (preferences in listOf(defaultPreferences, sortType, nsfwAndSpoiler, mainPageTabs, bottomAppBar)) {
+        for (preferences in listOf(defaultPreferences, sortType, nsfwAndSpoiler, bottomAppBar)) {
             preferences.edit().clear().commit()
         }
 
@@ -156,20 +154,6 @@ class AccountSettingsTest {
     }
 
     @Test
-    fun `a copy leaves main page tabs where they are`() {
-        mainPageTabs.edit()
-            .putString(key("alice", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), "[alice's tabs]")
-            .putString(key("bob", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), "[bob's tabs]")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals("tabs name subreddits bob may not have",
-            "[bob's tabs]",
-            mainPageTabs.getString(key("bob", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), null))
-    }
-
-    @Test
     fun `anonymous can be copied onto`() {
         defaultPreferences.edit()
             .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
@@ -242,16 +226,13 @@ class AccountSettingsTest {
     }
 
     @Test
-    fun `a reset takes everything the account owns, tabs included`() {
+    fun `a reset takes everything the account owns`() {
         defaultPreferences.edit()
             .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
             .putString(key("alice", SharedPreferencesUtils.LINK_HANDLER_BASE), "4")
             .commit()
         sortType.edit().putString(key("alice", "sort_type_best_post"), "top").commit()
         nsfwAndSpoiler.edit().putBoolean(key("alice", SharedPreferencesUtils.NSFW_BASE), true).commit()
-        mainPageTabs.edit()
-            .putString(key("alice", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), "[alice's tabs]")
-            .commit()
         bottomAppBar.edit()
             .putInt(key("alice", SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB), 9)
             .commit()
@@ -262,8 +243,6 @@ class AccountSettingsTest {
         assertFalse(defaultPreferences.contains(key("alice", SharedPreferencesUtils.LINK_HANDLER_BASE)))
         assertFalse(sortType.contains(key("alice", "sort_type_best_post")))
         assertFalse(nsfwAndSpoiler.contains(key("alice", SharedPreferencesUtils.NSFW_BASE)))
-        assertFalse("a default tab set always loads, so there is no reason to keep the old one",
-            mainPageTabs.contains(key("alice", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER)))
         assertFalse(bottomAppBar.contains(
             key("alice", SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB)))
     }
@@ -309,7 +288,6 @@ class AccountSettingsTest {
             .putString(SharedPreferencesUtils.CLIENT_ID_PREF_KEY, "abc")
             .commit()
         sortType.edit().putString(key("alice", "sort_type_best_post"), "top").commit()
-        mainPageTabs.edit().putString(key("alice", SharedPreferencesUtils.MAIN_PAGE_TABS_ORDER), "x").commit()
         val proxy = file(SharedPreferencesUtils.PROXY_SHARED_PREFERENCES_FILE)
         proxy.edit().putString(SharedPreferencesUtils.PROXY_HOSTNAME, "10.0.0.1").commit()
         val security = file(SharedPreferencesUtils.SECURITY_SHARED_PREFERENCES_FILE)
@@ -319,7 +297,6 @@ class AccountSettingsTest {
 
         assertTrue("the default file is empty", defaultPreferences.all.isEmpty())
         assertTrue(sortType.all.isEmpty())
-        assertTrue(mainPageTabs.all.isEmpty())
         assertTrue(proxy.all.isEmpty())
         assertTrue(database.postFilterDao().getAllPostFilters("alice").isEmpty())
         assertTrue("the security settings have their own screen",

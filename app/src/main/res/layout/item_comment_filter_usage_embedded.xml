@@ -5,5 +5,4 @@
     android:paddingTop="8dp"
     android:layout_marginStart="24dp"
     android:textColor="?attr/primaryTextColor"
-    android:textSize="?attr/font_default"
-    android:fontFamily="?attr/font_family" />
+    android:textSize="?attr/font_default" />

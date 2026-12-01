@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.TypedArray
 import android.graphics.PorterDuff
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.TextView
@@ -17,7 +16,7 @@ import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 import ml.docilealligator.infinityforreddit.utils.deriveContrastingColor
 
-class SliderPreference @JvmOverloads constructor(
+open class SliderPreference @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = androidx.preference.R.attr.preferenceStyle,
@@ -29,21 +28,18 @@ class SliderPreference @JvmOverloads constructor(
     var stepSize: Int
     var defaultValue: Int = 0
     private val customThemeWrapper: CustomThemeWrapper?
-    private val typeface: Typeface?
 
     init {
         layoutResource = R.layout.preference_slider
         val app = context.applicationContext
         if (app is Infinity) {
             customThemeWrapper = app.customThemeWrapper
-            typeface = app.typeface
         } else {
             customThemeWrapper = null
-            typeface = null
         }
 
         summaryProvider = SummaryProvider<SliderPreference> { preference ->
-            preference.getPersistedInt(defaultValue).toString()
+            preference.formatValue(preference.readValue())
         }
 
         context.theme.obtainStyledAttributes(
@@ -66,14 +62,31 @@ class SliderPreference @JvmOverloads constructor(
 
         val slider = holder.findViewById(R.id.slider_preference_slider) as? Slider
         slider?.apply {
+            // The row is recycled between preferences, so drop what the last one attached.
+            clearOnChangeListeners()
+            clearOnSliderTouchListeners()
             valueFrom = min.toFloat()
             valueTo = max.toFloat()
             stepSize = this@SliderPreference.stepSize.toFloat()
-            value = getPersistedInt(defaultValue).toFloat()
+            value = readValue().toFloat()
+            setLabelFormatter { formatValue(it.toInt()) }
 
-            addOnChangeListener { _, newValue, _ ->
-                persistInt(newValue.toInt())
-                notifyChanged()
+            var dragging = false
+            addOnSliderTouchListener(object : Slider.OnSliderTouchListener {
+                override fun onStartTrackingTouch(slider: Slider) {
+                    dragging = true
+                }
+
+                override fun onStopTrackingTouch(slider: Slider) {
+                    dragging = false
+                    commit(slider.value.toInt())
+                }
+            })
+            // Changes made without touching, by keyboard or an accessibility service.
+            addOnChangeListener { _, newValue, fromUser ->
+                if (fromUser && !dragging) {
+                    commit(newValue.toInt())
+                }
             }
         }
 
@@ -106,14 +119,20 @@ class SliderPreference @JvmOverloads constructor(
             slider?.trackActiveTintList = ColorStateList.valueOf(it.colorAccent)
             slider?.trackInactiveTintList = ColorStateList.valueOf(deriveContrastingColor(it.colorAccent))
         }
+    }
 
-        if (typeface != null) {
-            if (titleTextView is TextView) {
-                titleTextView.setTypeface(typeface)
-            }
-            if (summaryTextView is TextView) {
-                summaryTextView.setTypeface(typeface)
-            }
+    protected open fun readValue(): Int = getPersistedInt(defaultValue)
+
+    protected open fun writeValue(value: Int) {
+        persistInt(value)
+    }
+
+    protected open fun formatValue(value: Int): String = value.toString()
+
+    private fun commit(value: Int) {
+        if (value != readValue() && callChangeListener(value)) {
+            writeValue(value)
+            notifyChanged()
         }
     }
 

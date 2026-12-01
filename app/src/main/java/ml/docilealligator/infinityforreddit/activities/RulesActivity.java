@@ -165,9 +165,6 @@ public class RulesActivity extends BaseActivity {
         applyAppBarScrollFlagsIfApplicable(binding.collapsingToolbarLayoutRulesActivity);
         binding.progressBarRulesActivity.setIndicatorColor(mCustomThemeWrapper.getColorAccent());
         binding.errorTextViewRulesActivity.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (typeface != null) {
-            binding.errorTextViewRulesActivity.setTypeface(typeface);
-        }
     }
 
     private void displayError() {

@@ -482,19 +482,6 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         applyFABTheme(binding.captureFabPostImageActivity);
         applyFABTheme(binding.selectFromLibraryFabPostImageActivity);
         binding.selectAgainTextViewPostImageActivity.setTextColor(mCustomThemeWrapper.getColorAccent());
-        if (typeface != null) {
-            binding.subredditNameTextViewPostImageActivity.setTypeface(typeface);
-            binding.rulesButtonPostImageActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostImageActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostImageActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostImageActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostImageActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostImageActivity.setTypeface(typeface);
-            binding.selectAgainTextViewPostImageActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextPostImageActivity.setTypeface(contentTypeface);
-        }
     }
 
     private void loadImage() {

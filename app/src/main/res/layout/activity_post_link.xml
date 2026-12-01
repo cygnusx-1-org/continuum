@@ -62,8 +62,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_marginStart="32dp"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                 </LinearLayout>
 
@@ -91,8 +90,7 @@
                         android:layout_toStartOf="@id/rules_button_post_link_activity"
                         android:layout_toEndOf="@id/subreddit_icon_gif_image_view_post_link_activity"
                         android:text="@string/choose_a_subreddit"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/rules_button_post_link_activity"
@@ -103,8 +101,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:text="@string/rules"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                 </RelativeLayout>
 
@@ -126,7 +123,6 @@
                         android:text="@string/flair"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         android:visibility="gone"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
@@ -141,7 +137,6 @@
                         android:text="@string/spoiler"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
                         app:lib_setShape="rectangle" />
@@ -155,7 +150,6 @@
                         android:text="@string/nsfw"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         android:visibility="gone"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
@@ -181,8 +175,7 @@
                         android:layout_gravity="center_vertical"
                         android:layout_marginEnd="16dp"
                         android:text="@string/receive_post_reply_notifications"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                     <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                         android:id="@+id/receive_post_reply_notifications_switch_material_post_link_activity"
@@ -216,8 +209,7 @@
                         android:nextFocusRight="@id/post_title_edit_text_post_link_activity"
                         android:padding="16dp"
                         android:textSize="?attr/title_font_18"
-                        android:textStyle="bold"
-                        android:fontFamily="?attr/title_font_family" />
+                        android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/suggest_title_button_post_link_activity"
@@ -227,8 +219,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:text="@string/suggest_title"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                 </LinearLayout>
 
@@ -244,8 +235,7 @@
                     android:nextFocusRight="@id/post_link_edit_text_post_link_activity"
                     android:padding="16dp"
                     android:textColor="?attr/primaryTextColor"
-                    android:textSize="?attr/content_font_18"
-                    android:fontFamily="?attr/content_font_family" />
+                    android:textSize="?attr/content_font_18" />
 
                 <EditText
                     android:id="@+id/post_content_edit_text_post_link_activity"
@@ -258,8 +248,7 @@
                     android:nextFocusLeft="@id/post_content_edit_text_post_link_activity"
                     android:nextFocusRight="@id/post_content_edit_text_post_link_activity"
                     android:padding="16dp"
-                    android:textSize="?attr/content_font_18"
-                    android:fontFamily="?attr/content_font_family" />
+                    android:textSize="?attr/content_font_18" />
 
             </LinearLayout>
 

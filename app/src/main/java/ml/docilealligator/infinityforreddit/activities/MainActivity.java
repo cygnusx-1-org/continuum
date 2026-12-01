@@ -16,7 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.Menu;
@@ -38,7 +37,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.view.OneShotPreDrawListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewGroupCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -58,13 +56,8 @@ import androidx.work.WorkManager;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.badge.ExperimentalBadgeUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.tabs.TabLayout;
-import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.android.material.textfield.TextInputEditText;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -92,7 +85,6 @@ import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.customviews.LinearLayoutManagerBugFixed;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import ml.docilealligator.infinityforreddit.databinding.ActivityMainBinding;
-import ml.docilealligator.infinityforreddit.events.ChangeDisableSwipingBetweenTabsEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeHideFabInPostFeedEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeHideKarmaEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNSFWEvent;
@@ -103,14 +95,13 @@ import ml.docilealligator.infinityforreddit.events.NewUserLoggedInEvent;
 import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent;
 import ml.docilealligator.infinityforreddit.events.ShowThumbnailOnTheLeftInCompactLayoutEvent;
 import ml.docilealligator.infinityforreddit.events.SwitchAccountEvent;
-import ml.docilealligator.infinityforreddit.fragments.CommentsListingFragment;
+import ml.docilealligator.infinityforreddit.feed.MainFeed;
 import ml.docilealligator.infinityforreddit.fragments.PostFragment;
 import ml.docilealligator.infinityforreddit.message.FetchMessage;
 import ml.docilealligator.infinityforreddit.message.InboxCount;
 import ml.docilealligator.infinityforreddit.message.ReadMessage;
 import ml.docilealligator.infinityforreddit.multireddit.FetchMyMultiReddits;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
-import ml.docilealligator.infinityforreddit.multireddit.MultiRedditViewModel;
 import ml.docilealligator.infinityforreddit.post.MarkPostAsReadInterface;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.post.PostPagingSource;
@@ -121,8 +112,6 @@ import ml.docilealligator.infinityforreddit.readpost.ReadPostsUtils;
 import ml.docilealligator.infinityforreddit.resume.FeedResumeState;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
-import ml.docilealligator.infinityforreddit.settings.MainPageTabInput;
-import ml.docilealligator.infinityforreddit.settings.MainPageTabsUtils;
 import ml.docilealligator.infinityforreddit.subreddit.ParseSubredditData;
 import ml.docilealligator.infinityforreddit.subreddit.SubredditData;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
@@ -134,7 +123,6 @@ import ml.docilealligator.infinityforreddit.thing.SortTypeSelectionCallback;
 import ml.docilealligator.infinityforreddit.user.FetchUserData;
 import ml.docilealligator.infinityforreddit.user.UserData;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesLiveDataKt;
 import ml.docilealligator.infinityforreddit.utils.FloatingButtonAction;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -164,16 +152,10 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     private static final String MESSAGE_FULLNAME_STATE = "MFS";
     private static final String NEW_ACCOUNT_NAME_STATE = "NANS";
     private static final String APP_BAR_COLLAPSED_STATE = "ABCS";
-    // Resume where I left off: the tab the user was on, as a MainPageTabsUtils user key rather than
-    // an index. The tab list is rebuilt from the subscription and multireddit data on every launch
-    // and its order is not stable, so an index can name a different subreddit next time.
-    private static final String STATE_RESUME_TAB_KEY = "RTK";
+    // Resume where I left off: the name of the MainFeed the user was on.
+    private static final String STATE_RESUME_FEED = "RMF";
     /** Whether the bottom app bar was scrolled away. See {@link #saveResumeState}. */
 
-    @SuppressWarnings("NullAway.Init")
-    MultiRedditViewModel multiRedditViewModel;
-    @SuppressWarnings("NullAway.Init")
-    MultiRedditViewModel followedMultiRedditViewModel;
     @SuppressWarnings("NullAway.Init")
     SubscribedSubredditViewModel subscribedSubredditViewModel;
     @SuppressWarnings("NullAway.Init")
@@ -199,9 +181,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     @Named("post_layout")
     SharedPreferences mPostLayoutSharedPreferences;
     @Inject
-    @Named("main_activity_tabs")
-    SharedPreferences mMainActivityTabsSharedPreferences;
-    @Inject
     @Named("nsfw_and_spoiler")
     SharedPreferences mNsfwAndSpoilerSharedPreferences;
     @Inject
@@ -226,9 +205,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     private FragmentManager fragmentManager;
     @SuppressWarnings("NullAway.Init")
     private SectionsPagerAdapter sectionsPagerAdapter;
-    // Non-null exactly while the main page shows tab names; null when the strip is hidden.
-    @Nullable
-    private TabLayoutMediator tabLayoutMediator;
     @SuppressWarnings("NullAway.Init")
     private NavigationDrawerRecyclerViewMergedAdapter adapter;
     private FloatingActionButton fab;
@@ -252,24 +228,16 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     private String mNewAccountName;
     private final FeedResumeState resumeFeed = new FeedResumeState();
     @Nullable
-    private String resumeTabKey;
+    private String resumeFeedName;
     /**
-     * The tab named by the last record that also carried a position, so a later capture with
-     * nothing to say about the same tab can leave that record alone. See
+     * The feed named by the last record that also carried a position, so a later capture with
+     * nothing to say about the same feed can leave that record alone. See
      * {@link #saveResumeState}.
      */
     @Nullable
-    private String lastCapturedTabKey;
-    private boolean resumeTabApplied;
+    private String lastCapturedFeedName;
     private boolean hideFab;
     private int mBackButtonAction;
-    private boolean mDisableSwipingBetweenTabs;
-    private boolean mShowFavoriteMultiReddits;
-    private boolean mShowMultiReddits;
-    private boolean mShowFavoriteUsersMultiReddits;
-    private boolean mShowUsersMultiReddits;
-    private boolean mShowFavoriteSubscribedSubreddits;
-    private boolean mShowSubscribedSubreddits;
     private int fabOption;
     private ActivityMainBinding binding;
 
@@ -391,12 +359,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             allInsets.right,
                             BaseActivity.IGNORE_MARGIN);
 
-                    setMargins(binding.includedAppBar.tabLayoutMainActivity,
-                            allInsets.left,
-                            BaseActivity.IGNORE_MARGIN,
-                            allInsets.right,
-                            BaseActivity.IGNORE_MARGIN);
-
                     binding.navDrawerFooterMainActivity.setPadding(0, 0, 0, allInsets.bottom);
                     return insets;
                 }
@@ -427,13 +389,10 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
         toggle.syncState();
 
-        mViewPager2 = binding.includedAppBar.viewPagerMainActivity;
-
         // MainActivity is the only activity that survives a trip to Settings, so this has to
         // track the preference rather than being read once.
         SharedPreferencesLiveDataKt.stringLiveData(mSharedPreferences, SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION, "0")
                 .observe(this, action -> mBackButtonAction = Integer.parseInt(action));
-        mDisableSwipingBetweenTabs = mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_SWIPING_BETWEEN_TABS, false);
 
         fragmentManager = getSupportFragmentManager();
 
@@ -460,6 +419,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             public void handleOnBackPressed() {
                 if (binding.drawerLayout.isOpen()) {
                     binding.drawerLayout.close();
+                } else if (currentFeed() != MainFeed.HOME) {
+                    showFeed(MainFeed.HOME);
                 } else {
                     if (mBackButtonAction == SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION_CONFIRM_EXIT) {
                         new MaterialAlertDialogBuilder(MainActivity.this, R.style.MaterialAlertDialogTheme)
@@ -488,6 +449,15 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     }
 
     @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        // The pager restores its feed after onCreate, without reporting it as a page change.
+        if (sectionsPagerAdapter != null) {
+            displayFeedNameInToolbar();
+        }
+    }
+
+    @Override
     public SharedPreferences getDefaultSharedPreferences() {
         return mSharedPreferences;
     }
@@ -502,17 +472,12 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         return mCustomThemeWrapper;
     }
 
-    public boolean isDisableSwipingBetweenTabs() {
-        return mDisableSwipingBetweenTabs;
-    }
-
     @Override
     protected void applyCustomTheme() {
         int backgroundColor = mCustomThemeWrapper.getBackgroundColor();
         binding.drawerLayout.setBackgroundColor(backgroundColor);
         binding.navigationViewMainActivity.setBackgroundColor(backgroundColor);
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.includedAppBar.appbarLayoutMainActivity, binding.includedAppBar.collapsingToolbarLayoutMainActivity, binding.includedAppBar.toolbar);
-        applyTabLayoutTheme(binding.includedAppBar.tabLayoutMainActivity);
         applyFABTheme(fab);
     }
 
@@ -724,9 +689,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         binding.navDrawerFooterDividerMainActivity.setBackgroundColor(mCustomThemeWrapper.getDividerColor());
         binding.navDrawerSettingsMainActivity.textViewItemNavDrawerMenuItem.setText(R.string.settings);
         binding.navDrawerSettingsMainActivity.textViewItemNavDrawerMenuItem.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-        if (typeface != null) {
-            binding.navDrawerSettingsMainActivity.textViewItemNavDrawerMenuItem.setTypeface(typeface);
-        }
         binding.navDrawerSettingsMainActivity.imageViewItemNavDrawerMenuItem.setImageResource(R.drawable.ic_settings_day_night_24dp);
         binding.navDrawerSettingsMainActivity.imageViewItemNavDrawerMenuItem.setColorFilter(
                 mCustomThemeWrapper.getPrimaryIconColor(), android.graphics.PorterDuff.Mode.SRC_IN);
@@ -811,14 +773,14 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         } else if (stringId == R.string.light_theme) {
                             mSharedPreferences.edit().putString(SharedPreferencesUtils.THEME_KEY, SharedPreferencesUtils.THEME_LIGHT).apply();
                             AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
-                            mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                            mCustomThemeWrapper.setThemeType(CustomThemeWrapper.LIGHT);
                         } else if (stringId == R.string.dark_theme) {
                             mSharedPreferences.edit().putString(SharedPreferencesUtils.THEME_KEY, SharedPreferencesUtils.THEME_DARK).apply();
                             AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
                             if (mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
-                                mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
+                                mCustomThemeWrapper.setThemeType(CustomThemeWrapper.AMOLED);
                             } else {
-                                mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
+                                mCustomThemeWrapper.setThemeType(CustomThemeWrapper.DARK);
                             }
                         } else if (stringId == R.string.enable_nsfw) {
                             String nsfwKey = AccountScope.key(accountName, SharedPreferencesUtils.NSFW_BASE);
@@ -889,6 +851,12 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     }
 
                     @Override
+                    public void onFeedClick(MainFeed feed) {
+                        showFeed(feed);
+                        binding.drawerLayout.closeDrawers();
+                    }
+
+                    @Override
                     public void onSubscribedSubredditClick(String subredditName) {
                         Intent intent = new Intent(MainActivity.this, ViewSubredditDetailActivity.class);
                         intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditName);
@@ -954,79 +922,11 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         binding.navDrawerRecyclerViewMainActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         binding.navDrawerRecyclerViewMainActivity.setAdapter(adapter.getConcatAdapter());
 
-        mShowFavoriteMultiReddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_MULTIREDDITS), false);
-        mShowMultiReddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_MULTIREDDITS), false);
-        mShowFavoriteUsersMultiReddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_USERS_MULTIREDDITS), false);
-        mShowUsersMultiReddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_USERS_MULTIREDDITS), false);
-        mShowFavoriteSubscribedSubreddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_FAVORITE_SUBSCRIBED_SUBREDDITS), false);
-        mShowSubscribedSubreddits = mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_SUBSCRIBED_SUBREDDITS), false);
-        sectionsPagerAdapter = new SectionsPagerAdapter(this,
-                MainPageTabsUtils.load(mMainActivityTabsSharedPreferences, accountName));
+        sectionsPagerAdapter = new SectionsPagerAdapter(this);
         binding.includedAppBar.viewPagerMainActivity.setAdapter(sectionsPagerAdapter);
-        applyResumeTab();
-        binding.includedAppBar.viewPagerMainActivity.setUserInputEnabled(!mDisableSwipingBetweenTabs);
-        if (mMainActivityTabsSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.MAIN_PAGE_SHOW_TAB_NAMES), true)) {
-            // Always scrollable so tabs render at their natural width and never wrap.
-            binding.includedAppBar.tabLayoutMainActivity.setTabMode(TabLayout.MODE_SCROLLABLE);
-            // autoRefresh off. The mediator's answer to a data set change is to drop every tab and
-            // build the strip again, which is what threw the scroll position away; the adapter
-            // edits the strip in place instead. See SectionsPagerAdapter#syncTabStrip.
-            tabLayoutMediator = new TabLayoutMediator(binding.includedAppBar.tabLayoutMainActivity,
-                    binding.includedAppBar.viewPagerMainActivity, /* autoRefresh= */ false,
-                    (tab, position) -> {
-                        if (sectionsPagerAdapter != null) {
-                            // The key is what syncTabStrip diffs against, so each tab carries its own.
-                            String tabKey = sectionsPagerAdapter.userKeyAtPosition(position);
-                            tab.setTag(tabKey == null ? "" : tabKey);
-                            Utils.setTitleWithCustomFontToTab(typeface, tab,
-                                    sectionsPagerAdapter.getPageTitle(position));
-                        }
-                    });
-            tabLayoutMediator.attach();
-            // attach() ends by scrolling the strip to the current tab, but it does that before the
-            // tab views it has just made have been laid out, so every width it measures is zero and
-            // it settles at the start of the strip. Resuming onto a tab far along the strip would
-            // come back with the first tabs showing and the indicator off screen.
-            anchorTabStripToSelectedTab();
-
-            // Add double-tap to scroll to top functionality for all tabs
-            binding.includedAppBar.tabLayoutMainActivity.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-                private long lastTabClickTime = 0;
-                private int lastClickedTabPosition = -1;
-                private static final long DOUBLE_TAP_TIME_DELTA = 300; // milliseconds
-
-                @Override
-                public void onTabSelected(TabLayout.Tab tab) {
-                    handleTabClick(tab);
-                }
-
-                @Override
-                public void onTabUnselected(TabLayout.Tab tab) {}
-
-                @Override
-                public void onTabReselected(TabLayout.Tab tab) {
-                    handleTabClick(tab);
-                }
-
-                private void handleTabClick(TabLayout.Tab tab) {
-                    int position = tab.getPosition();
-                    long currentTime = System.currentTimeMillis();
-
-                    if (position == lastClickedTabPosition &&
-                        currentTime - lastTabClickTime < DOUBLE_TAP_TIME_DELTA) {
-                        // Double tap detected on same tab
-                        scrollTabToTop(position);
-                        lastTabClickTime = 0; // Reset to prevent triple-tap
-                        lastClickedTabPosition = -1;
-                    } else {
-                        lastTabClickTime = currentTime;
-                        lastClickedTabPosition = position;
-                    }
-                }
-            });
-        } else {
-            binding.includedAppBar.tabLayoutMainActivity.setVisibility(View.GONE);
-        }
+        // The feeds are picked from the navigation drawer.
+        binding.includedAppBar.viewPagerMainActivity.setUserInputEnabled(false);
+        showResumedFeed();
 
         binding.includedAppBar.viewPagerMainActivity.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
@@ -1034,67 +934,26 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 if (!hideFab) {
                     fab.show();
                 }
+                displayFeedNameInToolbar();
                 sectionsPagerAdapter.displaySortTypeInToolbar();
-                // The tab is half of what this screen records, and changing it moves no activity,
+                // The feed is half of what this screen records, and changing it moves no activity,
                 // so nothing would otherwise write it down until the next transition.
                 ResumeState.noteStateChanged(MainActivity.this);
             }
         });
 
-        fixViewPager2Sensitivity(binding.includedAppBar.viewPagerMainActivity);
+        displayFeedNameInToolbar();
         handleGoHomeIntent(getIntent());
 
         loadSubscriptions();
         loadMultiReddits();
 
-        multiRedditViewModel = new ViewModelProvider(this, new MultiRedditViewModel.Factory(
-                mRedditDataRoomDatabase, accountName))
-                .get(MultiRedditViewModel.class);
-
-        multiRedditViewModel.getAllFavoriteMultiReddits().observe(this, multiReddits -> {
-            if (mShowFavoriteMultiReddits && sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.setFavoriteMultiReddits(multiReddits);
-            }
-        });
-
-        multiRedditViewModel.getAllMultiReddits().observe(this, multiReddits -> {
-            if (mShowMultiReddits && sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.setMultiReddits(excludeFavoriteMultiReddits(multiReddits));
-            }
-        });
-
-        followedMultiRedditViewModel = new ViewModelProvider(this, new MultiRedditViewModel.Factory(
-                mRedditDataRoomDatabase, accountName, true))
-                .get("followed_multireddits", MultiRedditViewModel.class);
-
-        followedMultiRedditViewModel.getAllFavoriteMultiReddits().observe(this, multiReddits -> {
-            if (mShowFavoriteUsersMultiReddits && sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.setFavoriteUsersMultiReddits(multiReddits);
-            }
-        });
-
-        followedMultiRedditViewModel.getAllMultiReddits().observe(this, multiReddits -> {
-            if (mShowUsersMultiReddits && sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.setUsersMultiReddits(excludeFavoriteMultiReddits(multiReddits));
-            }
-        });
-
         subscribedSubredditViewModel = new ViewModelProvider(this,
                 new SubscribedSubredditViewModel.Factory(mRedditDataRoomDatabase, accountName))
                 .get(SubscribedSubredditViewModel.class);
-        subscribedSubredditViewModel.getAllSubscribedSubreddits().observe(this,
-                subscribedSubredditData -> {
-                    adapter.setSubscribedSubreddits(subscribedSubredditData);
-                    if (mShowSubscribedSubreddits && sectionsPagerAdapter != null) {
-                        sectionsPagerAdapter.setSubscribedSubreddits(excludeFavoriteSubscribedSubreddits(subscribedSubredditData));
-                    }
-                });
-        subscribedSubredditViewModel.getAllFavoriteSubscribedSubreddits().observe(this, subscribedSubredditData -> {
-            adapter.setFavoriteSubscribedSubreddits(subscribedSubredditData);
-            if (mShowFavoriteSubscribedSubreddits && sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.setFavoriteSubscribedSubreddits(subscribedSubredditData);
-            }
-        });
+        subscribedSubredditViewModel.getAllSubscribedSubreddits().observe(this, adapter::setSubscribedSubreddits);
+        subscribedSubredditViewModel.getAllFavoriteSubscribedSubreddits().observe(this,
+                adapter::setFavoriteSubscribedSubreddits);
 
         accountViewModel = new ViewModelProvider(this,
                 new AccountViewModel.Factory(mExecutor, mRedditDataRoomDatabase)).get(AccountViewModel.class);
@@ -1239,49 +1098,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         }
     }
 
-    private void scrollTabToTop(int position) {
-        // Get the fragment at the specified position and scroll to top
-        if (sectionsPagerAdapter != null) {
-            PostFragment fragment = sectionsPagerAdapter.getFragmentAtPosition(position);
-            if (fragment != null) {
-                fragment.goBackToTop();
-                return;
-            }
-            Fragment rawFragment = sectionsPagerAdapter.getRawFragmentAtPosition(position);
-            if (rawFragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) rawFragment).goBackToTop();
-            }
-        }
-    }
-
-    /**
-     * Favorites are surfaced by the "Show Favorite ..." toggles, so keep them out of the
-     * non-favorite sections to avoid duplicate tabs.
-     */
-    private List<MultiReddit> excludeFavoriteMultiReddits(List<MultiReddit> multiReddits) {
-        List<MultiReddit> result = new ArrayList<>();
-        if (multiReddits != null) {
-            for (MultiReddit multiReddit : multiReddits) {
-                if (!multiReddit.isFavorite()) {
-                    result.add(multiReddit);
-                }
-            }
-        }
-        return result;
-    }
-
-    private List<SubscribedSubredditData> excludeFavoriteSubscribedSubreddits(List<SubscribedSubredditData> subscribedSubreddits) {
-        List<SubscribedSubredditData> result = new ArrayList<>();
-        if (subscribedSubreddits != null) {
-            for (SubscribedSubredditData subscribedSubreddit : subscribedSubreddits) {
-                if (!subscribedSubreddit.isFavorite()) {
-                    result.add(subscribedSubreddit);
-                }
-            }
-        }
-        return result;
-    }
-
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
@@ -1412,12 +1228,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     }
 
     @Subscribe
-    public void onChangeDisableSwipingBetweenTabsEvent(ChangeDisableSwipingBetweenTabsEvent changeDisableSwipingBetweenTabsEvent) {
-        mDisableSwipingBetweenTabs = changeDisableSwipingBetweenTabsEvent.disableSwipingBetweenTabs;
-        binding.includedAppBar.viewPagerMainActivity.setUserInputEnabled(!mDisableSwipingBetweenTabs);
-    }
-
-    @Subscribe
     public void onChangeRequireAuthToAccountSectionEvent(ChangeRequireAuthToAccountSectionEvent changeRequireAuthToAccountSectionEvent) {
         if (adapter != null) {
             adapter.setRequireAuthToAccountSection(changeRequireAuthToAccountSectionEvent.requireAuthToAccountSection);
@@ -1524,16 +1334,16 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     }
 
     /**
-     * Record which tab the user was on, where in it they were, and whether the bottom bar was
+     * Record which feed the user was on, where in it they were, and whether the bottom bar was
      * scrolled away.
      *
-     * <p>The tab and the position are not the same kind of fact. The tab is one this screen always
+     * <p>The feed and the position are not the same kind of fact. The feed is one this screen always
      * knows; the position depends on a feed that may still be loading. Requiring both used to lose
-     * the tab as well: switching to Popular and leaving before it finished loading wrote nothing,
+     * the feed as well: switching to Popular and leaving before it finished loading wrote nothing,
      * so the last good record -- Home -- stood, and the app reopened on Home.
      *
-     * <p>So a tab with no position is recorded, but only when it is a different tab from the one
-     * the last good record named. Re-recording the same tab without its position is the case the
+     * <p>So a feed with no position is recorded, but only when it is a different feed from the one
+     * the last good record named. Re-recording the same feed without its position is the case the
      * old rule was really guarding: it would throw away a position that is still true, which is how
      * a capture during startup used to scroll the user back to the top of the feed they left.
      */
@@ -1542,37 +1352,33 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         if (sectionsPagerAdapter == null || binding == null) {
             return;
         }
-        String tabKey = sectionsPagerAdapter.userKeyAtPosition(
-                binding.includedAppBar.viewPagerMainActivity.getCurrentItem());
-        if (tabKey == null) {
-            return;
-        }
+        String feedName = currentFeed().name();
         PostFragment currentFragment = sectionsPagerAdapter.getCurrentFragment();
         boolean captured = currentFragment != null && currentFragment.captureResumeState(out);
-        if (!captured && tabKey.equals(lastCapturedTabKey)) {
+        if (!captured && feedName.equals(lastCapturedFeedName)) {
             return;
         }
-        out.putString(STATE_RESUME_TAB_KEY, tabKey);
+        out.putString(STATE_RESUME_FEED, feedName);
         if (captured) {
-            lastCapturedTabKey = tabKey;
+            lastCapturedFeedName = feedName;
             saveResumeAppBarOffset(out);
         } else {
             // The record just written carries no position, so there is none left to protect. Left
-            // pointing at the tab it used to name, this would refuse the next tab-only capture and
-            // resume onto a tab the user had already moved away from.
-            lastCapturedTabKey = null;
+            // pointing at the feed it used to name, this would refuse the next feed-only capture and
+            // resume onto a feed the user had already moved away from.
+            lastCapturedFeedName = null;
         }
     }
 
     @Override
     public void restoreResumeState(@NonNull Bundle state) {
-        resumeTabKey = state.getString(STATE_RESUME_TAB_KEY);
+        resumeFeedName = state.getString(STATE_RESUME_FEED);
         resumeFeed.read(state);
-        // The tab this record names is the one whose position it carries, so a capture that cannot
-        // describe that same tab must not overwrite it. Without this the first capture of the new
+        // The feed this record names is the one whose position it carries, so a capture that cannot
+        // describe that same feed must not overwrite it. Without this the first capture of the new
         // session -- a pause before the restored feed has settled -- would do exactly that. A
         // record that carried no position leaves this null: there is nothing to protect.
-        lastCapturedTabKey = resumeFeed.isPending() ? resumeTabKey : null;
+        lastCapturedFeedName = resumeFeed.isPending() ? resumeFeedName : null;
         // Without this the feed comes back at the right adapter position but pushed down by the
         // part of the toolbar that was scrolled off when the user left -- every row off by the same
         // constant, which is the same failure the rotation path guards against above.
@@ -1580,46 +1386,31 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 binding.includedAppBar.viewPagerMainActivity);
     }
 
-    /**
-     * Move to the tab a resume asked for, once it exists.
-     *
-     * Called after the adapter is built and again after every tab refresh: the dynamic tabs arrive
-     * asynchronously from the subscription and multireddit LiveData, so the tab the user left may
-     * not be in the list at the moment the pager is first populated.
-     */
-    private void applyResumeTab() {
-        if (resumeTabApplied || resumeTabKey == null || sectionsPagerAdapter == null) {
-            return;
+    /** Move to the feed a resume asked for. */
+    private void showResumedFeed() {
+        for (MainFeed feed : MainFeed.values()) {
+            if (feed.name().equals(resumeFeedName)) {
+                binding.includedAppBar.viewPagerMainActivity.setCurrentItem(feed.ordinal(), false);
+            }
         }
-        int position = sectionsPagerAdapter.positionOfUserKey(resumeTabKey);
-        if (position < 0) {
-            return;
-        }
-        resumeTabApplied = true;
-        binding.includedAppBar.viewPagerMainActivity.setCurrentItem(position, false);
     }
 
-    /**
-     * Put the tab strip back on the tab it has selected, once the tab views have been laid out.
-     *
-     * <p>TabLayout works its scroll position out from the tab views' bounds, and a tab view that
-     * has just been created, recycled or shifted along by one slot carries nothing useful until the
-     * next layout pass -- {@code calculateScrollXForTab} reads whatever it was left with and
-     * scrolls somewhere unrelated to the tab it was asked for. Anything that adds, removes or
-     * re-selects a tab therefore has to come back and set the scroll again once the strip has been
-     * measured. Only the scroll: the indicator already puts itself right in SlidingTabIndicator's
-     * onLayout, and the selected tab view is already marked.
-     */
-    private void anchorTabStripToSelectedTab() {
-        TabLayout tabLayout = binding.includedAppBar.tabLayoutMainActivity;
-        OneShotPreDrawListener.add(tabLayout, () -> tabLayout.setScrollPosition(
-                binding.includedAppBar.viewPagerMainActivity.getCurrentItem(), 0f,
-                /* updateSelectedTabView= */ false, /* updateIndicatorPosition= */ false));
+    private MainFeed currentFeed() {
+        return MainFeed.values()[binding.includedAppBar.viewPagerMainActivity.getCurrentItem()];
+    }
+
+    private void showFeed(MainFeed feed) {
+        binding.includedAppBar.viewPagerMainActivity.setCurrentItem(feed.ordinal(), false);
+        binding.includedAppBar.appbarLayoutMainActivity.setExpanded(true, false);
+    }
+
+    private void displayFeedNameInToolbar() {
+        setTitle(currentFeed().getTitle());
     }
 
     private void handleGoHomeIntent(Intent intent) {
         if (intent.getBooleanExtra(EXTRA_GO_HOME, false)) {
-            binding.includedAppBar.viewPagerMainActivity.setCurrentItem(0, false);
+            showFeed(MainFeed.HOME);
             intent.removeExtra(EXTRA_GO_HOME);
         }
     }
@@ -1708,520 +1499,43 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     }
 
     private class SectionsPagerAdapter extends FragmentStateAdapter {
-        List<MainPageTabInput> tabInputs;
-        List<MultiReddit> favoriteMultiReddits;
-        List<MultiReddit> multiReddits;
-        List<MultiReddit> favoriteUsersMultiReddits;
-        List<MultiReddit> usersMultiReddits;
-        List<SubscribedSubredditData> favoriteSubscribedSubreddits;
-        List<SubscribedSubredditData> subscribedSubreddits;
-        // Whether each source's LiveData has emitted yet — merge() must not prune a source's saved
-        // items until its live list is actually known (empty != not-loaded).
-        boolean favoriteMultiRedditsLoaded;
-        boolean multiRedditsLoaded;
-        boolean favoriteUsersMultiRedditsLoaded;
-        boolean usersMultiRedditsLoaded;
-        boolean favoriteSubscribedSubredditsLoaded;
-        boolean subscribedSubredditsLoaded;
-
-        SectionsPagerAdapter(FragmentActivity fa, List<MainPageTabInput> tabInputs) {
+        SectionsPagerAdapter(FragmentActivity fa) {
             super(fa);
-            this.tabInputs = tabInputs;
-            favoriteMultiReddits = new ArrayList<>();
-            multiReddits = new ArrayList<>();
-            favoriteUsersMultiReddits = new ArrayList<>();
-            usersMultiReddits = new ArrayList<>();
-            favoriteSubscribedSubreddits = new ArrayList<>();
-            subscribedSubreddits = new ArrayList<>();
-        }
-
-        // The ordered tab list flattened into concrete pages: each user tab becomes one page and
-        // each group placeholder expands into its dynamic list, with duplicates removed (a tab that
-        // is both explicitly added and pulled in by a "Show ..." toggle appears only once — the
-        // earliest occurrence wins). Cached and rebuilt whenever the inputs or dynamic lists change.
-        @Nullable
-        private List<ResolvedTab> resolvedTabsCache;
-
-        private List<ResolvedTab> resolvedTabs() {
-            if (resolvedTabsCache == null) {
-                resolvedTabsCache = buildResolvedTabs();
-            }
-            return resolvedTabsCache;
-        }
-
-        // Rebuild the resolved tab list and only notify when it has actually changed. The dynamic
-        // lists' LiveData re-emit identical data repeatedly during the initial sync, and churning the
-        // adapter on each of those was what made the tab strip jump around.
-        private void refreshTabs() {
-            List<ResolvedTab> newResolved = buildResolvedTabs();
-            if (resolvedTabsCache != null && sameResolvedTabs(resolvedTabsCache, newResolved)) {
-                return;
-            }
-            // ViewPager2 keeps its index across a data set change, not its page: the content-based
-            // ids below only decide which fragment lands in each slot. So when a tab before the
-            // current one drops out (an unsubscribed subreddit arriving from Room), the pager
-            // stays at the same index and shows the tab that slid into it -- on a cold start with
-            // a resume tab applied before the subscriptions loaded, that put the user one tab
-            // past the one they left. Read the current tab's key from the old list, then put the
-            // pager back on that tab wherever it is now; if it is the tab that went, the first
-            // tab, not whatever took its slot.
-            int currentItem = binding.includedAppBar.viewPagerMainActivity.getCurrentItem();
-            // Only an existing list can say which tab the pager was on; before the first build
-            // userKeyAtPosition would build (and answer from) the new one.
-            String currentKey = resolvedTabsCache == null ? null : userKeyAtPosition(currentItem);
-            String selectedTabKeyBefore = selectedTabKey();
-            resolvedTabsCache = newResolved;
-            notifyDataSetChanged();
-            // The pager knows about the new list now, so the strip can be brought in line with it.
-            syncTabStrip(newResolved);
-            if (currentKey != null) {
-                int newPosition = positionOfUserKey(currentKey);
-                if (newPosition < 0) {
-                    newPosition = 0;
-                }
-                // Against the pager's index now, not the one read at the top: syncTabStrip moves
-                // the pager itself when it removes the tab the pager was on, because TabLayout
-                // answers that by selecting a neighbour. Comparing with the stale index would skip
-                // the re-seat whenever the tab happens to come back to the index it started at,
-                // leaving the pager on whatever the neighbour was.
-                if (newPosition != binding.includedAppBar.viewPagerMainActivity.getCurrentItem()) {
-                    binding.includedAppBar.viewPagerMainActivity.setCurrentItem(newPosition, false);
-                }
-            }
-            // The tab a resume asked for may only now have arrived from the dynamic lists. After
-            // the re-seat so a pending resume wins over it.
-            applyResumeTab();
-            // A tab landing in front of the current one, or the current one going, moves the strip
-            // onto a different tab -- and TabLayout worked that move out from tab views this
-            // refresh had only just created or shifted, so it scrolled to stale bounds. Set the
-            // scroll again once they are real. A tab appended past the end moves neither, and the
-            // strip is left exactly where the user had it.
-            if (tabLayoutMediator != null
-                    && (binding.includedAppBar.viewPagerMainActivity.getCurrentItem() != currentItem
-                    || !selectedTabKey().equals(selectedTabKeyBefore))) {
-                anchorTabStripToSelectedTab();
-            }
-        }
-
-        /** The key of the tab the strip has selected, or "" when there is no strip or no selection. */
-        private String selectedTabKey() {
-            if (tabLayoutMediator == null) {
-                return "";
-            }
-            TabLayout tabLayout = binding.includedAppBar.tabLayoutMainActivity;
-            return tabKeyOf(tabLayout.getTabAt(tabLayout.getSelectedTabPosition()));
-        }
-
-        /**
-         * Bring the tab strip in line with {@code resolved}, adding and removing only the tabs that
-         * actually changed.
-         *
-         * <p>This is the work {@link TabLayoutMediator} would do for us, and the reason it is
-         * attached with {@code autoRefresh} off. Its version calls {@code removeAllTabs()} and adds
-         * every tab back, and TabLayout hands those tabs their views out of a pool twelve deep: on
-         * a strip of more than twelve tabs the view that comes back for position 0 is one that was
-         * laid out far along the strip, and it still carries those bounds. The {@code selectTab()}
-         * closing the rebuild measures the scroll against them and leaves the strip scrolled into
-         * the last tabs. The layout pass that follows corrects the tab views and the indicator, but
-         * not the scroll, so it stays there -- which is what a cold start after subscribing to a
-         * subreddit looked like, since a new subscription lands at the end of the list and changes
-         * it. Touching only the tab that changed leaves every other tab view, and the scroll, alone.
-         */
-        private void syncTabStrip(List<ResolvedTab> resolved) {
-            if (tabLayoutMediator == null) {
-                // Tab names are turned off, so there is no strip to keep up to date.
-                return;
-            }
-            TabLayout tabLayout = binding.includedAppBar.tabLayoutMainActivity;
-            // The strip itself is the "before" list: each tab carries the key it was configured
-            // with, so the diff can never drift away from what is actually on screen.
-            List<String> oldKeys = new ArrayList<>();
-            for (int i = 0; i < tabLayout.getTabCount(); i++) {
-                oldKeys.add(tabKeyOf(tabLayout.getTabAt(i)));
-            }
-            List<String> newKeys = new ArrayList<>();
-            for (ResolvedTab tab : resolved) {
-                newKeys.add(MainPageTabsUtils.userKey(tab.postType, tab.name));
-            }
-            boolean[] keepOld = new boolean[oldKeys.size()];
-            boolean[] keepNew = new boolean[newKeys.size()];
-            markCommonKeys(oldKeys, newKeys, keepOld, keepNew);
-            // Back to front, so the index of every tab still to be looked at stays valid.
-            for (int i = oldKeys.size() - 1; i >= 0; i--) {
-                if (!keepOld[i]) {
-                    tabLayout.removeTabAt(i);
-                }
-            }
-            // Front to back: everything before i already matches, so i is where the tab belongs.
-            for (int i = 0; i < newKeys.size(); i++) {
-                if (!keepNew[i]) {
-                    TabLayout.Tab tab = tabLayout.newTab();
-                    tab.setTag(newKeys.get(i));
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, resolved.get(i).title);
-                    tabLayout.addTab(tab, i, false);
-                }
-            }
-            // Removing the selected tab re-selects its neighbour, but if nothing at all survived
-            // there was no neighbour to fall back to and the strip is left with no selection.
-            if (tabLayout.getSelectedTabPosition() < 0 && tabLayout.getTabCount() > 0) {
-                tabLayout.selectTab(tabLayout.getTabAt(Math.min(
-                        binding.includedAppBar.viewPagerMainActivity.getCurrentItem(),
-                        tabLayout.getTabCount() - 1)));
-            }
-            // A tab that survived kept its view, but its label can still have changed underneath it
-            // -- a renamed multireddit, or a title edited in Customize Tabs.
-            for (int i = 0; i < newKeys.size(); i++) {
-                TabLayout.Tab tab = tabLayout.getTabAt(i);
-                if (tab != null && !TextUtils.equals(tab.getText(), resolved.get(i).title)) {
-                    Utils.setTitleWithCustomFontToTab(typeface, tab, resolved.get(i).title);
-                }
-            }
-        }
-
-        /** The user key a tab was configured with, or "" for a tab that somehow carries none. */
-        private String tabKeyOf(@Nullable TabLayout.Tab tab) {
-            Object tag = tab == null ? null : tab.getTag();
-            return tag instanceof String ? (String) tag : "";
-        }
-
-        /**
-         * Pair up the keys the two lists have in common, in order, so what is left is the run of
-         * removals and insertions that turns one list into the other: everything unmarked in
-         * {@code oldKeys} has to go, everything unmarked in {@code newKeys} has to be added, and
-         * every tab marked in both keeps the view it already has.
-         */
-        private void markCommonKeys(List<String> oldKeys, List<String> newKeys,
-                                    boolean[] keepOld, boolean[] keepNew) {
-            int oldCount = oldKeys.size();
-            int newCount = newKeys.size();
-            // Matching the shared head and tail off first keeps the table below the size of what
-            // actually moved. A subscription arriving or leaving changes one entry, so for the
-            // refreshes this runs on in practice there is no table left to fill at all; only a
-            // genuine reorder gets that far, and then it is over the reordered stretch alone.
-            int head = 0;
-            while (head < oldCount && head < newCount && oldKeys.get(head).equals(newKeys.get(head))) {
-                keepOld[head] = true;
-                keepNew[head] = true;
-                head++;
-            }
-            int tail = 0;
-            while (oldCount - 1 - tail >= head && newCount - 1 - tail >= head
-                    && oldKeys.get(oldCount - 1 - tail).equals(newKeys.get(newCount - 1 - tail))) {
-                keepOld[oldCount - 1 - tail] = true;
-                keepNew[newCount - 1 - tail] = true;
-                tail++;
-            }
-            int oldMiddle = oldCount - tail - head;
-            int newMiddle = newCount - tail - head;
-            if (oldMiddle <= 0 || newMiddle <= 0) {
-                // One side of the middle is empty: everything left is a pure removal or insertion.
-                return;
-            }
-            int[][] lengths = new int[oldMiddle + 1][newMiddle + 1];
-            for (int i = oldMiddle - 1; i >= 0; i--) {
-                for (int j = newMiddle - 1; j >= 0; j--) {
-                    lengths[i][j] = oldKeys.get(head + i).equals(newKeys.get(head + j))
-                            ? lengths[i + 1][j + 1] + 1
-                            : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
-                }
-            }
-            int i = 0;
-            int j = 0;
-            while (i < oldMiddle && j < newMiddle) {
-                if (oldKeys.get(head + i).equals(newKeys.get(head + j))) {
-                    keepOld[head + i] = true;
-                    keepNew[head + j] = true;
-                    i++;
-                    j++;
-                } else if (lengths[i + 1][j] >= lengths[i][j + 1]) {
-                    i++;
-                } else {
-                    j++;
-                }
-            }
-        }
-
-        private boolean sameResolvedTabs(List<ResolvedTab> a, List<ResolvedTab> b) {
-            if (a.size() != b.size()) {
-                return false;
-            }
-            for (int i = 0; i < a.size(); i++) {
-                ResolvedTab x = a.get(i);
-                ResolvedTab y = b.get(i);
-                if (x.postType != y.postType
-                        || !java.util.Objects.equals(x.name, y.name)
-                        || !java.util.Objects.equals(x.title, y.title)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private List<ResolvedTab> buildResolvedTabs() {
-            java.util.Map<Integer, List<MainPageTabInput>> live = new java.util.HashMap<>();
-            java.util.Set<Integer> enabled = new java.util.HashSet<>();
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_MULTIREDDITS,
-                    mShowFavoriteMultiReddits, favoriteMultiRedditsLoaded,
-                    MainPageTabsUtils.fromMultiReddits(favoriteMultiReddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_MULTIREDDITS));
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_MULTIREDDITS,
-                    mShowMultiReddits, multiRedditsLoaded,
-                    MainPageTabsUtils.fromMultiReddits(multiReddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_MULTIREDDITS));
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_SUBSCRIBED_SUBREDDITS,
-                    mShowFavoriteSubscribedSubreddits, favoriteSubscribedSubredditsLoaded,
-                    MainPageTabsUtils.fromSubreddits(favoriteSubscribedSubreddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_SUBSCRIBED_SUBREDDITS));
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_SUBSCRIBED_SUBREDDITS,
-                    mShowSubscribedSubreddits, subscribedSubredditsLoaded,
-                    MainPageTabsUtils.fromSubreddits(subscribedSubreddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_SUBSCRIBED_SUBREDDITS));
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_USERS_MULTIREDDITS,
-                    mShowFavoriteUsersMultiReddits, favoriteUsersMultiRedditsLoaded,
-                    MainPageTabsUtils.fromMultiReddits(favoriteUsersMultiReddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_FAVORITE_USERS_MULTIREDDITS));
-            collectSource(live, enabled, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_USERS_MULTIREDDITS,
-                    mShowUsersMultiReddits, usersMultiRedditsLoaded,
-                    MainPageTabsUtils.fromMultiReddits(usersMultiReddits, SharedPreferencesUtils.MAIN_PAGE_TAB_SOURCE_GROUP_USERS_MULTIREDDITS));
-
-            List<ResolvedTab> out = new ArrayList<>();
-            for (MainPageTabInput t : MainPageTabsUtils.merge(tabInputs, live, enabled)) {
-                out.add(new ResolvedTab(t.postType, t.name, MainPageTabsUtils.getEffectiveTabLabel(MainActivity.this, t)));
-            }
-            return out;
-        }
-
-        // A source contributes items only while its toggle is on; a source that is on but hasn't
-        // loaded yet is left out of the live map so merge() keeps (rather than prunes) its saved items.
-        private void collectSource(java.util.Map<Integer, List<MainPageTabInput>> live, java.util.Set<Integer> enabled,
-                                   int source, boolean show, boolean loaded, List<MainPageTabInput> items) {
-            if (show) {
-                enabled.add(source);
-                if (loaded) {
-                    live.put(source, items);
-                }
-            }
         }
 
         @NonNull
         @Override
         public Fragment createFragment(int position) {
-            List<ResolvedTab> resolved = resolvedTabs();
-            if (position < 0 || position >= resolved.size()) {
-                // Fallback if position is out of bounds, though getItemCount should prevent this.
-                return generatePostFragment(SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_POPULAR, "");
-            }
-            ResolvedTab tab = resolved.get(position);
-            return generatePostFragment(tab.postType, tab.name);
-        }
-
-        String getPageTitle(int position) {
-            List<ResolvedTab> resolved = resolvedTabs();
-            if (position < 0 || position >= resolved.size()) {
-                return "";
-            }
-            return resolved.get(position).title;
-        }
-
-        private static class ResolvedTab {
-            final int postType;
-            final String name;
-            final String title;
-
-            ResolvedTab(int postType, String name, String title) {
-                this.postType = postType;
-                this.name = name;
-                this.title = title;
-            }
-        }
-
-        public void setFavoriteMultiReddits(List<MultiReddit> favoriteMultiReddits) {
-            this.favoriteMultiReddits = favoriteMultiReddits;
-            favoriteMultiRedditsLoaded = true;
-            refreshTabs();
-        }
-
-        public void setMultiReddits(List<MultiReddit> multiReddits) {
-            this.multiReddits = multiReddits;
-            multiRedditsLoaded = true;
-            refreshTabs();
-        }
-
-        public void setFavoriteUsersMultiReddits(List<MultiReddit> favoriteUsersMultiReddits) {
-            this.favoriteUsersMultiReddits = favoriteUsersMultiReddits;
-            favoriteUsersMultiRedditsLoaded = true;
-            refreshTabs();
-        }
-
-        public void setUsersMultiReddits(List<MultiReddit> usersMultiReddits) {
-            this.usersMultiReddits = usersMultiReddits;
-            usersMultiRedditsLoaded = true;
-            refreshTabs();
-        }
-
-        public void setFavoriteSubscribedSubreddits(List<SubscribedSubredditData> favoriteSubscribedSubreddits) {
-            this.favoriteSubscribedSubreddits = favoriteSubscribedSubreddits;
-            favoriteSubscribedSubredditsLoaded = true;
-            refreshTabs();
-        }
-
-        public void setSubscribedSubreddits(List<SubscribedSubredditData> subscribedSubreddits) {
-            this.subscribedSubreddits = subscribedSubreddits;
-            subscribedSubredditsLoaded = true;
-            refreshTabs();
-        }
-
-        private Fragment generatePostFragment(int postType, String name) {
-            Fragment fragment = buildPostFragment(postType, name);
-            // The tab being built is the one the user left, so hand it the feed record. applyTo is
-            // one-shot: the pager builds the neighbouring page as well, and a rebuilt adapter would
-            // otherwise replay the restore onto a feed the user never left.
-            if (resumeTabKey != null
-                    && resumeTabKey.equals(MainPageTabsUtils.userKey(postType, name))
-                    && fragment.getArguments() != null) {
-                resumeFeed.applyTo(fragment.getArguments());
-            }
-            return fragment;
-        }
-
-        private Fragment buildPostFragment(int postType, String name) {
-            if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_HOME) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
+            MainFeed feed = MainFeed.values()[position];
+            PostFragment fragment = new PostFragment();
+            Bundle bundle = new Bundle();
+            String subredditName = feed.getSubredditName();
+            if (subredditName == null) {
                 bundle.putInt(PostFragment.EXTRA_POST_TYPE, accountName.equals(Account.ANONYMOUS_ACCOUNT) ? PostType.ANONYMOUS_FRONT_PAGE : PostType.FRONT_PAGE);
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_ALL) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
-                bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostType.SUBREDDIT);
-                bundle.putString(PostFragment.EXTRA_NAME, "all");
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SUBREDDIT) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
-                bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostType.SUBREDDIT);
-                bundle.putString(PostFragment.EXTRA_NAME, name);
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_MULTIREDDIT) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
-                bundle.putString(PostFragment.EXTRA_NAME, name);
-                boolean isAnonymousLocalMulti = accountName.equals(Account.ANONYMOUS_ACCOUNT)
-                        && name != null && name.startsWith("/user/-/m/");
-                bundle.putInt(PostFragment.EXTRA_POST_TYPE,
-                        isAnonymousLocalMulti ? PostType.ANONYMOUS_MULTIREDDIT : PostType.MULTIREDDIT);
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_USER) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
-                bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostType.USER);
-                bundle.putString(PostFragment.EXTRA_USER_NAME, name);
-                bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_SUBMITTED);
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_UPVOTED
-                    || postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_DOWNVOTED
-                    || postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_HIDDEN
-                    || postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SAVED) {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
-                bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostType.USER);
-                bundle.putString(PostFragment.EXTRA_USER_NAME, accountName);
-                bundle.putBoolean(PostFragment.EXTRA_DISABLE_READ_POSTS, true);
-
-                if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_UPVOTED) {
-                    bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_UPVOTED);
-                } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_DOWNVOTED) {
-                    bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_DOWNVOTED);
-                } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_HIDDEN) {
-                    bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_HIDDEN);
-                } else {
-                    bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_SAVED);
-                }
-
-                fragment.setArguments(bundle);
-                return fragment;
-            } else if (postType == SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SAVED_COMMENTS
-                    && !accountName.equals(Account.ANONYMOUS_ACCOUNT)) {
-                CommentsListingFragment fragment = new CommentsListingFragment();
-                Bundle bundle = new Bundle();
-                bundle.putString(CommentsListingFragment.EXTRA_USERNAME, accountName);
-                bundle.putBoolean(CommentsListingFragment.EXTRA_ARE_SAVED_COMMENTS, true);
-                fragment.setArguments(bundle);
-                return fragment;
             } else {
-                PostFragment fragment = new PostFragment();
-                Bundle bundle = new Bundle();
                 bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostType.SUBREDDIT);
-                bundle.putString(PostFragment.EXTRA_NAME, "popular");
-                fragment.setArguments(bundle);
-                return fragment;
+                bundle.putString(PostFragment.EXTRA_NAME, subredditName);
             }
+            // The feed being built is the one the user left, so hand it the feed record. applyTo is
+            // one-shot, so a rebuilt adapter does not replay the restore onto a feed the user never
+            // left.
+            if (feed.name().equals(resumeFeedName)) {
+                resumeFeed.applyTo(bundle);
+            }
+            fragment.setArguments(bundle);
+            return fragment;
         }
 
         @Override
         public int getItemCount() {
-            return resolvedTabs().size();
+            return MainFeed.values().length;
         }
 
-        // Content-based stable ids: a fragment's identity is its tab (type + name), NOT its index.
-        // The dynamic tabs load async and reshuffle the list as each source arrives; with position-
-        // based ids ViewPager2 would lose track of the current page and drift off the first tab.
-        // Keying on content lets it keep the current page (e.g. Home stays first, so it stays put).
-        // Derived from the key, never counted out: the ids outlive this adapter in the saved state
-        // a recreated activity restores its fragments from. See MainPageTabsUtils#stableTabId.
-        private long idForKey(String key) {
-            return MainPageTabsUtils.stableTabId(key);
-        }
-
-        @Override
-        public long getItemId(int position) {
-            List<ResolvedTab> resolved = resolvedTabs();
-            if (position < 0 || position >= resolved.size()) {
-                return RecyclerView.NO_ID;
-            }
-            ResolvedTab tab = resolved.get(position);
-            return idForKey(MainPageTabsUtils.userKey(tab.postType, tab.name));
-        }
-
-        /** The user key of the tab at {@code position}, or null if there is no such tab. */
-        @Nullable
-        String userKeyAtPosition(int position) {
-            List<ResolvedTab> resolved = resolvedTabs();
-            if (position < 0 || position >= resolved.size()) {
-                return null;
-            }
-            ResolvedTab tab = resolved.get(position);
-            return MainPageTabsUtils.userKey(tab.postType, tab.name);
-        }
-
-        /** Position of the tab with this user key, or -1 while it is not in the list. */
-        int positionOfUserKey(String userKey) {
-            List<ResolvedTab> resolved = resolvedTabs();
-            for (int i = 0; i < resolved.size(); i++) {
-                ResolvedTab tab = resolved.get(i);
-                if (userKey.equals(MainPageTabsUtils.userKey(tab.postType, tab.name))) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-
-        @Override
-        public boolean containsItem(long itemId) {
-            for (ResolvedTab tab : resolvedTabs()) {
-                if (idForKey(MainPageTabsUtils.userKey(tab.postType, tab.name)) == itemId) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // Fragments are stored in the FragmentManager under "f" + getItemId(position). Our item ids
-        // are content-based (not the position), so lookups must go through getItemId — never "f" +
-        // position, which is only correct while the id/position mapping is the identity.
+        // FragmentStateAdapter stores fragments in the FragmentManager under "f" + item id, and the
+        // item id of a fixed list is the position.
         @Nullable
         private Fragment rawFragmentAtPosition(int position) {
-            if (fragmentManager == null || position < 0 || position >= getItemCount()) {
+            if (fragmentManager == null) {
                 return null;
             }
             return fragmentManager.findFragmentByTag("f" + getItemId(position));
@@ -2234,25 +1548,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 return (PostFragment) fragment;
             }
             return null;
-        }
-
-        @Nullable
-        private Fragment getCurrentRawFragment() {
-            return rawFragmentAtPosition(binding.includedAppBar.viewPagerMainActivity.getCurrentItem());
-        }
-
-        @Nullable
-        private PostFragment getFragmentAtPosition(int position) {
-            Fragment fragment = rawFragmentAtPosition(position);
-            if (fragment instanceof PostFragment) {
-                return (PostFragment) fragment;
-            }
-            return null;
-        }
-
-        @Nullable
-        private Fragment getRawFragmentAtPosition(int position) {
-            return rawFragmentAtPosition(position);
         }
 
         @PostType
@@ -2276,11 +1571,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             PostFragment currentFragment = getCurrentFragment();
             if (currentFragment != null) {
                 currentFragment.refresh();
-                return;
-            }
-            Fragment rawFragment = getCurrentRawFragment();
-            if (rawFragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) rawFragment).refresh();
             }
         }
 
@@ -2304,11 +1594,6 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             PostFragment currentFragment = getCurrentFragment();
             if (currentFragment != null) {
                 currentFragment.goBackToTop();
-                return;
-            }
-            Fragment rawFragment = getCurrentRawFragment();
-            if (rawFragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) rawFragment).goBackToTop();
             }
         }
 

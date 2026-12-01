@@ -1,7 +1,6 @@
 package ml.docilealligator.infinityforreddit.customviews
 
 import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
@@ -10,13 +9,13 @@ import com.google.android.material.chip.ChipGroup
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
 
 /**
- * Applies the user's custom theme to chips, which Material only styles from theme attributes the
+ * Applies the theme's colours to chips, which Material only styles from theme attributes the
  * app does not drive.
  *
  * Shared by the Customize Post Filter screen and its add-rule sheet so the chips in both are
  * measurably identical rather than merely similar.
  */
-class FilterChipStyler(customThemeWrapper: CustomThemeWrapper, private val typeface: Typeface?) {
+class FilterChipStyler(customThemeWrapper: CustomThemeWrapper) {
 
     private val primaryTextColor = customThemeWrapper.primaryTextColor
     private val primaryIconColor = customThemeWrapper.primaryIconColor
@@ -68,7 +67,6 @@ class FilterChipStyler(customThemeWrapper: CustomThemeWrapper, private val typef
         chip.chipStrokeWidth = chip.resources.displayMetrics.density
         chip.closeIconTint = ColorStateList.valueOf(primaryIconColor)
         chip.chipIconTint = ColorStateList.valueOf(primaryIconColor)
-        typeface?.let { chip.typeface = it }
     }
 
     fun styleAll(chipGroup: ChipGroup) {

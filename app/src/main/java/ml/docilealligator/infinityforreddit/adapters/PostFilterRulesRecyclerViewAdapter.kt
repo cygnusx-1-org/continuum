@@ -92,7 +92,7 @@ class PostFilterRulesRecyclerViewAdapter(
     private val primaryIconColor = customThemeWrapper.primaryIconColor
     private val filledCardViewBackgroundColor = customThemeWrapper.filledCardViewBackgroundColor
     private val accentColor = customThemeWrapper.colorAccent
-    private val chipStyler = FilterChipStyler(customThemeWrapper, activity.typeface)
+    private val chipStyler = FilterChipStyler(customThemeWrapper)
 
     /** Sections above the rule list. Their count never changes for the life of the adapter. */
     private val headerSections: List<Int> = listOf(VIEW_TYPE_NAME, VIEW_TYPE_RULES_HEADER)
@@ -380,20 +380,17 @@ class PostFilterRulesRecyclerViewAdapter(
         textInputLayout.boxStrokeColor = primaryTextColor
         textInputLayout.defaultHintTextColor = ColorStateList.valueOf(primaryTextColor)
         editText.setTextColor(primaryTextColor)
-        activity.typeface?.let { editText.typeface = it }
     }
 
     private fun applyLabelTheme(vararg views: TextView) {
         for (view in views) {
             view.setTextColor(primaryTextColor)
-            activity.typeface?.let { view.typeface = it }
         }
     }
 
     private fun applySummaryTheme(vararg views: TextView) {
         for (view in views) {
             view.setTextColor(secondaryTextColor)
-            activity.typeface?.let { view.typeface = it }
         }
     }
 
@@ -546,7 +543,6 @@ class PostFilterRulesRecyclerViewAdapter(
             applyLabelTheme(binding.titleTextViewItemPostFilterRulesHeader)
             applySummaryTheme(binding.summaryTextViewItemPostFilterRulesHeader)
             binding.clearTextViewItemPostFilterRulesHeader.setTextColor(accentColor)
-            activity.typeface?.let { binding.clearTextViewItemPostFilterRulesHeader.typeface = it }
             chipStyler.styleAll(binding.polarityChipGroupItemPostFilterRulesHeader)
 
             binding.excludeChipItemPostFilterRulesHeader.setOnCheckedChangeListener { _, isChecked ->

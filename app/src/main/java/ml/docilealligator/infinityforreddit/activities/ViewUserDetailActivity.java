@@ -743,13 +743,6 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
         binding.saveUserImageViewViewUserDetailActivity.setColorFilter(
                 mCustomThemeWrapper.getPrimaryIconColor(), android.graphics.PorterDuff.Mode.SRC_IN);
         applyTabLayoutTheme(binding.tabLayoutViewUserDetailActivity);
-        if (typeface != null) {
-            binding.userNameTextViewViewUserDetailActivity.setTypeface(typeface);
-            binding.karmaTextViewViewUserDetailActivity.setTypeface(typeface);
-            binding.cakedayTextViewViewUserDetailActivity.setTypeface(typeface);
-            binding.subscribeUserChipViewUserDetailActivity.setTypeface(typeface);
-            binding.descriptionTextViewViewUserDetailActivity.setTypeface(typeface);
-        }
     }
 
     @OptIn(markerClass = ExperimentalBadgeUtils.class)

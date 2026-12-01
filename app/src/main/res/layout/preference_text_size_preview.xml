@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/text_size_preview_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/text_size_preview_label"
+        android:textSize="?attr/font_default" />
+
+    <TextView
+        android:id="@+id/text_size_preview_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/text_size_preview_title"
+        android:textSize="?attr/title_font_18" />
+
+    <TextView
+        android:id="@+id/text_size_preview_post"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/text_size_preview_post"
+        android:textSize="?attr/content_font_default" />
+
+    <TextView
+        android:id="@+id/text_size_preview_author"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/text_size_preview_author"
+        android:textSize="?attr/font_default" />
+
+    <TextView
+        android:id="@+id/text_size_preview_comment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/text_size_preview_comment"
+        android:textSize="?attr/content_font_default" />
+
+</LinearLayout>

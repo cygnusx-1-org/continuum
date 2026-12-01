@@ -92,7 +92,7 @@ class AddPostFilterRuleBottomSheetFragment : LandscapeExpandedRoundedBottomSheet
         binding = FragmentAddPostFilterRuleBottomSheetBinding.inflate(inflater, container, false)
         val activity = requireActivity() as BaseActivity
         val customThemeWrapper = activity.customThemeWrapper
-        val chipStyler = FilterChipStyler(customThemeWrapper, activity.typeface)
+        val chipStyler = FilterChipStyler(customThemeWrapper)
 
         val arguments = requireArguments()
         editedRule = BundleCompat.getParcelable(arguments, EXTRA_RULE, FilterRule::class.java)
@@ -226,7 +226,6 @@ class AddPostFilterRuleBottomSheetFragment : LandscapeExpandedRoundedBottomSheet
         }
 
         onSelectionChanged()
-        activity.typeface?.let { Utils.setFontToAllTextViews(binding.root, it) }
         return binding.root
     }
 

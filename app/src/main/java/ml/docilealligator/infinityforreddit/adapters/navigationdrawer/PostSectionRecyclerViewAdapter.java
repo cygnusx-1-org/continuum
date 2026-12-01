@@ -20,9 +20,8 @@ public class PostSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recycle
     private static final int POST_SECTION_ITEMS = 5;
 
     private final BaseActivity baseActivity;
-    private final int primaryTextColor;
+    private final CustomThemeWrapper customThemeWrapper;
     private final int secondaryTextColor;
-    private final int primaryIconColor;
     private boolean collapsePostSection;
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
 
@@ -30,9 +29,8 @@ public class PostSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recycle
                                           SharedPreferences navigationDrawerSharedPreferences,
                                           NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener) {
         this.baseActivity = baseActivity;
-        primaryTextColor = customThemeWrapper.getPrimaryTextColor();
+        this.customThemeWrapper = customThemeWrapper;
         secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
-        primaryIconColor = customThemeWrapper.getPrimaryIconColor();
         collapsePostSection = navigationDrawerSharedPreferences.getBoolean(SharedPreferencesUtils.COLLAPSE_POST_SECTION, false);
         this.itemClickListener = itemClickListener;
     }
@@ -55,7 +53,7 @@ public class PostSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recycle
                     .inflate(LayoutInflater.from(parent.getContext()), parent, false));
         } else {
             return new MenuItemViewHolder(ItemNavDrawerMenuItemBinding
-                    .inflate(LayoutInflater.from(parent.getContext()), parent, false));
+                    .inflate(LayoutInflater.from(parent.getContext()), parent, false), customThemeWrapper);
         }
     }
 
@@ -124,25 +122,8 @@ public class PostSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recycle
         MenuGroupTitleViewHolder(@NonNull ItemNavDrawerMenuGroupTitleBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.titleTextViewItemNavDrawerMenuGroupTitle.setTypeface(baseActivity.typeface);
-            }
             binding.titleTextViewItemNavDrawerMenuGroupTitle.setTextColor(secondaryTextColor);
             binding.collapseIndicatorImageViewItemNavDrawerMenuGroupTitle.setColorFilter(secondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        }
-    }
-
-    class MenuItemViewHolder extends RecyclerView.ViewHolder {
-        ItemNavDrawerMenuItemBinding binding;
-
-        MenuItemViewHolder(@NonNull ItemNavDrawerMenuItemBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.textViewItemNavDrawerMenuItem.setTypeface(baseActivity.typeface);
-            }
-            binding.textViewItemNavDrawerMenuItem.setTextColor(primaryTextColor);
-            binding.imageViewItemNavDrawerMenuItem.setColorFilter(primaryIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
     }
 }

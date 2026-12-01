@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="save_front_page_scrolled_position"
         app:title="@string/settings_save_front_page_scrolled_position_title"
         app:summary="@string/settings_save_front_page_scrolled_position_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="resume_where_i_left_off"
         app:title="@string/settings_resume_where_i_left_off_title"
         app:summary="@string/settings_resume_where_i_left_off_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:entries="@array/link_handler"
         app:entryValues="@array/link_handler_values"
@@ -22,13 +22,13 @@
         app:title="@string/settings_link_handler_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue=""
         app:key="ephemeral_custom_tab_package"
         app:title="@string/settings_ephemeral_custom_tab_browser_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue=""
         app:key="specific_browser_package"
         app:title="@string/settings_specific_browser_title"
@@ -47,12 +47,12 @@
     <!-- Defaults to www.reddit.com, what links go out on until another domain is typed in.
          MiscellaneousPreferenceFragment sets the summary, which shows the same for an empty
          value. -->
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference
         app:defaultValue="www.reddit.com"
         app:key="shared_link_custom_domain"
         app:title="@string/settings_shared_link_custom_domain_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         app:entries="@array/main_page_back_button_action"
         app:entryValues="@array/main_page_back_button_action_values"
@@ -61,17 +61,17 @@
         app:title="@string/settings_main_page_back_button_action"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="enable_search_history"
         app:title="@string/settings_enable_search_history_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="disable_profile_avatar_animation"
         app:title="@string/settings_disable_profile_avatar_animation_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="auto"
         app:entries="@array/settings_language"
         app:entryValues="@array/settings_language_values"
@@ -80,13 +80,13 @@
         app:title="@string/settings_language_title"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="decode_nato_binary"
         app:title="@string/settings_decode_nato_binary_title"
         app:summary="@string/settings_decode_nato_binary_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="collapse_automod_and_stickied_comments"
         app:title="@string/settings_collapse_automod_and_stickied_title"

@@ -11,12 +11,8 @@ import androidx.annotation.Nullable;
 import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
-import ml.docilealligator.infinityforreddit.activities.ViewImgurMediaActivity;
-import ml.docilealligator.infinityforreddit.activities.ViewRedditGalleryActivity;
-import ml.docilealligator.infinityforreddit.activities.ViewVideoActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentSetAsWallpaperBottomSheetBinding;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class SetAsWallpaperBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -60,20 +56,6 @@ public class SetAsWallpaperBottomSheetFragment extends LandscapeExpandedRoundedB
             }
             dismiss();
         });
-
-        if (mActivity instanceof ViewVideoActivity) {
-            if (((ViewVideoActivity) mActivity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewVideoActivity) mActivity).typeface);
-            }
-        } else if (mActivity instanceof ViewImgurMediaActivity) {
-            if (((ViewImgurMediaActivity) mActivity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewImgurMediaActivity) mActivity).typeface);
-            }
-        } else if (mActivity instanceof ViewRedditGalleryActivity) {
-            if (((ViewRedditGalleryActivity) mActivity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewRedditGalleryActivity) mActivity).typeface);
-            }
-        }
 
         return binding.getRoot();
     }

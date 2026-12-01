@@ -31,6 +31,8 @@ object NavigationViewLayout : Screen<NavigationViewLayout>() {
 
     val trending = KTextView { withText("Trending") }
 
+    val popular = KTextView { withText("Popular") }
+
     val darkThemeIcon = KImageView { withDrawable(R.drawable.ic_dark_theme_24dp) }
 
     val darkTheme = KTextView { withText("Dark Theme") }

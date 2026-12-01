@@ -33,13 +33,6 @@ import com.google.android.material.loadingindicator.LoadingIndicator
 import kotlin.math.roundToInt
 import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle
-import ml.docilealligator.infinityforreddit.font.FontFamily
-import ml.docilealligator.infinityforreddit.font.FontStyle
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle
-import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.utils.RecoveredFlair
 import org.junit.Before
 import org.junit.Test
@@ -100,8 +93,8 @@ class RoborazziLayoutTest(private val case: Case) {
         @param:StyleRes val titleFontStyle: Int,
         @param:StyleRes val contentFontStyle: Int,
     ) {
-        NORMAL(FontStyle.Normal.resId, TitleFontStyle.Normal.resId, ContentFontStyle.Normal.resId),
-        XLARGE(FontStyle.XLarge.resId, TitleFontStyle.XLarge.resId, ContentFontStyle.XLarge.resId),
+        NORMAL(R.style.FontStyle_Normal, R.style.TitleFontStyle_Normal, R.style.ContentFontStyle_Normal),
+        XLARGE(R.style.FontStyle_XLarge, R.style.TitleFontStyle_XLarge, R.style.ContentFontStyle_XLarge),
     }
 
     /** One parameterised capture. [goldenName] is both the test name and the PNG filename. */
@@ -420,11 +413,11 @@ class RoborazziLayoutTest(private val case: Case) {
         private val LANDSCAPE_LONG_EDGE_DP = mapOf(360 to 800, 411 to 891, 600 to 960)
 
         private val LIGHT_DARK = listOf(
-            "light" to CustomThemeSharedPreferencesUtils.LIGHT,
-            "dark" to CustomThemeSharedPreferencesUtils.DARK,
+            "light" to CustomThemeWrapper.LIGHT,
+            "dark" to CustomThemeWrapper.DARK,
         )
-        private val LIGHT_ONLY = listOf("light" to CustomThemeSharedPreferencesUtils.LIGHT)
-        private val AMOLED_ONLY = listOf("amoled" to CustomThemeSharedPreferencesUtils.AMOLED)
+        private val LIGHT_ONLY = listOf("light" to CustomThemeWrapper.LIGHT)
+        private val AMOLED_ONLY = listOf("amoled" to CustomThemeWrapper.AMOLED)
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
@@ -493,19 +486,15 @@ class RoborazziLayoutTest(private val case: Case) {
          */
         @StyleRes
         private fun themeOverlay(themeType: Int): Int = when (themeType) {
-            CustomThemeSharedPreferencesUtils.AMOLED -> R.style.Theme_Normal_AmoledDark
-            CustomThemeSharedPreferencesUtils.DARK -> R.style.Theme_Normal_NormalDark
+            CustomThemeWrapper.AMOLED -> R.style.Theme_Normal_AmoledDark
+            CustomThemeWrapper.DARK -> R.style.Theme_Normal_NormalDark
             else -> R.style.Theme_Normal
         }
     }
 
     /** Real default colours for a theme type, plus a generated sample image for empty image slots. */
     private class Palette(themeType: Int, app: Application, private val res: android.content.res.Resources) {
-        private val wrapper = CustomThemeWrapper(
-            app.getSharedPreferences("light_theme_test", 0),
-            app.getSharedPreferences("dark_theme_test", 0),
-            app.getSharedPreferences("amoled_theme_test", 0),
-        ).apply { setThemeType(themeType) }
+        private val wrapper = CustomThemeWrapper().apply { setThemeType(themeType) }
 
         val pageBackground: Int = wrapper.backgroundColor
         val cardBackground: Int = wrapper.cardViewBackgroundColor
@@ -611,9 +600,6 @@ class RoborazziLayoutTest(private val case: Case) {
         activity.theme.applyStyle(case.fontScale.fontStyle, true)
         activity.theme.applyStyle(case.fontScale.titleFontStyle, true)
         activity.theme.applyStyle(case.fontScale.contentFontStyle, true)
-        activity.theme.applyStyle(FontFamily.Default.resId, true)
-        activity.theme.applyStyle(TitleFontFamily.Default.resId, true)
-        activity.theme.applyStyle(ContentFontFamily.Default.resId, true)
         controller.create()
 
         val palette = Palette(case.themeType, app, activity.resources)

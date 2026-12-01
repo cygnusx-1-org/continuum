@@ -67,14 +67,10 @@ object AccountSettings {
         ScopedFile(SharedPreferencesUtils.NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE),
         ScopedFile(SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE),
         ScopedFile(SharedPreferencesUtils.USER_TAGS_SHARED_PREFERENCES_FILE),
-        // Tabs name subreddits and multireddits the destination account may not have, and a tab
-        // pointing at something it cannot load is worse than the tabs it already had. A reset does
-        // clear them: there the account is going back to defaults, which always load.
-        ScopedFile(SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE, copied = false),
     )
 
     /**
-     * Gives [destinationAccountName] the settings [sourceAccountName] has, main page tabs aside.
+     * Gives [destinationAccountName] the settings [sourceAccountName] has.
      *
      * A mirror, not a merge: a per-account key the destination has and the source does not is
      * removed, so the two accounts end up agreeing rather than the destination keeping a setting
@@ -147,8 +143,8 @@ object AccountSettings {
     }
 
     /**
-     * Removes every setting [accountName] owns, main page tabs included, which leaves it reading the
-     * code defaults — the state an account added after the migration starts in.
+     * Removes every setting [accountName] owns, which leaves it reading the code
+     * defaults — the state an account added after the migration starts in.
      *
      * Blocking. Call it off the main thread.
      */
@@ -175,9 +171,8 @@ object AccountSettings {
      * for each account the database holds, then what belongs to no account -- the default file as a
      * whole, global keys and API keys included, and the proxy.
      *
-     * Left alone on purpose: the custom themes, which have a delete of their own; the security
-     * settings, which are changed on a screen that asks for the device lock; and the caches and where
-     * each feed was scrolled to, which are state rather than settings.
+     * Left alone on purpose: the security settings, which are changed on a screen that asks for the
+     * device lock; and the caches and where each feed was scrolled to, which are state rather than settings.
      *
      * Blocking. Call it off the main thread.
      */

@@ -62,10 +62,9 @@
 #-keep class com.google.gson.stream.** { *; }
 
 # Application classes that will be serialized/deserialized over Gson
--keep class ml.docilealligator.infinityforreddit.customtheme.CustomTheme { <fields>; }
 -keep class ml.docilealligator.infinityforreddit.multireddit.MultiRedditJSONModel { <fields>; }
 
-# Kept for the same reason as the two above: Gson serializes these by field name into storage that
+# Kept for the same reason as the one above: Gson serializes these by field name into storage that
 # outlives an app update -- the resume feed cache (FeedCache's parsed shape) and the launch extras
 # recorded in the resume snapshot for the gallery, filtered-posts and search screens. Obfuscated,
 # the names change whenever the build does, so a cache written by the previous version would not

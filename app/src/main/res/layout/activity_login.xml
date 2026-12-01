@@ -36,8 +36,7 @@
             android:padding="16dp"
             android:drawablePadding="32dp"
             android:text="@string/login_activity_2fa_prompt"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -62,8 +61,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
                     android:text="@string/login_activity_internet_disconnected_error"
-                    android:textSize="?attr/font_18"
-                    android:fontFamily="?attr/font_family" />
+                    android:textSize="?attr/font_18" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/internet_disconnected_error_retry_button_login_activity"

@@ -31,8 +31,7 @@
             android:gravity="center"
             android:padding="48dp"
             android:visibility="gone"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <TextView
             android:id="@+id/remove_flair_text_view_flair_bottom_sheet_fragment"
@@ -45,7 +44,6 @@
             android:text="@string/remove_flair"
             android:textColor="?attr/colorAccent"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:visibility="gone"
             android:clickable="true"
             android:focusable="true"

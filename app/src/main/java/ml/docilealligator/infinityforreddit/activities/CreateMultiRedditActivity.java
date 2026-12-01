@@ -266,11 +266,5 @@ public class CreateMultiRedditActivity extends BaseActivity {
         binding.visibilityChipCreateMultiRedditActivity.setTextColor(primaryTextColor);
         binding.visibilityChipCreateMultiRedditActivity.setChipBackgroundColor(ColorStateList.valueOf(mCustomThemeWrapper.getFilledCardViewBackgroundColor()));
         binding.visibilityChipCreateMultiRedditActivity.setChipStrokeColor(ColorStateList.valueOf(mCustomThemeWrapper.getFilledCardViewBackgroundColor()));
-
-        if (typeface != null) {
-            Utils.setFontToAllTextViews(binding.coordinatorLayoutCreateMultiRedditActivity, typeface);
-            binding.selectSubredditChipCreateMultiRedditActivity.setTypeface(typeface);
-            binding.visibilityChipCreateMultiRedditActivity.setTypeface(typeface);
-        }
     }
 }

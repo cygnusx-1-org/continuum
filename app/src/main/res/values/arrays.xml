@@ -143,67 +143,14 @@
         <item>10</item>
     </string-array>
 
-    <string-array name="settings_font_size">
-        <item>@string/extra_small</item>
+    <string-array name="text_size_names">
+        <item>@string/text_size_smallest</item>
         <item>@string/small</item>
-        <item>@string/normal</item>
+        <item>@string/text_size_default</item>
         <item>@string/large</item>
-        <item>@string/extra_large</item>
+        <item>@string/text_size_larger</item>
+        <item>@string/text_size_largest</item>
     </string-array>
-
-    <string-array name="settings_font_size_values">
-        <item>XSmall</item>
-        <item>Small</item>
-        <item>Normal</item>
-        <item>Large</item>
-        <item>XLarge</item>
-    </string-array>
-
-    <string-array name="settings_title_font_size">
-        <item>@string/extra_small</item>
-        <item>@string/small</item>
-        <item>@string/normal</item>
-        <item>@string/large</item>
-        <item>@string/extra_large</item>
-    </string-array>
-
-    <string-array name="settings_title_font_size_values">
-        <item>XSmall</item>
-        <item>Small</item>
-        <item>Normal</item>
-        <item>Large</item>
-        <item>XLarge</item>
-    </string-array>
-
-    <string-array name="settings_content_font_size">
-        <item>@string/extra_small</item>
-        <item>@string/small</item>
-        <item>@string/normal</item>
-        <item>@string/large</item>
-        <item>@string/extra_large</item>
-        <item>@string/enormously_large</item>
-    </string-array>
-
-    <string-array name="settings_content_font_size_values">
-        <item>XSmall</item>
-        <item>Small</item>
-        <item>Normal</item>
-        <item>Large</item>
-        <item>XLarge</item>
-        <item>XXLarge</item>
-    </string-array>
-
-    <string-array name="settings_font_family">
-        <item>@string/default_in_array</item>
-        <item>@string/settings_custom_font_family_title</item>
-    </string-array>
-
-    <string-array name="settings_font_family_values">
-        <item>Default</item>
-        <item>Custom</item>
-    </string-array>
-
-
 
     <string-array name="settings_time_format">
         <!-- 2020/01/23 23:45 -->
@@ -679,13 +626,6 @@
         <item>0</item>
         <item>1</item>
     </string-array>
-
-    <string-array name="save_theme_options">
-        <item>@string/save_locally</item>
-        <item>@string/save_online</item>
-        <item>@string/save_locally_and_online</item>
-    </string-array>
-
 
     <!-- 0-15 are the combinations from before comment faces and keep their meaning; each one
          added since is 16 plus a mask of emote 1, GIF 2, image 4, comment face 8. See

@@ -3,7 +3,6 @@ package ml.docilealligator.infinityforreddit;
 import org.jspecify.annotations.Nullable;
 
 public class Constants {
-    public static final int DEFAULT_TAB_COUNT = 3;
     public static final long VIDEO_SEEK_BACK_INCREMENT_MS = 10000;
     public static final long VIDEO_SEEK_FORWARD_INCREMENT_MS = 10000;
     public static final long VIDEO_SHORT_DURATION_THRESHOLD_MS = 19000;

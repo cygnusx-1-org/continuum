@@ -12,13 +12,10 @@ import androidx.annotation.OptIn;
 import androidx.fragment.app.Fragment;
 import androidx.media3.common.util.UnstableApi;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.ViewImgurMediaActivity;
-import ml.docilealligator.infinityforreddit.activities.ViewRedditGalleryActivity;
 import ml.docilealligator.infinityforreddit.activities.ViewVideoActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentPlaybackSpeedBinding;
 import ml.docilealligator.infinityforreddit.fragments.ViewVideoFragmentBase;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class PlaybackSpeedBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -105,19 +102,6 @@ public class PlaybackSpeedBottomSheetFragment extends LandscapeExpandedRoundedBo
             dismiss();
         });
 
-        if (activity instanceof ViewVideoActivity) {
-            if (((ViewVideoActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewVideoActivity) activity).typeface);
-            }
-        } else if (activity instanceof ViewImgurMediaActivity) {
-            if (((ViewImgurMediaActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewImgurMediaActivity) activity).typeface);
-            }
-        } else if (activity instanceof ViewRedditGalleryActivity) {
-            if (((ViewRedditGalleryActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((ViewRedditGalleryActivity) activity).typeface);
-            }
-        }
         return binding.getRoot();
     }
 

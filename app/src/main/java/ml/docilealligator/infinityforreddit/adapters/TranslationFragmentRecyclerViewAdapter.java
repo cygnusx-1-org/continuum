@@ -59,11 +59,6 @@ public class TranslationFragmentRecyclerViewAdapter extends RecyclerView.Adapter
 
             this.binding = binding;
 
-            if (activity.typeface != null) {
-                binding.languageNameTextViewItemTranslationContributor.setTypeface(activity.typeface);
-                binding.contributorNamesTextViewItemTranslationContributor.setTypeface(activity.typeface);
-            }
-
             binding.languageNameTextViewItemTranslationContributor.setTextColor(primaryTextColor);
             binding.contributorNamesTextViewItemTranslationContributor.setTextColor(secondaryTextColor);
 

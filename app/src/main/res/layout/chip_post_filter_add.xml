@@ -6,6 +6,5 @@
     android:layout_height="wrap_content"
     android:checkable="false"
     android:textSize="?attr/font_default"
-    android:fontFamily="?attr/font_family"
     app:chipIcon="@drawable/ic_add_24dp"
     app:chipIconVisible="true" />

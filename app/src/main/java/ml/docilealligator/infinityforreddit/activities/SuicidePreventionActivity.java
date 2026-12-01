@@ -75,10 +75,5 @@ public class SuicidePreventionActivity extends BaseActivity {
         binding.doNotShowThisAgainTextView.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
         binding.continueButtonSuicidePreventionActivity.setBackgroundTintList(ColorStateList.valueOf(mCustomThemeWrapper.getColorPrimaryLightTheme()));
         binding.continueButtonSuicidePreventionActivity.setTextColor(mCustomThemeWrapper.getButtonTextColor());
-        if (typeface != null) {
-            binding.quoteTextViewSuicidePreventionActivity.setTypeface(typeface);
-            binding.doNotShowThisAgainTextView.setTypeface(typeface);
-            binding.continueButtonSuicidePreventionActivity.setTypeface(typeface);
-        }
     }
 }

@@ -22,7 +22,6 @@
         android:layout_weight="1"
         android:textColor="?attr/primaryTextColor"
         android:textSize="?attr/font_default"
-        android:fontFamily="?attr/font_family"
         android:layout_gravity="center_vertical" />
 
     <!-- Only the Recents section turns these on. The negative margins keep them from making

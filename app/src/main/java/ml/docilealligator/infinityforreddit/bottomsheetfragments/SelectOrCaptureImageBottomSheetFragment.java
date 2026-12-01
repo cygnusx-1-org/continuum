@@ -10,7 +10,6 @@ import androidx.annotation.Nullable;
 import ml.docilealligator.infinityforreddit.activities.PostGalleryActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentSelectOrCaptureImageBottomSheetBinding;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class SelectOrCaptureImageBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -35,10 +34,6 @@ public class SelectOrCaptureImageBottomSheetFragment extends LandscapeExpandedRo
             mActivity.captureImage();
             dismiss();
         });
-
-        if (mActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mActivity.typeface);
-        }
 
         return binding.getRoot();
     }

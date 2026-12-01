@@ -56,11 +56,6 @@ public class AcknowledgementRecyclerViewAdapter extends RecyclerView.Adapter<Ack
 
             binding.nameTextViewItemAcknowledgement.setTextColor(activity.customThemeWrapper.getPrimaryTextColor());
             binding.introductionTextViewItemAcknowledgement.setTextColor(activity.customThemeWrapper.getSecondaryTextColor());
-
-            if (activity.typeface != null) {
-                binding.nameTextViewItemAcknowledgement.setTypeface(activity.typeface);
-                binding.introductionTextViewItemAcknowledgement.setTypeface(activity.typeface);
-            }
         }
     }
 }

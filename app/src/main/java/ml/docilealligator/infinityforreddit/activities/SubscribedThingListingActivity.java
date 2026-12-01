@@ -1153,31 +1153,31 @@ public class SubscribedThingListingActivity extends BaseActivity
                     case EXTRA_THING_SELECTION_TYPE_ALL:
                         switch (position) {
                             case 0:
-                                return Utils.getTabTextWithCustomFont(typeface, getString(R.string.subreddits));
+                                return getString(R.string.subreddits);
                             case 1:
-                                return Utils.getTabTextWithCustomFont(typeface, getString(R.string.users));
+                                return getString(R.string.users);
                             case 2:
-                                return Utils.getTabTextWithCustomFont(typeface, getString(R.string.multi_reddits));
+                                return getString(R.string.multi_reddits);
                         }
                     // fall through
                     case EXTRA_THING_SELECTION_TYPE_SUBREDDIT:
-                        return Utils.getTabTextWithCustomFont(typeface, getString(R.string.subreddits));
+                        return getString(R.string.subreddits);
                     case EXTRA_THING_SELECTION_TYPE_USER:
-                        return Utils.getTabTextWithCustomFont(typeface, getString(R.string.users));
+                        return getString(R.string.users);
                     case EXTRA_THING_SELECTION_TYPE_MULTIREDDIT:
-                        return Utils.getTabTextWithCustomFont(typeface, getString(R.string.multi_reddits));
+                        return getString(R.string.multi_reddits);
                 }
             }
 
             switch (position) {
                 case 0:
-                    return Utils.getTabTextWithCustomFont(typeface, getString(R.string.subreddits));
+                    return getString(R.string.subreddits);
                 case 1:
-                    return Utils.getTabTextWithCustomFont(typeface, getString(R.string.users));
+                    return getString(R.string.users);
                 case 2:
-                    return Utils.getTabTextWithCustomFont(typeface, getString(R.string.multi_reddits));
+                    return getString(R.string.multi_reddits);
                 case 3:
-                    return Utils.getTabTextWithCustomFont(typeface, getString(R.string.users_multireddits));
+                    return getString(R.string.users_multireddits);
             }
 
             return null;

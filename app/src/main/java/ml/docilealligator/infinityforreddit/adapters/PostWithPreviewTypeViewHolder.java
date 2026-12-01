@@ -18,7 +18,6 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.loadingindicator.LoadingIndicator;
 import com.libRG.CustomTextView;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customviews.AspectRatioGifImageView;
 import ml.docilealligator.infinityforreddit.databinding.ItemPostWithPreviewBinding;
 import ml.docilealligator.infinityforreddit.post.Post;
@@ -52,18 +51,15 @@ class PostWithPreviewTypeViewHolder extends PostBaseViewHolder {
     boolean animatingGif;
 
     private final PostPreviewHost host;
-    private final BaseActivity mActivity;
 
     PostWithPreviewTypeViewHolder(@NonNull View itemView, PostPreviewHost host) {
         super(itemView, host);
         this.host = host;
-        this.mActivity = host.activity();
     }
 
     PostWithPreviewTypeViewHolder(@NonNull ItemPostWithPreviewBinding binding, PostPreviewHost host) {
         super(binding.getRoot(), host);
         this.host = host;
-        this.mActivity = host.activity();
         setBaseView(
                 binding.iconGifImageViewItemPostWithPreview,
                 binding.subredditNameTextViewItemPostWithPreview,
@@ -153,10 +149,6 @@ class PostWithPreviewTypeViewHolder extends PostBaseViewHolder {
         this.imageWrapperFrameLayout = imageWrapperFrameLayout;
         this.imageView = imageView;
 
-        if (mActivity.typeface != null) {
-            linkTextView.setTypeface(mActivity.typeface);
-            loadImageErrorTextView.setTypeface(mActivity.typeface);
-        }
         linkTextView.setTextColor(host.secondaryTextColor());
         imageViewNoPreviewGallery.setBackgroundColor(host.noPreviewPostTypeBackgroundColor());
         imageViewNoPreviewGallery.setColorFilter(host.noPreviewPostTypeIconTint(), android.graphics.PorterDuff.Mode.SRC_IN);

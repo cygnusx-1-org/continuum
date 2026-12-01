@@ -24,8 +24,7 @@
             android:text="@string/post_filter_section_post_types"
             android:textSize="?attr/font_default"
             android:textStyle="bold"
-            android:textColor="?attr/primaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/primaryTextColor" />
 
         <TextView
             android:id="@+id/summary_text_view_item_post_filter_post_types"
@@ -34,8 +33,7 @@
             android:layout_marginTop="4dp"
             android:text="@string/post_filter_post_types_summary"
             android:textSize="?attr/font_12"
-            android:textColor="?attr/secondaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/secondaryTextColor" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/post_types_chip_group_item_post_filter_post_types"
@@ -50,8 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bottom_sheet_post_text"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/post_type_link_chip_item_post_filter_post_types"
@@ -59,8 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bottom_sheet_post_link"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/post_type_image_chip_item_post_filter_post_types"
@@ -68,8 +64,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bottom_sheet_post_image"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/post_type_gif_chip_item_post_filter_post_types"
@@ -77,8 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/post_type_gif"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/post_type_video_chip_item_post_filter_post_types"
@@ -86,8 +80,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bottom_sheet_post_video"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/post_type_gallery_chip_item_post_filter_post_types"
@@ -95,8 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/post_type_gallery"
-                android:textSize="?attr/font_default"
-                android:fontFamily="?attr/font_family" />
+                android:textSize="?attr/font_default" />
 
         </com.google.android.material.chip.ChipGroup>
 

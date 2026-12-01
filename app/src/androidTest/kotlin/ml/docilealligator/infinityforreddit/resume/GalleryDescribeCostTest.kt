@@ -123,7 +123,7 @@ class GalleryDescribeCostTest {
         //
         // What this CANNOT promise is that the cold call is cold. It measures the first call of
         // this test, not the first of the process, and the two are only the same if nothing else
-        // has already exercised Gson's writer path -- which the app does in MainPageTabsUtils,
+        // has already exercised Gson's writer path -- which the app does in
         // Account and a dozen other places, none of them under this test's control. Read the two
         // numbers together: a coldCall close to warmMedian means Gson was already warm and this run
         // says nothing about the first-open cost, while a coldCall orders of magnitude above it is

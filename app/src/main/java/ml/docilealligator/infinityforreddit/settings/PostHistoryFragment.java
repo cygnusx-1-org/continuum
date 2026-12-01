@@ -77,10 +77,6 @@ public class PostHistoryFragment extends Fragment {
             });
         }
 
-        if (mActivity.typeface != null) {
-            Utils.setFontToAllTextViews(binding.getRoot(), mActivity.typeface);
-        }
-
         binding.markPostsAsReadSwitchPostHistoryFragment.setChecked(postHistorySharedPreferences.getBoolean(
                 AccountScope.key(mActivity.accountName, SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE), false));
         binding.readPostsLimitSwitchPostHistoryFragment.setChecked(postHistorySharedPreferences.getBoolean(

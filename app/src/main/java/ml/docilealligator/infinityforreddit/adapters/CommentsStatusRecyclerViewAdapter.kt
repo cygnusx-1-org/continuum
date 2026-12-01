@@ -2,7 +2,6 @@ package ml.docilealligator.infinityforreddit.adapters
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -114,7 +113,6 @@ class CommentsStatusRecyclerViewAdapter(
                         false
                     ),
                     secondaryTextColor,
-                    activity.typeface,
                     onRetryFetchingComments
                 )
             VIEW_TYPE_NO_COMMENT_PLACEHOLDER ->
@@ -124,8 +122,7 @@ class CommentsStatusRecyclerViewAdapter(
                             parent.getContext()
                         ), parent, false
                     ),
-                    secondaryTextColor,
-                    activity.typeface
+                    secondaryTextColor
                 )
             else ->
                 return ViewAllCommentsViewHolder(
@@ -133,7 +130,6 @@ class CommentsStatusRecyclerViewAdapter(
                         .inflate(R.layout.item_view_all_comments, parent, false),
                     commentBackgroundColor,
                     colorAccent,
-                    activity.typeface,
                     onChangeToNormalThreadMode
                 )
         }
@@ -173,7 +169,6 @@ class CommentsStatusRecyclerViewAdapter(
     class LoadCommentsFailedViewHolder internal constructor(
         binding: ItemLoadCommentsFailedPlaceholderBinding,
         secondaryTextColor: Int,
-        typeface: Typeface?,
         onRetryFetchingComments: () -> Unit
     ) : RecyclerView.ViewHolder(binding.getRoot()) {
         var binding: ItemLoadCommentsFailedPlaceholderBinding?
@@ -183,25 +178,18 @@ class CommentsStatusRecyclerViewAdapter(
             itemView.setOnClickListener {
                 onRetryFetchingComments()
             }
-            typeface?.let {
-                binding.errorTextViewItemLoadCommentsFailedPlaceholder.setTypeface(it)
-            }
             binding.errorTextViewItemLoadCommentsFailedPlaceholder.setTextColor(secondaryTextColor)
         }
     }
 
     class NoCommentViewHolder internal constructor(
         binding: ItemNoCommentPlaceholderBinding,
-        secondaryTextColor: Int,
-        typeface: Typeface?
+        secondaryTextColor: Int
     ) : RecyclerView.ViewHolder(binding.getRoot()) {
         var binding: ItemNoCommentPlaceholderBinding?
 
         init {
             this.binding = binding
-            typeface?.let {
-                binding.errorTextViewItemNoCommentPlaceholder.setTypeface(it)
-            }
             binding.errorTextViewItemNoCommentPlaceholder.setTextColor(secondaryTextColor)
         }
     }
@@ -210,7 +198,6 @@ class CommentsStatusRecyclerViewAdapter(
         itemView: View,
         commentBackgroundColor: Int,
         colorAccent: Int,
-        typeface: Typeface?,
         onChangeToNormalThreadMode: () -> Unit
     ) : RecyclerView.ViewHolder(itemView) {
         init {
@@ -218,9 +205,6 @@ class CommentsStatusRecyclerViewAdapter(
                 onChangeToNormalThreadMode()
             }
 
-            typeface?.let {
-                (itemView as TextView).setTypeface(it)
-            }
             itemView.setBackgroundTintList(ColorStateList.valueOf(commentBackgroundColor))
             (itemView as TextView).setTextColor(colorAccent)
         }

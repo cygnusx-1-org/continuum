@@ -24,7 +24,6 @@ import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
  */
 public class UserMultiRedditsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private final BaseActivity mActivity;
     private final RequestManager mGlide;
     private final int mPrimaryTextColor;
     private final int mColorAccent;
@@ -33,7 +32,6 @@ public class UserMultiRedditsRecyclerViewAdapter extends RecyclerView.Adapter<Re
 
     public UserMultiRedditsRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper,
                                                List<MultiReddit> multiReddits, Set<String> initiallySelectedPaths) {
-        mActivity = activity;
         mGlide = Glide.with(activity);
         mPrimaryTextColor = customThemeWrapper.getPrimaryTextColor();
         mColorAccent = customThemeWrapper.getColorAccent();
@@ -106,9 +104,6 @@ public class UserMultiRedditsRecyclerViewAdapter extends RecyclerView.Adapter<Re
             this.binding = binding;
             binding.nameTextViewItemMultiRedditSelection.setTextColor(mPrimaryTextColor);
             binding.checkboxItemMultiRedditSelection.setButtonTintList(ColorStateList.valueOf(mColorAccent));
-            if (mActivity.typeface != null) {
-                binding.nameTextViewItemMultiRedditSelection.setTypeface(mActivity.typeface);
-            }
         }
     }
 }

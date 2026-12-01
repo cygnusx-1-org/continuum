@@ -47,7 +47,6 @@
                         android:textColor="@android:color/white"
                         android:text="@string/error_fetching_imgur_media"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         app:drawableTopCompat="@drawable/ic_error_outline_white_24dp" />
 
                 </LinearLayout>

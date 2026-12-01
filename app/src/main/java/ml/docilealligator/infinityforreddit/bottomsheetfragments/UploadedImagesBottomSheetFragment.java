@@ -1,6 +1,5 @@
 package ml.docilealligator.infinityforreddit.bottomsheetfragments;
 
-import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -8,12 +7,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.activities.UploadImageEnabledActivity;
 import ml.docilealligator.infinityforreddit.adapters.UploadedImagesRecyclerViewAdapter;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentUploadedImagesBottomSheetBinding;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 
 public class UploadedImagesBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -44,19 +41,11 @@ public class UploadedImagesBottomSheetFragment extends LandscapeExpandedRoundedB
             dismiss();
         });
 
-        adapter = new UploadedImagesRecyclerViewAdapter(getActivity(),
-                java.util.Objects.requireNonNull(requireArguments().getParcelableArrayList(EXTRA_UPLOADED_IMAGES)), uploadedImage -> {
+        adapter = new UploadedImagesRecyclerViewAdapter(java.util.Objects.requireNonNull(requireArguments().getParcelableArrayList(EXTRA_UPLOADED_IMAGES)), uploadedImage -> {
             activity.insertImageUrl(uploadedImage);
             dismiss();
         });
         binding.recyclerViewUploadedImagesBottomSheet.setAdapter(adapter);
-
-        Activity baseActivity = getActivity();
-        if (baseActivity instanceof BaseActivity) {
-            if (((BaseActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(binding.getRoot(), ((BaseActivity) activity).typeface);
-            }
-        }
 
         return binding.getRoot();
     }

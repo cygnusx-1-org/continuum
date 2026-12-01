@@ -2,32 +2,32 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="swipe_to_go_back_from_post_detail"
         app:title="@string/settings_swipe_to_go_back_title"
         app:summary="@string/settings_swipe_to_go_back_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="lock_toolbar"
         app:title="@string/settings_lock_toolbar_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="pull_to_refresh"
         app:title="@string/settings_pull_to_refresh_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="swipe_between_posts"
         app:summary="@string/settings_swipe_between_posts_turns_off_swipe_actions_summary"
         app:title="@string/settings_swipe_between_posts_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_gesture_sensitivity_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="4"
         android:entries="@array/settings_tab_switching_sensitivity"
         app:entryValues="@array/settings_tab_switching_sensitivity_values"
@@ -35,12 +35,12 @@
         app:title="@string/settings_tab_switching_sensitivity"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="disable_swiping_between_tabs"
         app:title="@string/settings_disable_swiping_between_tabs_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0.1"
         android:entries="@array/settings_swipe_right_to_go_back_sensitivity"
         app:entryValues="@array/settings_swipe_right_to_go_back_sensitivity_values"
@@ -48,7 +48,7 @@
         app:title="@string/settings_swipe_right_to_go_back_sensitivity"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="5"
         android:entries="@array/settings_swipe_actions_sensitivity_in_comments"
         app:entryValues="@array/settings_swipe_actions_sensitivity_in_comments_values"
@@ -56,7 +56,7 @@
         app:title="@string/settings_swipe_actions_sensitivity_in_comments"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="0"
         android:entries="@array/settings_navigation_drawer_swipe_area"
         app:entryValues="@array/settings_navigation_drawer_swipe_area_values"
@@ -64,37 +64,37 @@
         app:title="@string/settings_navigation_drawer_swipe_area"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_media_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="swipe_vertically_to_go_back_from_media"
         app:title="@string/settings_swipe_vertically_to_go_back_from_media_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_comment_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="lock_jump_to_next_top_level_comment_button"
         app:title="@string/settings_lock_jump_to_next_top_level_comment_button_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="swipe_up_to_hide_jump_to_next_top_level_comments_button"
         app:title="@string/settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title"
         app:isPreferenceVisible="false" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="swap_tap_and_long_in_comments"
         app:title="@string/settings_swap_tap_and_long_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceCategory
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_post_title" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="1"
         android:entries="@array/settings_long_press_post_non_media_area_action"
         app:entryValues="@array/settings_long_press_post_non_media_area_action_values"
@@ -102,7 +102,7 @@
         app:title="@string/long_press_post_non_media_area"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontListPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
         app:defaultValue="1"
         android:entries="@array/settings_long_press_post_media_action"
         app:entryValues="@array/settings_long_press_post_media_action_values"
@@ -110,7 +110,7 @@
         app:title="@string/long_press_post_media"
         app:useSimpleSummaryProvider="true" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:title="@string/settings_swipe_actions_title"
         app:fragment="ml.docilealligator.infinityforreddit.settings.SwipeActionPreferenceFragment" />
 

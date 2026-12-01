@@ -25,8 +25,7 @@
             android:text="@string/post_filter_section_rules"
             android:textSize="?attr/font_default"
             android:textStyle="bold"
-            android:textColor="?attr/primaryTextColor"
-            android:fontFamily="?attr/font_family" />
+            android:textColor="?attr/primaryTextColor" />
 
         <TextView
             android:id="@+id/clear_text_view_item_post_filter_rules_header"
@@ -35,7 +34,6 @@
             android:padding="8dp"
             android:text="@string/post_filter_clear_display_filters"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:clickable="true"
             android:focusable="true"
             android:background="?attr/selectableItemBackground"
@@ -50,8 +48,7 @@
         android:layout_marginTop="4dp"
         android:text="@string/post_filter_rules_summary"
         android:textSize="?attr/font_12"
-        android:textColor="?attr/secondaryTextColor"
-        android:fontFamily="?attr/font_family" />
+        android:textColor="?attr/secondaryTextColor" />
 
     <!-- Two stacked groups that wrap, like the Post types chips: OR inside a group, AND across the
          two. Wrapping rather than scrolling sideways, so every chip is visible at once. -->
@@ -68,8 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/post_filter_rule_exclude"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/include_chip_item_post_filter_rules_header"
@@ -77,8 +73,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/post_filter_rule_include"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
     </com.google.android.material.chip.ChipGroup>
 

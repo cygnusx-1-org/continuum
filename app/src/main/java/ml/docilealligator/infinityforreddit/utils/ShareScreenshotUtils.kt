@@ -91,13 +91,6 @@ fun sharePostAsScreenshot(
         PorterDuff.Mode.SRC_IN
     )
 
-    binding.titleTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
-    binding.contentTextViewSharedPost.setTypeface(baseActivity.contentTypeface)
-    binding.subredditNameTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
-    binding.userTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
-    binding.postTimeTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
-    binding.scoreTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
-    binding.commentsCountTextViewSharedPost.setTypeface(baseActivity.titleTypeface)
 
     binding.qrCodeImageViewSharedPost.setImageDrawable(generateQRCode(baseActivity, customThemeWrapper, post.permalink))
 
@@ -198,13 +191,6 @@ fun sharePostWithCommentsAsScreenshot(
     binding.upvoteImageViewSharedPostWithComments.setColorFilter(customThemeWrapper.upvoted, PorterDuff.Mode.SRC_IN)
     binding.commentImageViewSharedPostWithComments.setColorFilter(customThemeWrapper.postIconAndInfoColor, PorterDuff.Mode.SRC_IN)
 
-    binding.titleTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
-    binding.contentTextViewSharedPostWithComments.setTypeface(baseActivity.contentTypeface)
-    binding.subredditNameTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
-    binding.userTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
-    binding.postTimeTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
-    binding.scoreTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
-    binding.commentsCountTextViewSharedPostWithComments.setTypeface(baseActivity.titleTypeface)
 
     binding.qrCodeImageViewSharedPostWithComments.setImageDrawable(generateQRCode(baseActivity, customThemeWrapper, post.permalink))
 
@@ -234,13 +220,6 @@ fun sharePostWithCommentsAsScreenshot(
 
         val depthPaddingPx = (comment.depth * 16 * baseActivity.resources.displayMetrics.density).toInt()
         rowBinding.root.setPaddingRelative(depthPaddingPx, rowBinding.root.paddingTop, rowBinding.root.paddingEnd, rowBinding.root.paddingBottom)
-
-        if (baseActivity.typeface != null) {
-            rowBinding.authorTextViewItemSharedCommentRow.typeface = baseActivity.typeface
-            rowBinding.scoreTextViewItemSharedCommentRow.typeface = baseActivity.typeface
-            rowBinding.timeTextViewItemSharedCommentRow.typeface = baseActivity.typeface
-            rowBinding.contentTextViewItemSharedCommentRow.typeface = baseActivity.contentTypeface
-        }
 
         binding.commentsContainerSharedPostWithComments.addView(rowBinding.root)
     }
@@ -314,8 +293,6 @@ fun shareCommentAsScreenshot(
         PorterDuff.Mode.SRC_IN
     )
 
-    binding.userTextViewSharedComment.setTypeface(baseActivity.typeface)
-    binding.contentTextViewSharedComment.setTypeface(baseActivity.contentTypeface)
 
     binding.qrCodeImageViewSharedComment.setImageDrawable(generateQRCode(baseActivity, customThemeWrapper, comment.permalink ?: ""))
 

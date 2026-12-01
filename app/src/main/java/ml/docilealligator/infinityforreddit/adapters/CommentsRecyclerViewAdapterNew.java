@@ -246,9 +246,6 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
             public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (mActivity.contentTypeface != null) {
-                    textView.setTypeface(mActivity.contentTypeface);
-                }
                 textView.setTextColor(mCommentTextColor);
                 textView.setHighlightColor(Color.TRANSPARENT);
             }
@@ -1289,16 +1286,6 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
                 }
             }
 
-            if (mActivity.typeface != null) {
-                authorTextView.setTypeface(mActivity.typeface);
-                commentTimeTextView.setTypeface(mActivity.typeface);
-                authorFlairTextView.setTypeface(mActivity.typeface);
-                topScoreTextView.setTypeface(mActivity.typeface);
-                editedTextView.setTypeface(mActivity.typeface);
-                scoreTextView.setTypeface(mActivity.typeface);
-                expandButton.setTypeface(mActivity.typeface);
-            }
-
             if (mShowAuthorAvatar) {
                 authorIconImageView.setVisibility(View.VISIBLE);
             } else {
@@ -1812,9 +1799,6 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
         childCountBadge.setBackground(new InsetDrawable(badgeBackground, badgeInset));
         childCountBadge.setPadding(badgeHorizontalPadding, 0, badgeHorizontalPadding, 0);
         childCountBadge.setTextColor(mCommentBackgroundColor);
-        if (mActivity.typeface != null) {
-            childCountBadge.setTypeface(mActivity.typeface);
-        }
     }
 
     class CommentFullyCollapsedViewHolder extends RecyclerView.ViewHolder {
@@ -1826,11 +1810,6 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
 
             applyCommentTopMargin(binding.headerLinearLayoutItemCommentFullyCollapsed);
 
-            if (mActivity.typeface != null) {
-                binding.userNameTextViewItemCommentFullyCollapsed.setTypeface(mActivity.typeface);
-                binding.scoreTextViewItemCommentFullyCollapsed.setTypeface(mActivity.typeface);
-                binding.timeTextViewItemCommentFullyCollapsed.setTypeface(mActivity.typeface);
-            }
             itemView.setBackgroundColor(mFullyCollapsedCommentBackgroundColor);
             binding.userNameTextViewItemCommentFullyCollapsed.setTextColor(mUsernameColor);
             styleChildCountBadge(binding.childCountTextViewItemCommentFullyCollapsed);
@@ -1875,9 +1854,6 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
                 }
             }
 
-            if (mActivity.typeface != null) {
-                binding.placeholderTextViewItemLoadMoreComments.setTypeface(mActivity.typeface);
-            }
             itemView.setBackgroundColor(mCommentBackgroundColor);
             binding.placeholderTextViewItemLoadMoreComments.setTextColor(mPrimaryTextColor);
         }

@@ -10,7 +10,6 @@ import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
@@ -21,13 +20,9 @@ import android.os.Build;
 import android.os.Handler;
 import android.provider.OpenableColumns;
 import android.text.Spannable;
-import android.text.SpannableStringBuilder;
-import android.text.style.TypefaceSpan;
 import android.util.DisplayMetrics;
 import android.util.Log;
-import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -40,9 +35,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.text.HtmlCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
-import io.noties.markwon.core.spans.CustomTypefaceSpan;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -608,55 +601,6 @@ public final class Utils {
             // "name unknown" and let the caller fall back rather than crash. RuntimeException is the
             // precise type here — nothing in this block declares a checked exception.
             return null;
-        }
-    }
-
-    public static void setTitleWithCustomFontToMenuItem(@Nullable Typeface typeface, MenuItem item, @Nullable String desiredTitle) {
-        if (typeface != null) {
-            CharSequence title = desiredTitle == null ? item.getTitle() : desiredTitle;
-            if (title != null) {
-                SpannableStringBuilder spannableTitle = new SpannableStringBuilder(title);
-                spannableTitle.setSpan(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? new TypefaceSpan(typeface) : new CustomTypefaceSpan(typeface), 0, spannableTitle.length(), 0);
-                item.setTitle(spannableTitle);
-            }
-        } else if (desiredTitle != null) {
-            item.setTitle(desiredTitle);
-        }
-    }
-
-    public static void setTitleWithCustomFontToTab(@Nullable Typeface typeface, TabLayout.Tab tab, String title) {
-        if (typeface != null) {
-            if (title != null) {
-                SpannableStringBuilder spannableTitle = new SpannableStringBuilder(title);
-                spannableTitle.setSpan(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? new TypefaceSpan(typeface) : new CustomTypefaceSpan(typeface), 0, spannableTitle.length(), 0);
-                tab.setText(spannableTitle);
-            }
-        } else {
-            tab.setText(title);
-        }
-    }
-
-    public static CharSequence getTabTextWithCustomFont(@Nullable Typeface typeface, CharSequence title) {
-        if (typeface != null && title != null) {
-            SpannableStringBuilder spannableTitle = new SpannableStringBuilder(title);
-            spannableTitle.setSpan(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? new TypefaceSpan(typeface) : new CustomTypefaceSpan(typeface), 0, spannableTitle.length(), 0);
-            return spannableTitle;
-        } else {
-            return title;
-        }
-    }
-
-    public static void setFontToAllTextViews(View rootView, Typeface typeface) {
-        if (rootView instanceof TextInputLayout) {
-            ((TextInputLayout) rootView).setTypeface(typeface);
-        } else if (rootView instanceof ViewGroup) {
-            ViewGroup rootViewGroup = ((ViewGroup) rootView);
-            int childViewCount = rootViewGroup.getChildCount();
-            for (int i = 0; i < childViewCount; i++) {
-                setFontToAllTextViews(rootViewGroup.getChildAt(i), typeface);
-            }
-        } else if (rootView instanceof TextView) {
-            ((TextView) rootView).setTypeface(typeface);
         }
     }
 

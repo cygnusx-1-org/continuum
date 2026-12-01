@@ -93,11 +93,6 @@ public class SubredditAutocompleteRecyclerViewAdapter extends RecyclerView.Adapt
             subredditNameTextView.setTextColor(customThemeWrapper.getPrimaryTextColor());
             subscriberCountTextView.setTextColor(customThemeWrapper.getSecondaryTextColor());
 
-            if (activity.typeface != null) {
-                subredditNameTextView.setTypeface(activity.typeface);
-                subscriberCountTextView.setTypeface(activity.typeface);
-            }
-
             itemView.setOnClickListener(view -> {
                 itemOnClickListener.onClick(subreddits.get(getBindingAdapterPosition()));
             });

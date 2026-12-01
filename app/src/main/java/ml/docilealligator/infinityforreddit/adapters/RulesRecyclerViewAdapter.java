@@ -65,10 +65,6 @@ public class RulesRecyclerViewAdapter extends RecyclerView.Adapter<RulesRecycler
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
             public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (activity.typeface != null) {
-                    textView.setTypeface(activity.typeface);
-                }
-
                 textView.setTextColor(mPrimaryTextColor);
             }
 
@@ -184,9 +180,6 @@ public class RulesRecyclerViewAdapter extends RecyclerView.Adapter<RulesRecycler
             this.binding = binding;
             binding.shortNameTextViewItemRule.setTextColor(mPrimaryTextColor);
 
-            if (activity.typeface != null) {
-                binding.shortNameTextViewItemRule.setTypeface(activity.typeface);
-            }
             markwonAdapter = MarkdownUtils.createCustomTablesAndImagesAdapter(activity, imageAndGifEntry);
             SwipeLockLinearLayoutManager swipeLockLinearLayoutManager = new SwipeLockLinearLayoutManager(activity,
                     new SwipeLockInterface() {

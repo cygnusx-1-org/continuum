@@ -484,18 +484,6 @@ public class PostTextActivity extends BaseActivity implements FlairBottomSheetFr
         binding.postTitleEditTextPostTextActivity.setHintTextColor(secondaryTextColor);
         binding.postTextContentEditTextPostTextActivity.setTextColor(primaryTextColor);
         binding.postTextContentEditTextPostTextActivity.setHintTextColor(secondaryTextColor);
-        if (typeface != null) {
-            binding.subredditNameTextViewPostTextActivity.setTypeface(typeface);
-            binding.rulesButtonPostTextActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostTextActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostTextActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostTextActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostTextActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostTextActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postTextContentEditTextPostTextActivity.setTypeface(contentTypeface);
-        }
     }
 
     private void displaySubredditIcon() {

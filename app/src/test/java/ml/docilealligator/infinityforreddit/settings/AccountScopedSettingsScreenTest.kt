@@ -2,13 +2,14 @@ package ml.docilealligator.infinityforreddit.settings
 
 import android.content.Context
 import android.os.Looper
-import androidx.preference.ListPreference
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import ml.docilealligator.infinityforreddit.TestInfinity
 import ml.docilealligator.infinityforreddit.account.Account
 import ml.docilealligator.infinityforreddit.account.AccountScope
 import ml.docilealligator.infinityforreddit.activities.SettingsActivity
+import ml.docilealligator.infinityforreddit.customviews.preference.TextSizePreference
+import ml.docilealligator.infinityforreddit.font.TextSize
 import ml.docilealligator.infinityforreddit.shadows.ShadowContextImplWithDisplay
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import org.junit.After
@@ -114,9 +115,9 @@ class AccountScopedSettingsScreenTest {
         launch()
         val fragment = openFontScreen()
 
-        val fontSize = fragment.findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)
+        val fontSize = fragment.findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)
         assertNotNull(fontSize)
-        fontSize!!.value = "Large"
+        fontSize!!.size = TextSize.Large
         idle()
 
         assertEquals("Large", defaultPreferences.getString(
@@ -135,8 +136,8 @@ class AccountScopedSettingsScreenTest {
         launch()
         val fragment = openFontScreen()
 
-        val fontSize = fragment.findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)
-        assertEquals("XLarge", fontSize!!.value)
+        val fontSize = fragment.findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)
+        assertEquals(TextSize.XLarge, fontSize!!.size)
     }
 
     @Test
@@ -144,8 +145,8 @@ class AccountScopedSettingsScreenTest {
         signIn(Account.ANONYMOUS_ACCOUNT)
         launch()
 
-        openFontScreen().findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
-            .value = "Large"
+        openFontScreen().findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
+            .size = TextSize.Large
         idle()
 
         assertEquals("Large", defaultPreferences.getString(
@@ -166,8 +167,8 @@ class AccountScopedSettingsScreenTest {
         signIn(null)
         launch()
 
-        openFontScreen().findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
-            .value = "Large"
+        openFontScreen().findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
+            .size = TextSize.Large
         idle()
 
         assertEquals("Large", defaultPreferences.getString(
@@ -185,8 +186,8 @@ class AccountScopedSettingsScreenTest {
 
         launch()
 
-        assertEquals("XLarge", openFontScreen()
-            .findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!.value)
+        assertEquals(TextSize.XLarge, openFontScreen()
+            .findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!.size)
     }
 
     @Test
@@ -197,8 +198,8 @@ class AccountScopedSettingsScreenTest {
         signIn(Account.ANONYMOUS_ACCOUNT)
 
         launch()
-        openFontScreen().findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
-            .value = "Large"
+        openFontScreen().findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
+            .size = TextSize.Large
         idle()
 
         assertEquals("XSmall", defaultPreferences.getString(
@@ -212,8 +213,8 @@ class AccountScopedSettingsScreenTest {
             .commit()
 
         launch()
-        openFontScreen().findPreference<ListPreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
-            .value = "Large"
+        openFontScreen().findPreference<TextSizePreference>(SharedPreferencesUtils.FONT_SIZE_KEY)!!
+            .size = TextSize.Large
         idle()
 
         assertEquals("XSmall", defaultPreferences.getString(

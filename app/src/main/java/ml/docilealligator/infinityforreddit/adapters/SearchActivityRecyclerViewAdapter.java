@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemRecentSearchQueryBinding;
 import ml.docilealligator.infinityforreddit.recentsearchquery.RecentSearchQuery;
@@ -15,7 +14,6 @@ import ml.docilealligator.infinityforreddit.thing.SelectThingReturnKey;
 
 @SuppressWarnings("NullAway.Init")
 public class SearchActivityRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private final BaseActivity activity;
     private List<RecentSearchQuery> recentSearchQueries;
     private final int filledCardViewBackgroundColor;
     private final int primaryTextColor;
@@ -30,9 +28,8 @@ public class SearchActivityRecyclerViewAdapter extends RecyclerView.Adapter<Recy
         void onDelete(RecentSearchQuery recentSearchQuery);
     }
 
-    public SearchActivityRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper,
+    public SearchActivityRecyclerViewAdapter(CustomThemeWrapper customThemeWrapper,
                                              ItemOnClickListener itemOnClickListener) {
-        this.activity = activity;
         this.filledCardViewBackgroundColor = customThemeWrapper.getFilledCardViewBackgroundColor();
         this.primaryTextColor = customThemeWrapper.getPrimaryTextColor();
         this.secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
@@ -117,10 +114,6 @@ public class SearchActivityRecyclerViewAdapter extends RecyclerView.Adapter<Recy
             itemView.setBackgroundTintList(ColorStateList.valueOf(filledCardViewBackgroundColor));
 
             binding.recentSearchQueryTextViewItemRecentSearchQuery.setTextColor(primaryTextColor);
-
-            if (activity.typeface != null) {
-                binding.recentSearchQueryTextViewItemRecentSearchQuery.setTypeface(activity.typeface);
-            }
 
             binding.selectQueryImageViewItemRecentSearchQuery.setColorFilter(primaryIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
 

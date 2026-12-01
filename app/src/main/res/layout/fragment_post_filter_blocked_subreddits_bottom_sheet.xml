@@ -19,8 +19,7 @@
         android:paddingBottom="8dp"
         android:textSize="?attr/font_default"
         android:textStyle="bold"
-        android:textColor="?attr/primaryTextColor"
-        android:fontFamily="?attr/font_family" />
+        android:textColor="?attr/primaryTextColor" />
 
     <TextView
         android:id="@+id/summary_text_view_post_filter_blocked_subreddits_bottom_sheet_fragment"
@@ -31,8 +30,7 @@
         android:paddingBottom="8dp"
         android:text="@string/post_filter_blocked_subreddits_summary"
         android:textSize="?attr/font_12"
-        android:textColor="?attr/secondaryTextColor"
-        android:fontFamily="?attr/font_family" />
+        android:textColor="?attr/secondaryTextColor" />
 
     <!-- Space is reserved whether or not the list is empty, so the sheet does not jump as rows
          arrive; the message and the list swap in the same slot. -->
@@ -47,7 +45,6 @@
         android:text="@string/post_filter_blocked_subreddits_empty"
         android:textSize="?attr/font_default"
         android:textColor="?attr/secondaryTextColor"
-        android:fontFamily="?attr/font_family"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -71,7 +68,6 @@
         android:focusable="true"
         android:text="@string/post_filter_edit_rule"
         android:textSize="?attr/font_default"
-        android:textColor="?attr/colorAccent"
-        android:fontFamily="?attr/font_family" />
+        android:textColor="?attr/colorAccent" />
 
 </LinearLayout>

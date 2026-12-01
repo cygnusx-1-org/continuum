@@ -115,7 +115,7 @@ public class SelectedSubredditsAndUsersActivity extends BaseActivity implements 
 
         Collections.sort(subreddits, Comparator.comparing(ExpandedSubredditInMultiReddit::getName));
 
-        adapter = new SelectedSubredditsRecyclerViewAdapter(this, mCustomThemeWrapper, Glide.with(this),
+        adapter = new SelectedSubredditsRecyclerViewAdapter(mCustomThemeWrapper, Glide.with(this),
                 subreddits);
         linearLayoutManager = new LinearLayoutManagerBugFixed(this);
         binding.recyclerViewSelectedSubredditsAndUsersActivity.setLayoutManager(linearLayoutManager);

@@ -26,8 +26,6 @@ import ml.docilealligator.infinityforreddit.commentfilter.CommentFilterDaoKt;
 import ml.docilealligator.infinityforreddit.commentfilter.CommentFilterUsage;
 import ml.docilealligator.infinityforreddit.commentfilter.CommentFilterUsageDao;
 import ml.docilealligator.infinityforreddit.customtheme.CustomTheme;
-import ml.docilealligator.infinityforreddit.customtheme.CustomThemeDao;
-import ml.docilealligator.infinityforreddit.customtheme.CustomThemeDaoKt;
 import ml.docilealligator.infinityforreddit.localsaved.LocalSavedThing;
 import ml.docilealligator.infinityforreddit.localsaved.LocalSavedThingDao;
 import ml.docilealligator.infinityforreddit.multireddit.AnonymousMultiredditSubreddit;
@@ -142,10 +140,6 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
     public abstract MultiRedditDao multiRedditDao();
 
     public abstract MultiRedditDaoKt multiRedditDaoKt();
-
-    public abstract CustomThemeDao customThemeDao();
-
-    public abstract CustomThemeDaoKt customThemeDaoKt();
 
     public abstract RecentSearchQueryDao recentSearchQueryDao();
 

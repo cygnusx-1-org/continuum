@@ -1,7 +1,6 @@
 package ml.docilealligator.infinityforreddit.fragments;
 
 import android.app.job.JobInfo;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -52,12 +51,6 @@ public class ViewRedditGalleryVideoFragment extends ViewVideoFragmentBase {
     @Override
     protected String getVideoUrl() {
         return galleryVideo.url;
-    }
-
-    @Nullable
-    @Override
-    protected Typeface getTypeface() {
-        return galleryActivity().typeface;
     }
 
     @Override

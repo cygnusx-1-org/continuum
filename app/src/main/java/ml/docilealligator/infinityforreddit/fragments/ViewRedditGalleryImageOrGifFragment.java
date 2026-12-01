@@ -113,12 +113,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
             currentRotation = savedInstanceState.getInt(ROTATION_STATE, 0);
         }
 
-        if (activity.typeface != null) {
-            binding.titleTextViewViewRedditGalleryImageOrGifFragment.setTypeface(activity.typeface);
-            binding.captionTextViewViewRedditGalleryImageOrGifFragment.setTypeface(activity.typeface);
-            binding.captionUrlTextViewViewRedditGalleryImageOrGifFragment.setTypeface(activity.typeface);
-        }
-
         binding.imageViewViewRedditGalleryImageOrGifFragment.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"))));
 
         binding.imageViewViewRedditGalleryImageOrGifFragment.setImageLoaderCallback(new ImageLoader.Callback() {

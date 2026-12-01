@@ -2,43 +2,43 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:title="@string/settings_acknowledgement_master_title"
         app:fragment="ml.docilealligator.infinityforreddit.settings.AcknowledgementFragment" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         app:title="@string/settings_credits_master_title"
         app:fragment="ml.docilealligator.infinityforreddit.settings.CreditsPreferenceFragment" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         android:key="translation"
         app:title="@string/settings_translation_title"
         app:summary="@string/settings_translation_summary"
         app:fragment="ml.docilealligator.infinityforreddit.settings.TranslationFragment"/>
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         android:key="open_source"
         app:title="@string/settings_open_source_title"
         app:summary="@string/settings_open_source_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         android:key="share"
         app:title="@string/settings_share_title"
         app:summary="@string/settings_share_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
         app:key="auto_check_for_updates"
         app:title="@string/settings_auto_check_for_updates_title"
         app:summary="@string/settings_auto_check_for_updates_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontSwitchPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="include_prereleases"
         app:title="@string/settings_include_prereleases_title"
         app:summary="@string/settings_include_prereleases_summary" />
 
-    <ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreference
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
         android:key="version"
         app:title="@string/settings_version_title"
         app:summary="@string/settings_version_summary" />

@@ -1,10 +1,10 @@
 package ru.otus.pandina.tests
 
-import androidx.test.espresso.action.GeneralLocation
 import org.junit.Test
 import ru.otus.pandina.screens.CustomizePostFilterScreen
 import ru.otus.pandina.screens.FilteredPostsScreen
 import ru.otus.pandina.screens.MainScreen
+import ru.otus.pandina.screens.navigation.NavigationViewLayout
 import ru.otus.pandina.utils.NotificationDialogHelper
 
 
@@ -25,12 +25,15 @@ class MainTest : BaseTest() {
         NotificationDialogHelper.handleNotificationDialog()
 
         run {
-            step("Main screen popular tab") {
+            step("Open the Popular feed") {
                 MainScreen {
-                    tabLayout {
+                    navButton {
                         isVisible()
-                        click(GeneralLocation.CENTER)
+                        click()
                     }
+                }
+                NavigationViewLayout.popular.click()
+                MainScreen {
                     button {
                         isVisible()
                         click()

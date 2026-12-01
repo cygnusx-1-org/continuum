@@ -132,8 +132,6 @@ class SettingsSearchRegistryTest {
     fun skipsPreferencesHiddenByDefault() {
         val hidden = listOf(
             R.string.settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title,
-            R.string.settings_custom_font_family_title,
-            R.string.settings_customize_light_theme_title,
             R.string.settings_notification_interval_title,
         ).map { context.getString(it) }
 

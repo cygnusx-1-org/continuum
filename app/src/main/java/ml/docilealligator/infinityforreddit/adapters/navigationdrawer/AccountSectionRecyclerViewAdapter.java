@@ -23,10 +23,9 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
     private static final int ANONYMOUS_ACCOUNT_SECTION_ITEMS = 3;
 
     private final BaseActivity baseActivity;
+    private final CustomThemeWrapper customThemeWrapper;
     private int inboxCount;
-    private final int primaryTextColor;
     private final int secondaryTextColor;
-    private final int primaryIconColor;
     private boolean collapseAccountSection;
     private final boolean isLoggedIn;
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
@@ -35,9 +34,8 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
                                              SharedPreferences navigationDrawerSharedPreferences, boolean isLoggedIn,
                                              NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener) {
         this.baseActivity = baseActivity;
-        primaryTextColor = customThemeWrapper.getPrimaryTextColor();
+        this.customThemeWrapper = customThemeWrapper;
         secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
-        primaryIconColor = customThemeWrapper.getPrimaryIconColor();
         collapseAccountSection = navigationDrawerSharedPreferences.getBoolean(SharedPreferencesUtils.COLLAPSE_ACCOUNT_SECTION, false);
         this.isLoggedIn = isLoggedIn;
         this.itemClickListener = itemClickListener;
@@ -66,7 +64,7 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
                     .inflate(LayoutInflater.from(parent.getContext()), parent, false));
         } else {
             return new MenuItemViewHolder(ItemNavDrawerMenuItemBinding
-                    .inflate(LayoutInflater.from(parent.getContext()), parent, false));
+                    .inflate(LayoutInflater.from(parent.getContext()), parent, false), customThemeWrapper);
         }
     }
 
@@ -181,25 +179,8 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
         MenuGroupTitleViewHolder(@NonNull ItemNavDrawerMenuGroupTitleBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.titleTextViewItemNavDrawerMenuGroupTitle.setTypeface(baseActivity.typeface);
-            }
             binding.titleTextViewItemNavDrawerMenuGroupTitle.setTextColor(secondaryTextColor);
             binding.collapseIndicatorImageViewItemNavDrawerMenuGroupTitle.setColorFilter(secondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        }
-    }
-
-    class MenuItemViewHolder extends RecyclerView.ViewHolder {
-        ItemNavDrawerMenuItemBinding binding;
-
-        MenuItemViewHolder(@NonNull ItemNavDrawerMenuItemBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-            if (baseActivity.typeface != null) {
-                binding.textViewItemNavDrawerMenuItem.setTypeface(baseActivity.typeface);
-            }
-            binding.textViewItemNavDrawerMenuItem.setTextColor(primaryTextColor);
-            binding.imageViewItemNavDrawerMenuItem.setColorFilter(primaryIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
         }
     }
 }

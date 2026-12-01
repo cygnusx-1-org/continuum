@@ -1,7 +1,6 @@
 package ml.docilealligator.infinityforreddit.adapters;
 
 import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -40,8 +39,6 @@ import ml.docilealligator.infinityforreddit.post.Post;
 @SuppressWarnings("NullAway.Init")
 public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapter<PostGalleryTypeImageRecyclerViewAdapter.ImageViewHolder> {
     private final RequestManager glide;
-    @Nullable
-    private final Typeface typeface;
     private Markwon mPostDetailMarkwon;
     private final SaveMemoryCenterInisdeDownsampleStrategy saveMemoryCenterInisdeDownsampleStrategy;
     private final int mColorAccent;
@@ -83,23 +80,20 @@ public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapte
     // has finished has already handed its bitmap to the memory cache.
     private final HashMap<Integer, Target<Drawable>> tilePreloads = new HashMap<>();
 
-    public PostGalleryTypeImageRecyclerViewAdapter(RequestManager glide, @Nullable Typeface typeface,
-                                                   SaveMemoryCenterInisdeDownsampleStrategy saveMemoryCenterInisdeDownsampleStrategy,
+    public PostGalleryTypeImageRecyclerViewAdapter(RequestManager glide, SaveMemoryCenterInisdeDownsampleStrategy saveMemoryCenterInisdeDownsampleStrategy,
                                                    int mColorAccent, int mPrimaryTextColor) {
         this.glide = glide;
-        this.typeface = typeface;
         this.saveMemoryCenterInisdeDownsampleStrategy = saveMemoryCenterInisdeDownsampleStrategy;
         this.mColorAccent = mColorAccent;
         this.mPrimaryTextColor = mPrimaryTextColor;
         showCaption = false;
     }
 
-    public PostGalleryTypeImageRecyclerViewAdapter(RequestManager glide, @Nullable Typeface typeface, Markwon postDetailMarkwon,
+    public PostGalleryTypeImageRecyclerViewAdapter(RequestManager glide, Markwon postDetailMarkwon,
                                                    SaveMemoryCenterInisdeDownsampleStrategy saveMemoryCenterInisdeDownsampleStrategy,
                                                    int mColorAccent, int mPrimaryTextColor, int mCardViewColor,
                                                    int mCommentColor) {
         this.glide = glide;
-        this.typeface = typeface;
         this.mPostDetailMarkwon = postDetailMarkwon;
         this.saveMemoryCenterInisdeDownsampleStrategy = saveMemoryCenterInisdeDownsampleStrategy;
         this.mColorAccent = mColorAccent;
@@ -756,10 +750,6 @@ public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapte
 
             this.binding = binding;
 
-            if (typeface != null) {
-                binding.errorTextViewItemGalleryImageInPostFeed.setTypeface(typeface);
-                binding.moreImagesTextViewItemGalleryImageInPostFeed.setTypeface(typeface, Typeface.BOLD);
-            }
             binding.progressBarItemGalleryImageInPostFeed.setIndicatorColor(mColorAccent);
             binding.errorTextViewItemGalleryImageInPostFeed.setTextColor(mPrimaryTextColor);
             binding.errorImageViewItemGalleryImageInPostFeed.setColorFilter(

@@ -62,8 +62,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_marginStart="32dp"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                 </LinearLayout>
 
@@ -91,8 +90,7 @@
                         android:layout_toStartOf="@id/rules_button_post_poll_activity"
                         android:layout_toEndOf="@id/subreddit_icon_gif_image_view_post_poll_activity"
                         android:text="@string/choose_a_subreddit"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/rules_button_post_poll_activity"
@@ -103,8 +101,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:text="@string/rules"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                 </RelativeLayout>
 
@@ -127,7 +124,6 @@
                         android:text="@string/flair"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         android:visibility="gone"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
@@ -142,7 +138,6 @@
                         android:text="@string/spoiler"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
                         app:lib_setShape="rectangle" />
@@ -156,7 +151,6 @@
                         android:text="@string/nsfw"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family"
                         android:visibility="gone"
                         app:lib_setRadius="6dp"
                         app:lib_setRoundedView="true"
@@ -182,8 +176,7 @@
                         android:layout_gravity="center_vertical"
                         android:layout_marginEnd="16dp"
                         android:text="@string/receive_post_reply_notifications"
-                        android:textSize="?attr/font_default"
-                        android:fontFamily="?attr/font_family" />
+                        android:textSize="?attr/font_default" />
 
                     <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
                         android:id="@+id/receive_post_reply_notifications_switch_material_post_poll_activity"
@@ -211,8 +204,7 @@
                     android:nextFocusRight="@id/post_title_edit_text_post_poll_activity"
                     android:padding="16dp"
                     android:textSize="?attr/title_font_18"
-                    android:textStyle="bold"
-                    android:fontFamily="?attr/title_font_family" />
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/post_content_edit_text_post_poll_activity"
@@ -225,8 +217,7 @@
                     android:nextFocusLeft="@id/post_content_edit_text_post_poll_activity"
                     android:nextFocusRight="@id/post_content_edit_text_post_poll_activity"
                     android:padding="16dp"
-                    android:textSize="?attr/content_font_18"
-                    android:fontFamily="?attr/content_font_family" />
+                    android:textSize="?attr/content_font_18" />
 
                 <com.google.android.material.divider.MaterialDivider
                     android:id="@+id/divider_3_post_poll_activity"
@@ -238,8 +229,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="16dp"
-                    android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family" />
+                    android:textSize="?attr/font_default" />
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/voting_length_slider_post_poll_activity"
@@ -268,7 +258,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_1_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_1_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_1_hint" />
 
@@ -290,7 +279,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_2_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_2_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_2_hint" />
 
@@ -312,7 +300,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_3_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_3_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_3_hint" />
 
@@ -334,7 +321,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_4_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_4_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_4_hint" />
 
@@ -356,7 +342,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_5_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_5_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_5_hint" />
 
@@ -378,7 +363,6 @@
                         android:layout_height="wrap_content"
                         android:nextFocusLeft="@id/option_6_text_input_layout_edit_text_post_poll_activity"
                         android:nextFocusRight="@id/option_6_text_input_layout_edit_text_post_poll_activity"
-                        android:fontFamily="?attr/font_family"
                         android:textSize="?attr/font_default"
                         android:hint="@string/option_6_hint" />
 

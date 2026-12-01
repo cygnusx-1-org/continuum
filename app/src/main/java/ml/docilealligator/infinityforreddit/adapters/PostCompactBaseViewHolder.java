@@ -67,10 +67,6 @@ public class PostCompactBaseViewHolder extends PostViewHolder {
     void setupUsernameView(BadgedNameTextView usernameTextView) {
         this.usernameTextView = usernameTextView;
 
-        if (mActivity.typeface != null) {
-            usernameTextView.setTypeface(mActivity.typeface);
-        }
-
         usernameTextView.setOnClickListener(view -> {
             if (!host.canStartActivity()) {
                 return;
@@ -182,33 +178,6 @@ public class PostCompactBaseViewHolder extends PostViewHolder {
 
         if (((ViewGroup) itemView).getLayoutTransition() != null) {
             ((ViewGroup) itemView).getLayoutTransition().setAnimateParentHierarchy(false);
-        }
-
-        if (mActivity.typeface != null) {
-            nameTextView.setTypeface(mActivity.typeface);
-            postTimeTextView.setTypeface(mActivity.typeface);
-            if (typeTextView != null) {
-                typeTextView.setTypeface(mActivity.typeface);
-            }
-            if (spoilerTextView != null) {
-                spoilerTextView.setTypeface(mActivity.typeface);
-            }
-            if (nsfwTextView != null) {
-                nsfwTextView.setTypeface(mActivity.typeface);
-            }
-            if (flairTextView != null) {
-                flairTextView.setTypeface(mActivity.typeface);
-            }
-            if (linkTextView != null) {
-                linkTextView.setTypeface(mActivity.typeface);
-            }
-            upvoteButton.setTypeface(mActivity.typeface);
-            if (commentsCountButton != null) {
-                commentsCountButton.setTypeface(mActivity.typeface);
-            }
-        }
-        if (mActivity.titleTypeface != null) {
-            titleTextView.setTypeface(mActivity.titleTypeface);
         }
 
         applyCompactItemLayoutParams();

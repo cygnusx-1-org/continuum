@@ -163,7 +163,6 @@ class RandomSubredditOptionsActivity : BaseActivity() {
         applyAppBarScrollFlagsIfApplicable(
             binding.collapsingToolbarLayoutRandomSubredditOptionsActivity
         )
-        typeface?.let { Utils.setFontToAllTextViews(binding.root, it) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

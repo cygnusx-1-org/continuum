@@ -25,7 +25,6 @@
             android:paddingEnd="32dp"
             android:textColor="?attr/secondaryTextColor"
             android:textSize="?attr/font_12"
-            android:fontFamily="?attr/font_family"
             android:drawablePadding="48dp" />
 
         <TextView
@@ -40,7 +39,6 @@
             android:text="@string/share_post_link"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_link_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -59,7 +57,6 @@
             android:text="@string/copy_post_link"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_copy_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -78,7 +75,6 @@
             android:text="@string/share_as_image"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_image_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -98,7 +94,6 @@
             android:text="@string/share_with_comments"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_comment_grey_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -117,7 +112,6 @@
             android:paddingEnd="32dp"
             android:textColor="?attr/secondaryTextColor"
             android:textSize="?attr/font_12"
-            android:fontFamily="?attr/font_family"
             android:drawablePadding="48dp"
             android:visibility="gone" />
 
@@ -132,7 +126,6 @@
             android:paddingEnd="32dp"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_link_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -151,7 +144,6 @@
             android:paddingEnd="32dp"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_copy_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -170,7 +162,6 @@
             android:paddingEnd="32dp"
             android:textColor="?attr/secondaryTextColor"
             android:textSize="?attr/font_12"
-            android:fontFamily="?attr/font_family"
             android:drawablePadding="48dp"
             android:visibility="gone" />
 
@@ -186,7 +177,6 @@
             android:text="@string/share_video_link"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_video_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"
@@ -206,7 +196,6 @@
             android:text="@string/copy_video_link"
             android:textColor="?attr/primaryTextColor"
             android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family"
             android:drawableStart="@drawable/ic_copy_day_night_24dp"
             android:drawablePadding="48dp"
             android:clickable="true"

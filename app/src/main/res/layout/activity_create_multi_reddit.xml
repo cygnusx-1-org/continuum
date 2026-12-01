@@ -70,8 +70,7 @@
                         android:paddingEnd="16dp"
                         android:text="@string/multi_reddit_name_explanation"
                         android:textSize="?attr/font_default"
-                        android:textColor="?attr/primaryTextColor"
-                        android:fontFamily="?attr/font_family" />
+                        android:textColor="?attr/primaryTextColor" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/multi_reddit_name_text_input_layout_create_multi_reddit_activity"
@@ -91,7 +90,6 @@
                             android:hint="@string/multi_reddit_name_hint"
                             android:inputType="textMultiLine"
                             android:textSize="?attr/font_default"
-                            android:fontFamily="?attr/font_family"
                             android:maxLength="50" />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -113,8 +111,7 @@
                             android:padding="16dp"
                             android:hint="@string/multi_reddit_description_hint"
                             android:inputType="textMultiLine"
-                            android:textSize="?attr/font_default"
-                            android:fontFamily="?attr/font_family" />
+                            android:textSize="?attr/font_default" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -134,7 +131,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/select_subreddits_and_users"
                     android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family"
                     style="@style/Widget.Material3.Chip.Assist" />
 
                 <com.google.android.material.chip.Chip
@@ -143,7 +139,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/private_multi_reddit"
                     android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family"
                     android:checked="true"
                     style="@style/Widget.Material3.Chip.Filter" />
 

@@ -76,7 +76,6 @@ class BackupSettingsTest {
         for (preferences in listOf(defaultPreferences, sortType, bottomAppBar, security)) {
             preferences.edit().clear().commit()
         }
-        fontsDirectory().deleteRecursively()
 
         database = RedditDataRoomDatabase.createInMemoryForTest(context)
     }
@@ -88,8 +87,6 @@ class BackupSettingsTest {
 
     private fun file(name: String): SharedPreferences =
         context.getSharedPreferences(name, Context.MODE_PRIVATE)
-
-    private fun fontsDirectory(): File = context.getExternalFilesDir("fonts")!!
 
     private fun key(accountName: String?, base: String) = AccountScope.key(accountName, base)
 
@@ -103,11 +100,7 @@ class BackupSettingsTest {
             DocumentsContract.buildTreeDocumentUri(
                 FakeDocumentsProvider.AUTHORITY, FakeDocumentsProvider.ROOT_DOCUMENT_ID),
             database,
-            file("light_theme_test"),
-            file("dark_theme_test"),
-            file("amoled_theme_test"),
             file("scrolled_position_test"),
-            file("main_page_tabs_test"),
             file("proxy_test"),
             file("nsfw_and_spoiler_test"),
             file("post_history_test"),
@@ -263,20 +256,5 @@ class BackupSettingsTest {
         assertEquals(true, backedUp[SharedPreferencesUtils.APP_LOCK])
         assertEquals("60000", backedUp[SharedPreferencesUtils.APP_LOCK_TIMEOUT])
         assertFalse(backedUp.containsKey(SharedPreferencesUtils.LAST_FOREGROUND_TIME))
-    }
-
-    @Test
-    fun `the custom font files are in the backup`() {
-        fontsDirectory().mkdirs()
-        File(fontsDirectory(), "font_family.ttf").writeBytes(byteArrayOf(1, 2, 3))
-        File(fontsDirectory(), "title_font_family.ttf").writeBytes(byteArrayOf(4, 5))
-
-        val zip = backUp()
-
-        for ((name, bytes) in mapOf("font_family.ttf" to byteArrayOf(1, 2, 3), "title_font_family.ttf" to byteArrayOf(4, 5))) {
-            val header = zip.getFileHeader(BuildConfig.VERSION_NAME + "/fonts/" + name)
-            assertNotNull("no font entry named " + name, header)
-            assertTrue(zip.getInputStream(header).use { it.readBytes() }.contentEquals(bytes))
-        }
     }
 }

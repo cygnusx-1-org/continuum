@@ -525,20 +525,6 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
         binding.postLinkEditTextPostLinkActivity.setHintTextColor(secondaryTextColor);
         binding.postContentEditTextPostLinkActivity.setTextColor(primaryTextColor);
         binding.postContentEditTextPostLinkActivity.setHintTextColor(secondaryTextColor);
-        if (typeface != null) {
-            binding.subredditNameTextViewPostLinkActivity.setTypeface(typeface);
-            binding.rulesButtonPostLinkActivity.setTypeface(typeface);
-            binding.receivePostReplyNotificationsTextViewPostLinkActivity.setTypeface(typeface);
-            binding.flairCustomTextViewPostLinkActivity.setTypeface(typeface);
-            binding.spoilerCustomTextViewPostLinkActivity.setTypeface(typeface);
-            binding.nsfwCustomTextViewPostLinkActivity.setTypeface(typeface);
-            binding.postTitleEditTextPostLinkActivity.setTypeface(typeface);
-            binding.suggestTitleButtonPostLinkActivity.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextPostLinkActivity.setTypeface(contentTypeface);
-            binding.postLinkEditTextPostLinkActivity.setTypeface(contentTypeface);
-        }
     }
 
     private void displaySubredditIcon() {

@@ -72,7 +72,7 @@ public class AccountChooserBottomSheetFragment extends LandscapeExpandedRoundedB
 
         Utils.hideKeyboard(activity);
 
-        adapter = new AccountChooserRecyclerViewAdapter(activity, customThemeWrapper, Glide.with(this),
+        adapter = new AccountChooserRecyclerViewAdapter(customThemeWrapper, Glide.with(this),
                 account -> {
                     if (activity instanceof AccountChooserListener) {
                         ((AccountChooserListener) activity).onAccountSelected(account);

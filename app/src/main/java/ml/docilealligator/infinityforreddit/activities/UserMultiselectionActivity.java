@@ -217,9 +217,6 @@ public class UserMultiselectionActivity extends BaseActivity implements Activity
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayoutUsersMultiselectionActivity,
                 binding.collapsingToolbarLayoutSubscribedUsersMultiselectionActivity, binding.toolbarSubscribedUsersMultiselectionActivity);
         binding.errorTextViewSubscribedUsersMultiselectionActivity.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (typeface != null) {
-            binding.errorTextViewSubscribedUsersMultiselectionActivity.setTypeface(typeface);
-        }
     }
 
     @Override

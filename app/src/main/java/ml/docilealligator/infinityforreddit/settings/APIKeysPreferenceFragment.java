@@ -38,13 +38,13 @@ import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.QRCodeScannerActivity;
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontEditTextPreference;
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat;
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedEditTextPreference;
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.AppRestartHelper;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
-public class APIKeysPreferenceFragment extends CustomFontPreferenceFragmentCompat {
+public class APIKeysPreferenceFragment extends ThemedPreferenceFragmentCompat {
 
     private static final String TAG = "APIKeysPrefFragment";
     private static final int CLIENT_ID_LENGTH = 22;
@@ -105,7 +105,7 @@ public class APIKeysPreferenceFragment extends CustomFontPreferenceFragmentCompa
         View preferenceView = super.onCreateView(inflater, container, savedInstanceState);
 
         // Wrap the preference list with a warning banner across the top, matching the
-        // "pending changes" affordance used elsewhere (e.g. CustomizeMainPageTabsFragment).
+        // "pending changes" affordance.
         // The banner stays hidden until a restart-requiring key is edited.
         LinearLayout wrapper = new LinearLayout(requireContext());
         wrapper.setOrientation(LinearLayout.VERTICAL);
@@ -171,7 +171,7 @@ public class APIKeysPreferenceFragment extends CustomFontPreferenceFragmentCompa
     }
 
     private void setupClientIdPreference() {
-        CustomFontEditTextPreference clientIdPref = findPreference(SharedPreferencesUtils.CLIENT_ID_PREF_KEY);
+        ThemedEditTextPreference clientIdPref = findPreference(SharedPreferencesUtils.CLIENT_ID_PREF_KEY);
         if (clientIdPref != null) {
             android.graphics.Typeface robotoMonoMedium = ResourcesCompat.getFont(requireContext(), R.font.roboto_mono_medium);
             if (robotoMonoMedium != null) {

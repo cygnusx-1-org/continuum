@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.preference.ListPreference
 import androidx.preference.SwitchPreference
 import ml.docilealligator.infinityforreddit.R
-import ml.docilealligator.infinityforreddit.customviews.preference.CustomFontPreferenceFragmentCompat
+import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat
 import ml.docilealligator.infinityforreddit.events.ChangeEnableCommentSwipeActionSwitchEvent
 import ml.docilealligator.infinityforreddit.events.ChangeSwipeActionLevelsEvent
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
@@ -16,7 +16,7 @@ import org.greenrobot.eventbus.EventBus
  * defaults, which are also what [SwipeActionPreferences] reads while they are unset -- nothing here
  * follows the post screen.
  */
-class CommentSwipeActionPreferenceFragment : CustomFontPreferenceFragmentCompat() {
+class CommentSwipeActionPreferenceFragment : ThemedPreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.comment_swipe_action_preferences, rootKey)

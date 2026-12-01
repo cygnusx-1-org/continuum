@@ -117,7 +117,7 @@ public class SearchHistoryActivity extends BaseActivity {
 
         mSearchHistoryHandler = new Handler();
 
-        mAdapter = new SearchActivityRecyclerViewAdapter(this, mCustomThemeWrapper,
+        mAdapter = new SearchActivityRecyclerViewAdapter(mCustomThemeWrapper,
                 new SearchActivityRecyclerViewAdapter.ItemOnClickListener() {
                     @Override
                     public void onClick(RecentSearchQuery recentSearchQuery, boolean searchImmediately) {
@@ -206,9 +206,6 @@ public class SearchHistoryActivity extends BaseActivity {
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayoutSearchHistoryActivity,
                 binding.collapsingToolbarLayoutSearchHistoryActivity, binding.toolbarSearchHistoryActivity);
         binding.emptyTextViewSearchHistoryActivity.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (typeface != null) {
-            binding.emptyTextViewSearchHistoryActivity.setTypeface(typeface);
-        }
     }
 
     @Override

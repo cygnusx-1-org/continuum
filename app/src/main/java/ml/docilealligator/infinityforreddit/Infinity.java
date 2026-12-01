@@ -2,22 +2,16 @@ package ml.docilealligator.infinityforreddit;
 
 import android.app.Activity;
 import android.app.Application;
-import android.app.WallpaperColors;
-import android.app.WallpaperManager;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.DefaultLifecycleObserver;
@@ -26,22 +20,16 @@ import androidx.lifecycle.ProcessLifecycleOwner;
 import com.evernote.android.state.StateSaver;
 import com.livefront.bridge.Bridge;
 import com.livefront.bridge.SavedStateHandler;
-import java.io.File;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.account.AccountSettingsMigration;
 import ml.docilealligator.infinityforreddit.account.AnonymousAccountRename;
 import ml.docilealligator.infinityforreddit.activities.LockScreenActivity;
-import ml.docilealligator.infinityforreddit.broadcastreceivers.WallpaperChangeReceiver;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
-import ml.docilealligator.infinityforreddit.customtheme.DefaultTheme;
 import ml.docilealligator.infinityforreddit.events.ChangeAppLockEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNetworkStatusEvent;
 import ml.docilealligator.infinityforreddit.events.ToggleSecureModeEvent;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
 import ml.docilealligator.infinityforreddit.post.FetchImageHostMedia;
 import ml.docilealligator.infinityforreddit.postfilter.PostFilterBlockRecorder;
 import ml.docilealligator.infinityforreddit.randomsubreddit.RandomSubredditRepository;
@@ -49,7 +37,6 @@ import ml.docilealligator.infinityforreddit.reminder.ReminderManager;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.user.UserTags;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
-import ml.docilealligator.infinityforreddit.utils.MaterialYouUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.ShortClipHostUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
@@ -67,12 +54,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
         return instance == null ? null : instance.getApplicationContext();
     }
 
-    @Nullable
-    public Typeface typeface;
-    @Nullable
-    public Typeface titleTypeface;
-    @Nullable
-    public Typeface contentTypeface;
     private AppComponent mAppComponent;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     // Written only from ConnectivityManager's callback thread, which delivers every callback
@@ -96,15 +77,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
     @Inject
     @Named("internal")
     SharedPreferences mInternalSharedPreferences;
-    @Inject
-    @Named("light_theme")
-    SharedPreferences lightThemeSharedPreferences;
-    @Inject
-    @Named("dark_theme")
-    SharedPreferences darkThemeSharedPreferences;
-    @Inject
-    @Named("amoled_theme")
-    SharedPreferences amoledThemeSharedPreferences;
     @Inject
     @Named("user_tags")
     SharedPreferences mUserTagsSharedPreferences;
@@ -131,22 +103,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
             };
 
     /**
-     * Activities take their custom fonts from the typefaces here when they are created, so these
-     * have to follow the font family settings, which recreate the activities after they change.
-     */
-    private final SharedPreferences.OnSharedPreferenceChangeListener fontPreferenceListener =
-            (sharedPreferences, key) -> {
-                // A null key is the whole file cleared: Reset All Settings, which then recreates
-                // the activities with the default fonts.
-                if (key == null
-                        || SharedPreferencesUtils.FONT_FAMILY_KEY.equals(key)
-                        || SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY.equals(key)
-                        || SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY.equals(key)) {
-                    loadCustomFonts();
-                }
-            };
-
-    /**
      * The setting is per-account, and switching accounts finishes the activities without restarting
      * the process, so nothing else would re-read it: the mirror would keep answering with the
      * previous account's choice until the app was killed.
@@ -157,44 +113,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
                     refreshShortClipPreference();
                 }
             };
-
-    /**
-     * Loads the custom font each font family setting selects and drops the ones it no longer does.
-     * When this ran only at startup, switching away from Custom kept the custom font until a restart,
-     * and switching back to it showed the default one.
-     */
-    private void loadCustomFonts() {
-        typeface = loadCustomFont(FontFamily.Custom.name().equals(mSharedPreferences.getString(
-                SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name())), "font_family.ttf");
-        titleTypeface = loadCustomFont(TitleFontFamily.Custom.name().equals(mSharedPreferences.getString(
-                SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name())), "title_font_family.ttf");
-        contentTypeface = loadCustomFont(ContentFontFamily.Custom.name().equals(mSharedPreferences.getString(
-                SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name())), "content_font_family.ttf");
-    }
-
-    @Nullable
-    private Typeface loadCustomFont(boolean selected, String fileName) {
-        if (!selected) {
-            return null;
-        }
-        // Only now: this touches storage, on the main thread at every launch.
-        File fontsDirectory = getExternalFilesDir("fonts");
-        if (fontsDirectory == null) {
-            return null;
-        }
-        File fontFile = new File(fontsDirectory, fileName);
-        if (!fontFile.exists()) {
-            // Custom chosen before a file has been picked. The font screen loads the file once one is.
-            return null;
-        }
-        try {
-            return Typeface.createFromFile(fontFile);
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-            Toast.makeText(this, R.string.unable_to_load_font, Toast.LENGTH_SHORT).show();
-            return null;
-        }
-    }
 
     private void refreshShortClipPreference() {
         ShortClipHostUtils.setInlinePlaybackEnabled(mSharedPreferences.getBoolean(
@@ -213,11 +131,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
         mAppComponent.inject(this);
 
         APIUtils.initConfigurableFields(this);
-
-        // Writes the theme preferences before the first activity reads them; the theme row follows
-        // on the executor.
-        DefaultTheme.applyOnFirstLaunch(this, mSharedPreferences, amoledThemeSharedPreferences,
-                mInternalSharedPreferences, executor, redditDataRoomDatabase);
 
         // ParsePost is static and has no SharedPreferences of its own, so the one setting it needs
         // is mirrored onto ShortClipHostUtils instead of threaded through its eleven call sites.
@@ -254,15 +167,10 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
         AccountSettingsMigration.migrate(this, mInternalSharedPreferences, executor,
                 redditDataRoomDatabase);
 
-        loadCustomFonts();
-        mSharedPreferences.registerOnSharedPreferenceChangeListener(fontPreferenceListener);
 
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityPreCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
-                if (activity instanceof CustomFontReceiver) {
-                    ((CustomFontReceiver) activity).setCustomFont(typeface, titleTypeface, contentTypeface);
-                }
                 // Pre-created where the platform has it: this runs before the activity's own
                 // onCreate, so a screen is on the recorded stack before anything it does there.
                 ResumeState.recordCreated(activity);
@@ -353,34 +261,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
         EventBus.getDefault().register(this);
 
         registerNetworkStatusCallback();
-        registerWallpaperChangeListener();
-
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_MATERIAL_YOU, false)) {
-            int sentryColor = mInternalSharedPreferences.getInt(SharedPreferencesUtils.MATERIAL_YOU_SENTRY_COLOR, 0);
-            boolean sentryColorHasChanged = false;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (sentryColor != getColor(android.R.color.system_accent1_100)) {
-                    sentryColorHasChanged = true;
-                }
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                WallpaperManager wallpaperManager = WallpaperManager.getInstance(this);
-                WallpaperColors wallpaperColors = wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM);
-
-                if (wallpaperColors != null) {
-                    int colorPrimaryInt = wallpaperColors.getPrimaryColor().toArgb();
-                    if (sentryColor != colorPrimaryInt) {
-                        sentryColorHasChanged = true;
-                    }
-                }
-            }
-
-            if (sentryColorHasChanged) {
-                MaterialYouUtils.changeThemeASync(this, executor, new Handler(Looper.getMainLooper()),
-                        redditDataRoomDatabase, customThemeWrapper,
-                        lightThemeSharedPreferences, darkThemeSharedPreferences,
-                        amoledThemeSharedPreferences, mInternalSharedPreferences, null);
-            }
-        }
 
         reminderManager.checkAndSetAllAlarms();
     }
@@ -430,27 +310,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
 
         lastConnectedNetwork = connectedNetwork;
         mainHandler.post(() -> EventBus.getDefault().post(new ChangeNetworkStatusEvent(connectedNetwork)));
-    }
-
-    /**
-     * Material You recolours from the system wallpaper's colours, and MaterialYouUtils can only
-     * read those from API 27 on -- below that a wallpaper change has nothing to recompute. So the
-     * colours-changed listener covers every level where the work is worth doing, and
-     * Intent.ACTION_WALLPAPER_CHANGED, deprecated since API 16, is left on 24-26 alone, where it
-     * is the only signal available.
-     */
-    @SuppressWarnings("deprecation")
-    private void registerWallpaperChangeListener() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            WallpaperManager.getInstance(this).addOnColorsChangedListener((colors, which) -> {
-                if ((which & WallpaperManager.FLAG_SYSTEM) != 0) {
-                    WallpaperChangeReceiver.enqueueMaterialYouWork(this, mSharedPreferences);
-                }
-            }, mainHandler);
-        } else {
-            registerReceiver(new WallpaperChangeReceiver(mSharedPreferences),
-                    new IntentFilter(Intent.ACTION_WALLPAPER_CHANGED));
-        }
     }
 
     @Override

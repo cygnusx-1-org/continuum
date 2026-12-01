@@ -267,9 +267,6 @@ public class FollowedUsersRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
         UserViewHolder(@NonNull ItemSubscribedUserBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.thingNameTextViewItemSubscribedUser.setTypeface(mActivity.typeface);
-            }
             binding.thingNameTextViewItemSubscribedUser.setTextColor(mPrimaryTextColor);
 
             itemView.setOnClickListener(view -> {
@@ -386,9 +383,6 @@ public class FollowedUsersRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
         FavoriteUsersDividerViewHolder(@NonNull ItemFavoriteThingDividerBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.dividerTextViewItemFavoriteThingDivider.setTypeface(mActivity.typeface);
-            }
             binding.dividerTextViewItemFavoriteThingDivider.setText(R.string.favorites);
             binding.dividerTextViewItemFavoriteThingDivider.setTextColor(mSecondaryTextColor);
         }
@@ -400,9 +394,6 @@ public class FollowedUsersRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
         AllUsersDividerViewHolder(@NonNull ItemFavoriteThingDividerBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            if (mActivity.typeface != null) {
-                binding.dividerTextViewItemFavoriteThingDivider.setTypeface(mActivity.typeface);
-            }
             binding.dividerTextViewItemFavoriteThingDivider.setText(R.string.all);
             binding.dividerTextViewItemFavoriteThingDivider.setTextColor(mSecondaryTextColor);
         }

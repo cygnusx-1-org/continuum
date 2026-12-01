@@ -23,7 +23,6 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:text="@string/uploaded_images"
-            android:fontFamily="?attr/font_family"
             android:textSize="?attr/font_18"
             android:textColor="?attr/primaryTextColor" />
 
@@ -34,7 +33,6 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:text="@string/uploaded_images_explanation"
-            android:fontFamily="?attr/font_family"
             android:textSize="?attr/font_default"
             android:textColor="?attr/secondaryTextColor" />
 

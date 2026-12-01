@@ -266,11 +266,6 @@ public class SubredditListingRecyclerViewAdapter extends PagedListAdapter<Subred
             if (isMultiSelection) {
                 binding.checkboxItemSubredditListing.setVisibility(View.VISIBLE);
             }
-
-            if (activity.typeface != null) {
-                binding.subredditNameTextViewItemSubredditListing.setTypeface(activity.typeface);
-                binding.subscriberCountTextViewItemSubredditListing.setTypeface(activity.typeface);
-            }
         }
     }
 
@@ -285,11 +280,6 @@ public class SubredditListingRecyclerViewAdapter extends PagedListAdapter<Subred
             binding.errorTextViewItemFooterError.setTextColor(secondaryTextColor);
             binding.retryButtonItemFooterError.setBackgroundTintList(ColorStateList.valueOf(colorPrimaryLightTheme));
             binding.retryButtonItemFooterError.setTextColor(buttonTextColor);
-
-            if (activity.typeface != null) {
-                binding.retryButtonItemFooterError.setTypeface(activity.typeface);
-                binding.errorTextViewItemFooterError.setTypeface(activity.typeface);
-            }
         }
     }
 

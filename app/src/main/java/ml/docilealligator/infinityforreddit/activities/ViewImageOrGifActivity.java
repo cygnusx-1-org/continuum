@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
@@ -47,7 +46,6 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
-import ml.docilealligator.infinityforreddit.CustomFontReceiver;
 import ml.docilealligator.infinityforreddit.ImageOkHttpClient;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
@@ -64,12 +62,7 @@ import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrConfig;
 import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrPosition;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImageOrGifBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
-import ml.docilealligator.infinityforreddit.font.ContentFontFamily;
-import ml.docilealligator.infinityforreddit.font.ContentFontStyle;
-import ml.docilealligator.infinityforreddit.font.FontFamily;
-import ml.docilealligator.infinityforreddit.font.FontStyle;
-import ml.docilealligator.infinityforreddit.font.TitleFontFamily;
-import ml.docilealligator.infinityforreddit.font.TitleFontStyle;
+import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
@@ -83,7 +76,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 public class ViewImageOrGifActivity extends AppCompatActivity
-        implements SetAsWallpaperCallback, CustomFontReceiver, Restorable {
+        implements SetAsWallpaperCallback, Restorable {
 
     /** How far the user had turned the image. See {@link #saveResumeState}. */
     private static final String STATE_RESUME_ROTATION = "RRO";
@@ -117,8 +110,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     private boolean isGif = true;
     private boolean isApng = false;
     private boolean isNsfw;
-    @Nullable
-    private Typeface typeface;
     private Handler handler;
     private ActivityViewImageOrGifBinding binding;
     private int currentRotation = 0; // Track current rotation in degrees (0, 90, 180, 270)
@@ -134,23 +125,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
         getTheme().applyStyle(R.style.Theme_Normal, true);
 
-        getTheme().applyStyle(FontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.FONT_SIZE_KEY, FontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_SIZE_KEY, TitleFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontStyle.valueOf(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_SIZE_KEY, ContentFontStyle.Normal.name()))).getResId(), true);
-
-        getTheme().applyStyle(FontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(TitleFontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()))).getResId(), true);
-
-        getTheme().applyStyle(ContentFontFamily.of(Objects.requireNonNull(mSharedPreferences
-                .getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()))).getResId(), true);
+        TextSize.applyTo(getTheme(), mSharedPreferences);
 
         BigImageViewer.initialize(GlideImageLoader.with(this.getApplicationContext(),
                 ImageOkHttpClient.get(this.getApplicationContext())));
@@ -410,9 +385,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_image_or_gif_activity, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(typeface, menu.getItem(i), null);
-        }
         if (!isGif && !isApng) {
             menu.findItem(R.id.action_set_wallpaper_view_image_or_gif_activity).setVisible(true);
         }
@@ -672,11 +644,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         EventBus.getDefault().unregister(this);
         BigImageViewer.imageLoader().cancelAll();
         super.onDestroy();
-    }
-
-    @Override
-    public void setCustomFont(@Nullable Typeface typeface, @Nullable Typeface titleTypeface, @Nullable Typeface contentTypeface) {
-        this.typeface = typeface;
     }
 
     @Subscribe

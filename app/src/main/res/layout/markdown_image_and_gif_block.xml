@@ -29,7 +29,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:fontFamily="?attr/font_family"
             android:gravity="center"
             android:text="@string/error_loading_image_tap_to_retry"
             android:textSize="?attr/font_default"
@@ -44,7 +43,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:layout_gravity="center_horizontal"
-        android:fontFamily="?attr/font_family"
         android:gravity="center"
         android:textSize="?attr/font_default"
         android:visibility="gone" />

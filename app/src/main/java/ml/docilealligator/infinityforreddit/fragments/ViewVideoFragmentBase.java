@@ -9,7 +9,6 @@ import android.app.job.JobScheduler;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.os.Build;
@@ -110,9 +109,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
 
     protected abstract String getVideoUrl();
 
-    @Nullable
-    protected abstract Typeface getTypeface();
-
     protected abstract void setActionBarHidden(boolean hidden);
 
     /** Takes the 1-based position and the count: "Video %1$d of %2$d". */
@@ -135,11 +131,6 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         binding = inflateBinding(inflater, container);
 
         inject(((Infinity) activity.getApplication()).getAppComponent());
-
-        Typeface typeface = getTypeface();
-        if (typeface != null) {
-            binding.getTitleTextView().setTypeface(typeface);
-        }
 
         activity.setVolumeControlStream(AudioManager.STREAM_MUSIC);
 

@@ -242,13 +242,6 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
         binding.postTitleTextViewEditPostActivity.setTextColor(mCustomThemeWrapper.getPostTitleColor());
         binding.dividerEditPostActivity.setBackgroundColor(mCustomThemeWrapper.getPostTitleColor());
         binding.postContentEditTextEditPostActivity.setTextColor(mCustomThemeWrapper.getPostContentColor());
-
-        if (titleTypeface != null) {
-            binding.postTitleTextViewEditPostActivity.setTypeface(titleTypeface);
-        }
-        if (contentTypeface != null) {
-            binding.postContentEditTextEditPostActivity.setTypeface(contentTypeface);
-        }
     }
 
     @Override

@@ -40,7 +40,7 @@ class AccountScopedScreenKeysTest {
      */
     private val containerTypes = setOf(
         "PreferenceScreen",
-        "CustomFontPreferenceCategory",
+        "ThemedPreferenceCategory",
     )
 
     /**
@@ -49,10 +49,6 @@ class AccountScopedScreenKeysTest {
      * widget type, because the same widget stores a value elsewhere on these same screens.
      */
     private val clickTargets = setOf(
-        "customize_light_theme",
-        "customize_dark_theme",
-        "customize_amoled_theme",
-        "manage_themes",
         "copy_settings_from_account",
         "reset_account_settings",
         "delete_account_subreddits",
@@ -190,7 +186,7 @@ class AccountScopedScreenKeysTest {
      * The fragments the settings root links to under a heading whose screens are per-account.
      *
      * Two headings, not one: Theme sits under its own "Themes" heading now, but everything on it
-     * -- the theme mode, the amoled switch, Material You -- is still stored per account. A crawl
+     * -- the theme mode, the amoled switch -- is still stored per account. A crawl
      * that followed only "Account" would have stopped guarding those the moment they moved.
      */
     private fun fragmentsUnderThisAccount(): List<String> {
@@ -203,7 +199,7 @@ class AccountScopedScreenKeysTest {
         val fragments = mutableListOf<String>()
         var underThisAccount = false
         forEachStartTag(R.xml.main_preferences) { tag, parser ->
-            if (tag == "CustomFontPreferenceCategory") {
+            if (tag == "ThemedPreferenceCategory") {
                 underThisAccount = attributeResourceOf(parser, "title") in perAccountGroups
             } else if (underThisAccount) {
                 attributeOf(parser, "fragment")?.let(fragments::add)
