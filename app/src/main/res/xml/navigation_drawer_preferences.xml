@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.MainFeedsPreference
+        app:key="main_feeds"
+        app:title="@string/settings_main_feeds_title"
+        app:summary="@string/settings_main_feeds_summary" />
+
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="false"
         app:key="show_avatar_on_the_right"

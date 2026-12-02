@@ -521,6 +521,11 @@ public class SharedPreferencesUtils {
     public static final String SHOW_NSFW_TOGGLE_IN_NAVIGATION_DRAWER = "show_nsfw_toggle_in_navigation_drawer";
     public static final String SHOW_THUMBNAIL_ON_THE_LEFT_TOGGLE_IN_NAVIGATION_DRAWER = "show_thumbnail_on_the_left_toggle_in_navigation_drawer";
     public static final String SHOW_RESUME_TOGGLE_IN_NAVIGATION_DRAWER = "show_resume_toggle_in_navigation_drawer";
+    // The main page's feeds: the order they are listed in, and which of them are hidden. See
+    // MainFeedSettings.
+    public static final String MAIN_FEEDS = "main_feeds";
+    public static final String MAIN_FEED_ORDER = "main_feed_order";
+    public static final String MAIN_FEED_HIDDEN = "main_feed_hidden";
 
     public static final String POST_DETAILS_SHARED_PREFERENCES_FILE = "ml.docilealligator.infinityforreddit.post_details";
     public static final String SEPARATE_POST_AND_COMMENTS_IN_PORTRAIT_MODE = "separate_post_and_comments_in_portrait_mode";

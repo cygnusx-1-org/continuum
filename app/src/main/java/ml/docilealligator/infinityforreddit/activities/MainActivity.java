@@ -58,6 +58,8 @@ import com.google.android.material.badge.ExperimentalBadgeUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -96,6 +98,7 @@ import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent;
 import ml.docilealligator.infinityforreddit.events.ShowThumbnailOnTheLeftInCompactLayoutEvent;
 import ml.docilealligator.infinityforreddit.events.SwitchAccountEvent;
 import ml.docilealligator.infinityforreddit.feed.MainFeed;
+import ml.docilealligator.infinityforreddit.feed.MainFeedSettings;
 import ml.docilealligator.infinityforreddit.fragments.PostFragment;
 import ml.docilealligator.infinityforreddit.message.FetchMessage;
 import ml.docilealligator.infinityforreddit.message.InboxCount;
@@ -227,6 +230,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     @Nullable
     private String mNewAccountName;
     private final FeedResumeState resumeFeed = new FeedResumeState();
+    /** The feeds the main page shows, in order; the first is the one the app opens on. */
+    private List<MainFeed> feeds = Collections.singletonList(MainFeed.HOME);
     @Nullable
     private String resumeFeedName;
     /**
@@ -419,8 +424,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             public void handleOnBackPressed() {
                 if (binding.drawerLayout.isOpen()) {
                     binding.drawerLayout.close();
-                } else if (currentFeed() != MainFeed.HOME) {
-                    showFeed(MainFeed.HOME);
+                } else if (currentFeed() != feeds.get(0)) {
+                    showFeed(feeds.get(0));
                 } else {
                     if (mBackButtonAction == SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION_CONFIRM_EXIT) {
                         new MaterialAlertDialogBuilder(MainActivity.this, R.style.MaterialAlertDialogTheme)
@@ -922,6 +927,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         binding.navDrawerRecyclerViewMainActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         binding.navDrawerRecyclerViewMainActivity.setAdapter(adapter.getConcatAdapter());
 
+        feeds = MainFeedSettings.visible(mNavigationDrawerSharedPreferences);
         sectionsPagerAdapter = new SectionsPagerAdapter(this);
         binding.includedAppBar.viewPagerMainActivity.setAdapter(sectionsPagerAdapter);
         // The feeds are picked from the navigation drawer.
@@ -1266,9 +1272,23 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     public void onChangeNavigationDrawerSectionsEvent(ChangeNavigationDrawerSectionsEvent event) {
         if (adapter != null) {
             adapter.refreshNavigationDrawerSections(mNavigationDrawerSharedPreferences);
+            applyMainFeeds();
             // The number of Recents is one of these settings.
             refreshRecents();
         }
+    }
+
+    /** Follows a change to which feeds are offered, or in what order, without a restart. */
+    private void applyMainFeeds() {
+        List<MainFeed> updated = MainFeedSettings.visible(mNavigationDrawerSharedPreferences);
+        if (sectionsPagerAdapter == null || updated.equals(feeds)) {
+            return;
+        }
+        MainFeed shown = currentFeed();
+        feeds = updated;
+        sectionsPagerAdapter.notifyDataSetChanged();
+        binding.includedAppBar.viewPagerMainActivity.setCurrentItem(Math.max(0, feeds.indexOf(shown)), false);
+        displayFeedNameInToolbar();
     }
 
     @Subscribe
@@ -1388,19 +1408,20 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
     /** Move to the feed a resume asked for. */
     private void showResumedFeed() {
-        for (MainFeed feed : MainFeed.values()) {
+        for (MainFeed feed : feeds) {
             if (feed.name().equals(resumeFeedName)) {
-                binding.includedAppBar.viewPagerMainActivity.setCurrentItem(feed.ordinal(), false);
+                binding.includedAppBar.viewPagerMainActivity.setCurrentItem(feeds.indexOf(feed), false);
             }
         }
     }
 
     private MainFeed currentFeed() {
-        return MainFeed.values()[binding.includedAppBar.viewPagerMainActivity.getCurrentItem()];
+        return feeds.get(binding.includedAppBar.viewPagerMainActivity.getCurrentItem());
     }
 
+    /** Shows a feed, or the first one when the user has hidden it. */
     private void showFeed(MainFeed feed) {
-        binding.includedAppBar.viewPagerMainActivity.setCurrentItem(feed.ordinal(), false);
+        binding.includedAppBar.viewPagerMainActivity.setCurrentItem(Math.max(0, feeds.indexOf(feed)), false);
         binding.includedAppBar.appbarLayoutMainActivity.setExpanded(true, false);
     }
 
@@ -1506,7 +1527,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         @NonNull
         @Override
         public Fragment createFragment(int position) {
-            MainFeed feed = MainFeed.values()[position];
+            MainFeed feed = feeds.get(position);
             PostFragment fragment = new PostFragment();
             Bundle bundle = new Bundle();
             String subredditName = feed.getSubredditName();
@@ -1528,11 +1549,27 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
         @Override
         public int getItemCount() {
-            return MainFeed.values().length;
+            return feeds.size();
         }
 
-        // FragmentStateAdapter stores fragments in the FragmentManager under "f" + item id, and the
-        // item id of a fixed list is the position.
+        // The ids belong to the feeds rather than to their positions, so a feed keeps its fragment
+        // when the user reorders or hides the others.
+        @Override
+        public long getItemId(int position) {
+            return feeds.get(position).ordinal();
+        }
+
+        @Override
+        public boolean containsItem(long itemId) {
+            for (MainFeed feed : feeds) {
+                if (feed.ordinal() == itemId) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // FragmentStateAdapter stores fragments in the FragmentManager under "f" + item id.
         @Nullable
         private Fragment rawFragmentAtPosition(int position) {
             if (fragmentManager == null) {

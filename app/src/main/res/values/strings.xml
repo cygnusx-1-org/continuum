@@ -735,6 +735,10 @@
     <string name="settings_navigation_drawer_title">Navigation Drawer</string>
     <string name="settings_collapse_account_section_title">Collapse Account Section</string>
     <string name="settings_collapse_reddit_section_title">Collapse Reddit Section</string>
+    <string name="settings_main_feeds_title">Main Feeds</string>
+    <string name="settings_main_feeds_summary">Drag to reorder, and use the switches to hide the ones you don\'t want. The first one opens when the app starts.</string>
+    <string name="settings_main_feeds_drag_handle">Drag to reorder</string>
+    <string name="settings_main_feeds_opens_first">Opens first</string>
     <string name="settings_drawer_recents_section_title">Recents Section</string>
     <string name="settings_drawer_favorites_section_title">Favorite Subreddits Section</string>
     <string name="settings_drawer_subscribed_section_title">Subscribed Subreddits Section</string>

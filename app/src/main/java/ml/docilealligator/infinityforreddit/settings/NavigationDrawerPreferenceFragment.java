@@ -10,6 +10,7 @@ import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreference;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.adapters.navigationdrawer.DrawerSection;
+import ml.docilealligator.infinityforreddit.customviews.preference.MainFeedsPreference;
 import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
 import ml.docilealligator.infinityforreddit.events.ChangeHideKarmaEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNavigationDrawerSectionsEvent;
@@ -33,6 +34,12 @@ public class NavigationDrawerPreferenceFragment extends ThemedPreferenceFragment
             }
         }
         setPreferencesFromResource(R.xml.navigation_drawer_preferences, rootKey);
+
+        MainFeedsPreference mainFeeds = findPreference(SharedPreferencesUtils.MAIN_FEEDS);
+        if (mainFeeds != null && drawerPreferences != null) {
+            mainFeeds.attach(drawerPreferences, () ->
+                    EventBus.getDefault().post(new ChangeNavigationDrawerSectionsEvent()));
+        }
 
         SwitchPreference showAvatarOnTheRightSwitch = findPreference(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT);
         SwitchPreference hideKarmaSwitch = findPreference(SharedPreferencesUtils.HIDE_ACCOUNT_KARMA_NAV_BAR);

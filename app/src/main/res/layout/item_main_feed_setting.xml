@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/image_view_drag_handle_item_main_feed_setting"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/settings_main_feeds_drag_handle"
+        android:padding="12dp"
+        android:src="@drawable/ic_drag_handle_day_night_24dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_view_name_item_main_feed_setting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="?attr/font_default" />
+
+        <TextView
+            android:id="@+id/text_view_opens_first_item_main_feed_setting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_main_feeds_opens_first"
+            android:textSize="?attr/font_default" />
+
+    </LinearLayout>
+
+    <ml.docilealligator.infinityforreddit.customviews.ThemedMaterialSwitch
+        android:id="@+id/switch_item_main_feed_setting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

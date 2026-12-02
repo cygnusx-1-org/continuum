@@ -14,6 +14,7 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.feed.MainFeed;
+import ml.docilealligator.infinityforreddit.feed.MainFeedSettings;
 import ml.docilealligator.infinityforreddit.recentsubreddits.RecentSubreddits;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -53,7 +54,8 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                         NavigationDrawerRecyclerViewMergedAdapter.this.closeAccountManagement(false);
                     }
                 });
-        feedSectionRecyclerViewAdapter = new FeedSectionRecyclerViewAdapter(customThemeWrapper, itemClickListener);
+        feedSectionRecyclerViewAdapter = new FeedSectionRecyclerViewAdapter(customThemeWrapper,
+                MainFeedSettings.visible(navigationDrawerSharedPreferences), itemClickListener);
         accountSectionRecyclerViewAdapter = new AccountSectionRecyclerViewAdapter(baseActivity, customThemeWrapper,
                 navigationDrawerSharedPreferences, !accountName.equals(Account.ANONYMOUS_ACCOUNT),
                 itemClickListener);
@@ -181,6 +183,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
     // Re-reads the section settings and applies them live to each section,
     // so the navigation drawer updates without an app restart.
     public void refreshNavigationDrawerSections(SharedPreferences navigationDrawerSharedPreferences) {
+        feedSectionRecyclerViewAdapter.setFeeds(MainFeedSettings.visible(navigationDrawerSharedPreferences));
         accountSectionRecyclerViewAdapter.setCollapseAccountSection(
                 navigationDrawerSharedPreferences.getBoolean(SharedPreferencesUtils.COLLAPSE_ACCOUNT_SECTION, false));
         redditSectionRecyclerViewAdapter.setCollapseRedditSection(
