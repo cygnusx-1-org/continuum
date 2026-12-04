@@ -2145,9 +2145,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
             return;
         }
 
-        int nextParentPosition = viewPostDetailFragmentViewModel.getNextParentCommentPosition(
-                topCommentPosition(layoutManager)
-        );
+        int nextParentPosition = findTopLevelComment(topCommentPosition(layoutManager), true);
         if (nextParentPosition < 0) {
             return;
         }
@@ -2167,9 +2165,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
             return;
         }
 
-        int previousParentPosition = viewPostDetailFragmentViewModel.getPreviousParentCommentPosition(
-                topCommentPosition(layoutManager)
-        );
+        int previousParentPosition = findTopLevelComment(topCommentPosition(layoutManager), false);
         if (previousParentPosition < 0) {
             return;
         }
@@ -2180,6 +2176,36 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         }
 
         jumpToPosition(recyclerView, layoutManager, absoluteParentPosition, 0);
+    }
+
+    /**
+     * The nearest top-level comment after (or before) {@code from}, as an index into the adapter's
+     * list, or -1. Searches the list the adapter is showing, not the view model's: the two differ
+     * for a moment after a collapse or expand, while the diff is still being applied, and indices
+     * taken from one and searched in the other skip or repeat comments. "Load more" and "continue
+     * thread" rows are not comments, so they are never a landing spot.
+     */
+    private int findTopLevelComment(int from, boolean forward) {
+        List<Comment> shown = mCommentsAdapter.getCurrentList();
+        if (forward) {
+            for (int i = Math.max(from + 1, 0); i < shown.size(); i++) {
+                if (isTopLevelComment(shown.get(i))) {
+                    return i;
+                }
+            }
+        } else {
+            for (int i = Math.min(from, shown.size()) - 1; i >= 0; i--) {
+                if (isTopLevelComment(shown.get(i))) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static boolean isTopLevelComment(@Nullable Comment comment) {
+        return comment != null && comment.getDepth() == 0
+                && comment.getPlaceholderType() == Comment.NOT_PLACEHOLDER;
     }
 
     /**

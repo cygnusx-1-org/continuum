@@ -2516,35 +2516,6 @@ class ViewPostDetailFragmentViewModelNew(
         }
     }
 
-    fun getNextParentCommentPosition(currentPosition: Int): Int {
-        _dataState.value.comments?.let {
-            if (!it.isEmpty()) {
-                for (i in currentPosition + 1..<it.size) {
-                    if (it[i].depth == 0) {
-                        return i
-                    }
-                }
-            }
-        }
-
-        return -1
-    }
-
-    fun getPreviousParentCommentPosition(currentPosition: Int): Int {
-        _dataState.value.comments?.let {
-            if (!it.isEmpty()) {
-                // The caller counts in the adapter's list, which can briefly run ahead of this one.
-                for (i in minOf(currentPosition, it.size) - 1 downTo 0) {
-                    if (it[i].depth == 0) {
-                        return i
-                    }
-                }
-            }
-        }
-
-        return -1
-    }
-
     fun getParentCommentPosition(currentPosition: Int, currentDepth: Int): Int {
         _dataState.value.comments?.let {
             if (!it.isEmpty()) {
