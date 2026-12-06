@@ -35,6 +35,11 @@ public class Constants {
         return CONTINUUM_ALL_SUBREDDIT.equalsIgnoreCase(subredditName);
     }
 
+    /** True when {@code subredditName} is r/popular, in any casing. */
+    public static boolean isPopular(@Nullable String subredditName) {
+        return POPULAR_SUBREDDIT.equalsIgnoreCase(subredditName);
+    }
+
     /**
      * True for the undifferentiated firehose feeds — r/all, r/popular and
      * {@link #CONTINUUM_ALL_SUBREDDIT}. These carry posts from subreddits the user never chose, so

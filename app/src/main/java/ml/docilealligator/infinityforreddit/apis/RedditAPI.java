@@ -319,6 +319,17 @@ public interface RedditAPI {
     ListenableFuture<Response<String>> getSubredditBestPostsListenableFuture(@Path("subredditName") @Nullable String subredditName, @Path("sortType") SortType.Type sortType,
                                                                              @Query("t") @Nullable SortType.Time sortTime, @Query("after") @Nullable String lastItem, @Query("limit") int limit);
 
+    /**
+     * A listing narrowed to one country with {@code geo_filter}. Reddit only honours the filter
+     * for its own website's token, so this goes out with that token rather than the account's: see
+     * {@code PopularGeoFetcher}.
+     */
+    @GET("r/{subredditName}/{sortType}.json?raw_json=1&always_show_media=1&sr_detail=1")
+    Call<String> getSubredditPostsWithGeoFilter(@Path("subredditName") String subredditName, @Path("sortType") SortType.Type sortType,
+                                                @Query("t") @Nullable SortType.Time sortTime, @Query("after") @Nullable String lastItem,
+                                                @Query("limit") int limit, @Query("geo_filter") String geoFilter,
+                                                @HeaderMap Map<String, String> headers);
+
     @GET("r/{subredditName}/{sortType}.json?raw_json=1&always_show_media=1&sr_detail=1")
     ListenableFuture<Response<String>> getAnonymousFrontPageOrMultiredditPostsListenableFuture(@Path("subredditName") @Nullable String subredditName, @Path("sortType") SortType.Type sortType,
                                                                              @Query("t") @Nullable SortType.Time sortTime, @Query("after") @Nullable String lastItem, @Query("limit") int limit,

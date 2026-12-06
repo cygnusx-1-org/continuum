@@ -45,6 +45,7 @@ import ml.docilealligator.infinityforreddit.activities.PostTextActivity;
 import ml.docilealligator.infinityforreddit.activities.PostVideoActivity;
 import ml.docilealligator.infinityforreddit.activities.RandomSubredditOptionsActivity;
 import ml.docilealligator.infinityforreddit.activities.RecentlyVisitedActivity;
+import ml.docilealligator.infinityforreddit.activities.RedditWebSignInActivity;
 import ml.docilealligator.infinityforreddit.activities.ReminderListingActivity;
 import ml.docilealligator.infinityforreddit.activities.ReportActivity;
 import ml.docilealligator.infinityforreddit.activities.RulesActivity;
@@ -211,6 +212,8 @@ public interface AppComponent {
     void inject(SearchActivity searchActivity);
 
     void inject(RandomSubredditOptionsActivity randomSubredditOptionsActivity);
+
+    void inject(RedditWebSignInActivity redditWebSignInActivity);
 
     void inject(SearchHistoryActivity searchHistoryActivity);
 

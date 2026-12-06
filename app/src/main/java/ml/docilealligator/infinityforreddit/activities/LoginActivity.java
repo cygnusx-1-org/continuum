@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -15,6 +16,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
@@ -22,14 +24,12 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.webkit.WebViewCompat;
-import androidx.webkit.WebViewFeature;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -42,6 +42,8 @@ import ml.docilealligator.infinityforreddit.account.FetchMyInfo;
 import ml.docilealligator.infinityforreddit.apis.RedditAPI;
 import ml.docilealligator.infinityforreddit.asynctasks.ParseAndInsertNewAccount;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
+import ml.docilealligator.infinityforreddit.customviews.RedditLoginPage;
+import ml.docilealligator.infinityforreddit.customviews.WebViewRenderProcessGone;
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase;
 import ml.docilealligator.infinityforreddit.databinding.ActivityLoginBinding;
 import ml.docilealligator.infinityforreddit.events.NewUserLoggedInEvent;
@@ -142,9 +144,7 @@ public class LoginActivity extends BaseActivity {
 
         String userAgent = binding.webviewLoginActivity.getSettings().getUserAgentString();
         Log.d("LoginActivity", "Default WebView user agent: " + userAgent);
-        String chromeUserAgent = userAgent
-                .replace("; wv)", ")")
-                .replace("Version/4.0 ", "");
+        String chromeUserAgent = RedditLoginPage.chromeUserAgent(binding.webviewLoginActivity.getSettings());
         binding.webviewLoginActivity.getSettings().setUserAgentString(chromeUserAgent);
         Log.d("LoginActivity", "Overridden WebView user agent: " + chromeUserAgent);
         Log.d("LoginActivity", "App user agent (APIUtils.USER_AGENT, unused by WebView): " + APIUtils.USER_AGENT);
@@ -181,33 +181,7 @@ public class LoginActivity extends BaseActivity {
 
         binding.webviewLoginActivity.addJavascriptInterface(new JsRequestLogger(), "AndroidLogger");
 
-        // Hide Reddit's cookie consent wrapper before any page script runs. It can appear
-        // behind the login form and steal focus from inputs. Inject at document-start so the
-        // CSS rule + MutationObserver land before Reddit's own scripts mount the element.
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            WebViewCompat.addDocumentStartJavaScript(
-                    binding.webviewLoginActivity,
-                    "(function(){"
-                            + "var ID='data-protection-consent-wrapper';"
-                            + "var addStyle=function(){"
-                            + "if(document.getElementById('_dpcStyle'))return;"
-                            + "var s=document.createElement('style');"
-                            + "s.id='_dpcStyle';"
-                            + "s.textContent='#'+ID+'{display:none!important}';"
-                            + "(document.head||document.documentElement||document)"
-                            + ".appendChild(s);"
-                            + "};"
-                            + "var kill=function(){"
-                            + "var el=document.getElementById(ID);"
-                            + "if(el)el.remove();"
-                            + "};"
-                            + "addStyle();kill();"
-                            + "new MutationObserver(function(){addStyle();kill();})"
-                            + ".observe(document.documentElement||document,"
-                            + "{childList:true,subtree:true});"
-                            + "})()",
-                    Collections.singleton("https://*.reddit.com"));
-        }
+        RedditLoginPage.hideConsentBanner(binding.webviewLoginActivity);
 
         binding.webviewLoginActivity.loadUrl(url);
         binding.webviewLoginActivity.setWebViewClient(new WebViewClient() {
@@ -308,6 +282,14 @@ public class LoginActivity extends BaseActivity {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
+            }
+
+            // Unhandled, a crashed or killed renderer takes the whole app down.
+            @RequiresApi(Build.VERSION_CODES.O)
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                WebViewRenderProcessGone.closeScreen(LoginActivity.this, view);
+                return true;
             }
 
             @Override

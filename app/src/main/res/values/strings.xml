@@ -108,6 +108,14 @@
     <string name="action_playback_speed">Playback Speed</string>
     <string name="action_contact_mods">Contact Mods</string>
     <string name="action_more_options">More Options</string>
+    <string name="action_popular_country">Country: %1$s</string>
+    <string name="popular_country_dialog_title">Popular in</string>
+    <string name="popular_country_everywhere">Everywhere</string>
+    <string name="popular_country_unsupported">Choosing a country needs a newer Android System WebView</string>
+    <string name="load_posts_error_popular_country">Could not load Popular for this country.\nTap to retry.</string>
+    <string name="action_popular_country_best_and_hot_only">Country: %1$s (Best and Hot only)</string>
+    <string name="load_posts_error_popular_sign_in">Popular in %1$s needs this account\'s Web login.\nTap to log in.</string>
+    <string name="reddit_web_sign_in_explanation">Reddit only shows Popular by country, with your votes and saves, to its own website. Sign in here as u/%1$s, and continuum will use this sign-in only to load Popular.</string>
     <string name="action_add_to_home_screen">Add to Home screen</string>
     <string name="action_reset_fab_position">Reset FAB position</string>
     <string name="action_download_all_gallery_media">Download All Gallery Media</string>
@@ -137,6 +145,7 @@
     <string name="oauth_error_login_page">Login failed — Reddit returned an error instead of completing login. Check your client ID and redirect URI in Settings.</string>
     <string name="oauth_error_redirect_uri_unregistered">The redirect URI \"%1$s\" can\'t be received by a browser — no matching handler is registered in this app. Use the WebView login method instead, or set a supported redirect URI in Settings.</string>
     <string name="something_went_wrong">Something went wrong. Try again later.</string>
+    <string name="webview_render_process_gone">The page stopped working</string>
     <string name="access_denied">Access denied</string>
     <string name="parse_user_info_error">Error occurred when parsing the user info</string>
     <string name="no_system_webview_error">Error opening System\'s WebView</string>
@@ -437,6 +446,8 @@
 
     <string name="add_account">Add an account</string>
     <string name="anonymous_account">Anonymous</string>
+    <string name="web_login">Web login</string>
+    <string name="web_log_out">Web log out</string>
     <string name="log_out">Log out</string>
     <string name="press_here_to_login">Press here to login</string>
     <string name="login_first">Login first</string>

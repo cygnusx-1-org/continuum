@@ -207,6 +207,9 @@ public class SharedPreferencesUtils {
     // already loaded. Overrides SAVE_FRONT_PAGE_SCROLLED_POSITION on Home when both are on: that
     // one skips past what was read, this one goes back to it.
     public static final String RESUME_WHERE_I_LEFT_OFF = "resume_where_i_left_off";
+    // The country r/popular is narrowed to, as Reddit's geo_filter code ("DE"). Absent or empty is
+    // Everywhere. One value for every Popular feed in the app, like the website's own dropdown.
+    public static final String POPULAR_GEO_FILTER = "popular_geo_filter";
     public static final String DATA_SAVING_MODE_PREFERENCE = "data_saving_mode_preference";
     public static final String DATA_SAVING_MODE = "data_saving_mode";
     public static final String DATA_SAVING_MODE_OFF = "0";

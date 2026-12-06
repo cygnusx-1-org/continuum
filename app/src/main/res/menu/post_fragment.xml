@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- r/popular only; PostFragment hides it everywhere else and fills in the country. -->
+    <item
+        android:id="@+id/action_popular_country_post_fragment"
+        android:orderInCategory="98"
+        android:title="@string/popular_country_dialog_title"
+        app:showAsAction="never" />
+
     <item
         android:id="@+id/action_shadowbox_mode_post_fragment"
         android:orderInCategory="99"

@@ -34,6 +34,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.transition.AutoTransition;
 import androidx.transition.TransitionManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -57,6 +58,7 @@ import ml.docilealligator.infinityforreddit.activities.AccountSavedThingActivity
 import ml.docilealligator.infinityforreddit.activities.ActivityToolbarInterface;
 import ml.docilealligator.infinityforreddit.activities.CustomizePostFilterActivity;
 import ml.docilealligator.infinityforreddit.activities.FilteredPostsActivity;
+import ml.docilealligator.infinityforreddit.activities.RedditWebSignInActivity;
 import ml.docilealligator.infinityforreddit.activities.ViewSubredditDetailActivity;
 import ml.docilealligator.infinityforreddit.adapters.Paging3LoadingStateAdapter;
 import ml.docilealligator.infinityforreddit.adapters.PostRecyclerViewAdapter;
@@ -78,8 +80,15 @@ import ml.docilealligator.infinityforreddit.events.NeedForPostListFromPostFragme
 import ml.docilealligator.infinityforreddit.events.PostUpdateEventToPostDetailFragment;
 import ml.docilealligator.infinityforreddit.events.PostUpdateEventToPostList;
 import ml.docilealligator.infinityforreddit.events.ProvidePostListToViewPostDetailActivityEvent;
+import ml.docilealligator.infinityforreddit.events.RedditWebSignInEvent;
 import ml.docilealligator.infinityforreddit.moderation.PostModerationActionHandler;
+import ml.docilealligator.infinityforreddit.network.RedditWebSignInRequiredException;
+import ml.docilealligator.infinityforreddit.network.RedditWebTokenException;
+import ml.docilealligator.infinityforreddit.network.WebLogin;
+import ml.docilealligator.infinityforreddit.network.WebViewRedditWebTokenSource;
 import ml.docilealligator.infinityforreddit.post.FeedCache;
+import ml.docilealligator.infinityforreddit.post.PopularGeoFetcher;
+import ml.docilealligator.infinityforreddit.post.PopularGeoFilter;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.post.PostPagingSource;
 import ml.docilealligator.infinityforreddit.post.PostType;
@@ -210,6 +219,38 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
     ExoCreator mExoCreator;
     @Inject
     UserProfileImagesBatchLoader loader;
+    @Inject
+    PopularGeoFetcher mPopularGeoFetcher;
+    /**
+     * The country r/popular is narrowed to, or null for Everywhere. Only ever set on r/popular: see
+     * {@link #isPopularFeed()}.
+     */
+    @Nullable
+    private String popularGeoFilter;
+    /**
+     * Whether the last load stopped for want of the account's reddit.com sign-in, which a country
+     * on r/popular needs when logged in. Such a feed loads again once that sign-in is made: see
+     * {@link #onRedditWebSignInEvent}.
+     */
+    private boolean waitingForRedditWebSignIn;
+    /**
+     * Whether the posts are out of sight behind the Web login error. They are not the listing the
+     * error is about (another country's, or what the lapsed sign-in loaded), so they stay hidden
+     * until a load lands.
+     */
+    private boolean postsHiddenForWebLogin;
+    /**
+     * Taking the feed to its top once another country's listing has landed. Scrolling up when the
+     * country changes is not enough: the old list is still on screen then, and when the new list
+     * arrives RecyclerView keeps whichever post was at the top in view if the new list has it too,
+     * so the feed opened partway down the new country's listing. Steps through
+     * {@link #TOP_AFTER_REFRESH_NONE}, {@link #TOP_AFTER_REFRESH_AWAIT_LOAD} and
+     * {@link #TOP_AFTER_REFRESH_AWAIT_DONE}.
+     */
+    private int topAfterRefresh = TOP_AFTER_REFRESH_NONE;
+    private static final int TOP_AFTER_REFRESH_NONE = 0;
+    private static final int TOP_AFTER_REFRESH_AWAIT_LOAD = 1;
+    private static final int TOP_AFTER_REFRESH_AWAIT_DONE = 2;
     @PostType
     private int postType;
     private boolean savePostFeedScrolledPosition;
@@ -490,6 +531,10 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             randomSubredditPseudoName = RandomSubredditNames.canonicalise(subredditName);
             if (savedInstanceState == null) {
                 postFragmentId += Objects.requireNonNull(subredditName).hashCode();
+            }
+            if (isPopularFeed()) {
+                popularGeoFilter = PopularGeoFilter.normalize(
+                        mSharedPreferences.getString(SharedPreferencesUtils.POPULAR_GEO_FILTER, null));
             }
 
             usage = PostFilterUsage.SUBREDDIT_TYPE;
@@ -1134,6 +1179,16 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
                     }
                 });
 
+        // One country for every Popular feed in the app, and MainActivity's Popular tab outlives a
+        // change made from r/popular opened on its own, so every Popular feed follows the setting.
+        // The emission on registration is the value onCreateView already read.
+        if (isPopularFeed()) {
+            SharedPreferencesLiveDataKt.stringLiveData(mSharedPreferences,
+                            SharedPreferencesUtils.POPULAR_GEO_FILTER, "")
+                    .observe(getViewLifecycleOwner(),
+                            value -> applyPopularGeoFilter(PopularGeoFilter.normalize(value)));
+        }
+
         // Fold support picks which default layout a tablet shows and how many columns it gets, both
         // settled when the feed was built.
         SharedPreferencesLiveDataKt.booleanLiveData(mSharedPreferences,
@@ -1339,6 +1394,11 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         // which a view model handed back by ViewModelProvider may predate.
         applyMediaOnlyPosts();
 
+        // Before the first observe as well, so the first page is already the right country's.
+        if (isPopularFeed() && mPostViewModel.setPopularGeoFilter(mPopularGeoFetcher, popularGeoFilter)) {
+            topAfterRefresh = TOP_AFTER_REFRESH_AWAIT_LOAD;
+        }
+
         // Also before the first observe: the source has to know whether its first load comes from
         // disk before that load is asked for. The key is set even with nothing to restore, because
         // that is what records this feed for next time.
@@ -1374,7 +1434,23 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             LoadState appendLoadState = combinedLoadStates.getAppend();
 
             binding.swipeRefreshLayoutPostFragment.setRefreshing(refreshLoadState instanceof LoadState.Loading);
+            if (refreshLoadState instanceof LoadState.Loading) {
+                if (topAfterRefresh == TOP_AFTER_REFRESH_AWAIT_LOAD) {
+                    topAfterRefresh = TOP_AFTER_REFRESH_AWAIT_DONE;
+                }
+            } else if (topAfterRefresh == TOP_AFTER_REFRESH_AWAIT_DONE) {
+                // The new listing is presented by now (or failed to load). Either way the wait is over.
+                topAfterRefresh = TOP_AFTER_REFRESH_NONE;
+                if (refreshLoadState instanceof LoadState.NotLoading) {
+                    goBackToTop();
+                }
+            }
             if (refreshLoadState instanceof LoadState.NotLoading) {
+                waitingForRedditWebSignIn = false;
+                if (postsHiddenForWebLogin) {
+                    postsHiddenForWebLogin = false;
+                    binding.recyclerViewPostFragment.setVisibility(View.VISIBLE);
+                }
                 if (refreshLoadState.getEndOfPaginationReached() && mAdapter.getItemCount() < 1) {
                     noPostFound();
                 } else {
@@ -1384,7 +1460,22 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             } else if (refreshLoadState instanceof LoadState.Error) {
                 binding.fetchPostInfoLinearLayoutPostFragment.setOnClickListener(view -> refresh());
                 Throwable e = ((LoadState.Error) refreshLoadState).getError();
-                if (e instanceof PostPagingSource.PostPagingSourceError) {
+                waitingForRedditWebSignIn = e instanceof RedditWebSignInRequiredException;
+                if (e instanceof RedditWebSignInRequiredException) {
+                    // The account's reddit.com sign-in, which its country needs, is missing or no
+                    // longer good (see RedditWebTokens). Only signing in again fixes that, so the
+                    // drawer offers Web login again.
+                    WebLogin.setLoggedIn(mActivity, mActivity.accountName, false);
+                    postsHiddenForWebLogin = true;
+                    binding.recyclerViewPostFragment.setVisibility(View.INVISIBLE);
+                    binding.fetchPostInfoLinearLayoutPostFragment.setOnClickListener(view -> startActivity(
+                            RedditWebSignInActivity.intent(mActivity, mActivity.accountName)));
+                    showErrorView(getString(R.string.load_posts_error_popular_sign_in,
+                            popularCountryName(popularGeoFilter)));
+                } else if (e instanceof RedditWebTokenException) {
+                    // reddit.com did not hand out the token a country needs (see PopularGeoFetcher).
+                    showErrorView(R.string.load_posts_error_popular_country);
+                } else if (e instanceof PostPagingSource.PostPagingSourceError) {
                     if (((PostPagingSource.PostPagingSourceError) e).code == 403 && Account.ANONYMOUS_ACCOUNT.equals(mActivity.accountName)) {
                         showErrorView(R.string.load_posts_error_anonymous_403);
                     } else if (((PostPagingSource.PostPagingSourceError) e).message != null) {
@@ -1430,6 +1521,23 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
                 || mActivity instanceof AccountSavedThingActivity) {
             menu.findItem(R.id.action_more_options_post_fragment).setVisible(false);
         }
+
+        MenuItem popularCountryItem = menu.findItem(R.id.action_popular_country_post_fragment);
+        if (isPopularFeed()) {
+            // Read from the setting rather than popularGeoFilter: the menu can be built before this
+            // fragment's view, which is where that is first read.
+            String geoFilter = PopularGeoFilter.normalize(
+                    mSharedPreferences.getString(SharedPreferencesUtils.POPULAR_GEO_FILTER, null));
+            // Reddit narrows only Best and Hot; under any other sort the feed is worldwide whatever
+            // country is chosen, and the item says so rather than name a country the feed ignores.
+            boolean countryApplies = geoFilter == null || sortType == null
+                    || PopularGeoFilter.appliesTo(sortType.getType());
+            Utils.setTitleWithCustomFontToMenuItem(mActivity.typeface, popularCountryItem,
+                    getString(countryApplies ? R.string.action_popular_country
+                            : R.string.action_popular_country_best_and_hot_only, popularCountryName(geoFilter)));
+        } else {
+            popularCountryItem.setVisible(false);
+        }
     }
 
     @Override
@@ -1447,6 +1555,9 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         } else if (item.getItemId() == R.id.action_filter_posts_post_fragment) {
             filterPosts();
             return true;
+        } else if (item.getItemId() == R.id.action_popular_country_post_fragment) {
+            showPopularCountryDialog();
+            return true;
         } else if (item.getItemId() == R.id.action_more_options_post_fragment) {
             FABMoreOptionsBottomSheetFragment fabMoreOptionsBottomSheetFragment= new FABMoreOptionsBottomSheetFragment();
             Bundle bundle = new Bundle();
@@ -1456,6 +1567,111 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             return true;
         }
         return false;
+    }
+
+    /**
+     * Whether this feed is r/popular, the one feed that can be narrowed to a country (issue #510).
+     * Read from the arguments rather than the fields onCreateView fills in, because the options
+     * menu can be built before the view is.
+     */
+    private boolean isPopularFeed() {
+        Bundle arguments = getArguments();
+        return arguments != null && arguments.getInt(EXTRA_POST_TYPE) == PostType.SUBREDDIT
+                && Constants.isPopular(arguments.getString(EXTRA_NAME));
+    }
+
+    private String popularCountryName(@Nullable String geoFilter) {
+        return geoFilter == null
+                ? getString(R.string.popular_country_everywhere)
+                : PopularGeoFilter.displayName(geoFilter, displayLocale());
+    }
+
+    /** The language the app is showing, which its own language setting can make differ from the system's. */
+    private Locale displayLocale() {
+        return getResources().getConfiguration().getLocales().get(0);
+    }
+
+    /**
+     * Lets the user pick the country Popular shows. The choice is only written to the setting: every
+     * Popular feed, this one included, follows the setting from there (see
+     * {@link #applyPopularGeoFilter}).
+     */
+    private void showPopularCountryDialog() {
+        Locale displayLocale = displayLocale();
+        List<String> countries = PopularGeoFilter.countriesByName(displayLocale);
+        String current = PopularGeoFilter.normalize(
+                mSharedPreferences.getString(SharedPreferencesUtils.POPULAR_GEO_FILTER, null));
+        String[] names = new String[countries.size() + 1];
+        names[0] = getString(R.string.popular_country_everywhere);
+        int checked = 0;
+        for (int i = 0; i < countries.size(); i++) {
+            names[i + 1] = PopularGeoFilter.displayName(countries.get(i), displayLocale);
+            if (countries.get(i).equals(current)) {
+                checked = i + 1;
+            }
+        }
+        new MaterialAlertDialogBuilder(mActivity, R.style.MaterialAlertDialogTheme)
+                .setTitle(R.string.popular_country_dialog_title)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which == 0) {
+                        mSharedPreferences.edit().remove(SharedPreferencesUtils.POPULAR_GEO_FILTER).apply();
+                    } else if (WebViewRedditWebTokenSource.isSupported()) {
+                        // Logged in, the country also needs the account's Web login; without one the
+                        // feed says so and how to make it.
+                        mSharedPreferences.edit().putString(SharedPreferencesUtils.POPULAR_GEO_FILTER,
+                                countries.get(which - 1)).apply();
+                    } else {
+                        // Everywhere stays choosable, so a country restored onto such a device from
+                        // a backup can still be cleared.
+                        Toast.makeText(mActivity, R.string.popular_country_unsupported, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .show();
+    }
+
+    /**
+     * The account has just made its Web login (from the drawer, or from this feed's own error), so a
+     * feed that stopped for want of it loads again.
+     */
+    @Subscribe
+    public void onRedditWebSignInEvent(RedditWebSignInEvent event) {
+        // Registered until onDestroy, so the view can already be gone; a new one loads afresh anyway.
+        if (waitingForRedditWebSignIn && getView() != null && mPostViewModel != null
+                && event.accountName.equals(mActivity.accountName)) {
+            waitingForRedditWebSignIn = false;
+            refresh();
+        }
+    }
+
+    /**
+     * Shows Popular for {@code geoFilter}'s country, or Everywhere for null, reloading the feed from
+     * the top. Called with every value the setting takes, the current one included.
+     */
+    private void applyPopularGeoFilter(@Nullable String geoFilter) {
+        if (Objects.equals(geoFilter, popularGeoFilter)) {
+            return;
+        }
+        popularGeoFilter = geoFilter;
+        mActivity.invalidateOptionsMenu();
+        if (mPostViewModel == null) {
+            // Not bound yet. bindPostViewModel hands it the new country when it is.
+            return;
+        }
+        if (binding.fetchPostInfoLinearLayoutPostFragment.getVisibility() != View.GONE) {
+            binding.fetchPostInfoLinearLayoutPostFragment.setVisibility(View.GONE);
+            mGlide.clear(binding.fetchPostInfoImageViewPostFragment);
+        }
+        hasPost = false;
+        if (isInLazyMode) {
+            stopLazyMode();
+        }
+        // The key names the country, so the reloaded feed records itself under its own.
+        resumeFeedKey = buildFeedKey();
+        mPostViewModel.setResumeRequest(resumeFeedKey, false, 0);
+        topAfterRefresh = TOP_AFTER_REFRESH_AWAIT_LOAD;
+        mPostViewModel.changePopularGeoFilter(geoFilter);
+        goBackToTop();
     }
 
     /**
@@ -1558,6 +1774,10 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         pendingSortType = null;
         mPostViewModel.changeSortType(sortType);
         goBackToTop();
+        if (isPopularFeed()) {
+            // The country item says whether the new sort is one Reddit narrows.
+            mActivity.invalidateOptionsMenu();
+        }
     }
 
     /**
@@ -1798,6 +2018,11 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         if (query != null) {
             name += "?" + query + (trendingSource == null ? "" : "&" + trendingSource);
         }
+        // Each country's Popular is a different listing. Keyed apart, a resume never restores one
+        // country's posts under another's name.
+        if (popularGeoFilter != null && isPopularFeed()) {
+            name += "#geo=" + popularGeoFilter;
+        }
         // The scope keeps hosts that show the same listing through a different lens -- the filtered
         // posts screen, above all -- out of each other's cache. Without it a subreddit filtered to
         // images and the same subreddit unfiltered would write the same key with different windows
@@ -1864,6 +2089,10 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             mPostViewModel.cancelResumeRestore();
         }
         cancelAnchorRestore();
+        if (postsHiddenForWebLogin) {
+            // cancelAnchorRestore shows the list, but these posts stay hidden until the reload lands.
+            binding.recyclerViewPostFragment.setVisibility(View.INVISIBLE);
+        }
         if (isInLazyMode) {
             stopLazyMode();
         }
