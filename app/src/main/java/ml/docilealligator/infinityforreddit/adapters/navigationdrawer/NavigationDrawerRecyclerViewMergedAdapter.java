@@ -137,6 +137,10 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         accountManagementSectionRecyclerViewAdapter.changeAccountsDataset(accounts);
     }
 
+    public void setWebLoggedIn(boolean webLoggedIn) {
+        accountManagementSectionRecyclerViewAdapter.setWebLoggedIn(webLoggedIn);
+    }
+
     public void setShowRecentlyVisited(boolean showRecentlyVisited) {
         accountSectionRecyclerViewAdapter.setShowRecentlyVisited(showRecentlyVisited);
     }

@@ -3,10 +3,13 @@ package ml.docilealligator.infinityforreddit.asynctasks;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
+import androidx.annotation.Nullable;
 import java.util.concurrent.Executor;
 import ml.docilealligator.infinityforreddit.account.Account;
 import ml.docilealligator.infinityforreddit.account.AccountDao;
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase;
+import ml.docilealligator.infinityforreddit.network.WebLogin;
+import ml.docilealligator.infinityforreddit.network.WebViewRedditWebTokenSource;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
@@ -45,8 +48,10 @@ public class AccountManagement {
                 // stop existing, and its recorded screen stack and cached feeds have to go with it.
                 // Switching to anonymous WITHOUT removing the account is deliberately not cleared --
                 // that user is coming back, and their place is worth keeping.
-                ResumeState.clearAccount(appContext, currentAccountSharedPreferences.getString(
-                        SharedPreferencesUtils.ACCOUNT_NAME, Account.ANONYMOUS_ACCOUNT));
+                String removedAccountName = currentAccountSharedPreferences.getString(
+                        SharedPreferencesUtils.ACCOUNT_NAME, Account.ANONYMOUS_ACCOUNT);
+                ResumeState.clearAccount(appContext, removedAccountName);
+                forgetRedditWebSignIn(appContext, removedAccountName);
                 accountDao.deleteCurrentAccount();
             }
             accountDao.markAllAccountsNonCurrent();
@@ -73,7 +78,19 @@ public class AccountManagement {
             // The screens and cached feeds recorded for an account that no longer exists would
             // otherwise sit on disk until something else happened to clear them.
             ResumeState.clearAccount(appContext, accoutName);
+            forgetRedditWebSignIn(appContext, accoutName);
         });
+    }
+
+    /**
+     * Logs a removed account out of the Web login Popular's country used (see {@link WebLogin}), so
+     * it does not outlive the account, nor greet the account as logged in if it is added again.
+     */
+    private static void forgetRedditWebSignIn(Context appContext, @Nullable String accountName) {
+        if (accountName != null && !accountName.isEmpty() && !Account.ANONYMOUS_ACCOUNT.equals(accountName)) {
+            WebLogin.setLoggedIn(appContext, accountName, false);
+            WebViewRedditWebTokenSource.forgetAccount(accountName);
+        }
     }
 
     public interface SwitchToAnonymousAccountAsyncTaskListener {

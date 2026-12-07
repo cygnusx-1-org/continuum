@@ -16,9 +16,12 @@ import org.greenrobot.eventbus.EventBus
  * further. The sides are the ones the actions show on -- the left side is what a swipe to the
  * right uncovers -- which is why the headings say "Left Side" rather than "Swipe Left".
  *
- * The pickers hang off the switch above them, so a screen that does nothing looks like it does
- * nothing. Every level past the first starts empty, which is what makes a plain one-step swipe
- * the default without a mode to turn on first.
+ * The first picker on each side hangs off the switch above it, so a screen that does nothing looks
+ * like it does nothing. Each deeper picker hangs off the one before it and stays greyed out while
+ * that one is None, because a swipe never reaches past an empty level -- see
+ * [ml.docilealligator.infinityforreddit.customviews.preference.SwipeLevelListPreference]. Every
+ * level past the first starts empty, which is what makes a plain one-step swipe the default
+ * without a mode to turn on first.
  */
 class PostSwipeActionPreferenceFragment : CustomFontPreferenceFragmentCompat() {
 

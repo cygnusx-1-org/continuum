@@ -119,6 +119,8 @@ import ml.docilealligator.infinityforreddit.message.ReadMessage;
 import ml.docilealligator.infinityforreddit.multireddit.FetchMyMultiReddits;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
 import ml.docilealligator.infinityforreddit.multireddit.MultiRedditViewModel;
+import ml.docilealligator.infinityforreddit.network.RedditWebTokens;
+import ml.docilealligator.infinityforreddit.network.WebLogin;
 import ml.docilealligator.infinityforreddit.post.MarkPostAsReadInterface;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.post.PostPagingSource;
@@ -197,6 +199,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     Retrofit mRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
+    @Inject
+    RedditWebTokens mRedditWebTokens;
     @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
@@ -1197,6 +1201,10 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                                         startActivity(anonymousIntent);
                                         finish();
                                     });
+                        } else if (stringId == R.string.web_login) {
+                            intent = RedditWebSignInActivity.intent(MainActivity.this, accountName);
+                        } else if (stringId == R.string.web_log_out) {
+                            WebLogin.logOut(MainActivity.this, mRedditWebTokens, accountName);
                         } else if (stringId == R.string.log_out) {
                             AccountManagement.switchToAnonymousMode(MainActivity.this, mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
                                     mExecutor, new Handler(), true,
@@ -1250,6 +1258,9 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             }
         });
         InboxCount.liveData(mCurrentAccountSharedPreferences).observe(this, this::setInboxCount);
+        // Web login turns into Web log out once the account has one, and back when it goes.
+        SharedPreferencesLiveDataKt.booleanLiveData(WebLogin.preferences(this), WebLogin.key(accountName), false)
+                .observe(this, adapter::setWebLoggedIn);
         // MainActivity outlives a trip through Settings, so the drawer row has to follow the
         // setting live rather than waiting for a restart.
         SharedPreferencesLiveDataKt.booleanLiveData(mRecentlyVisitedSharedPreferences,

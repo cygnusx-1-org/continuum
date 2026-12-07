@@ -133,6 +133,12 @@ public class PostViewModel extends ViewModel {
     // as the resume fields above. See PostPagingSource#refreshPrewarmer.
     @Nullable
     private volatile RefreshPrewarmer<Post> refreshPrewarmer;
+    // The country r/popular is narrowed to (issue #510), handed to every source this view model
+    // builds. Same threading as the resume fields above. Null on every other feed, and on Everywhere.
+    @Nullable
+    private volatile PopularGeoFetcher popularGeoFetcher;
+    @Nullable
+    private volatile String popularGeoFilter;
 
     private final MutableLiveData<SortType> sortTypeLiveData;
     private final MutableLiveData<PostFilter> postFilterLiveData;
@@ -571,6 +577,7 @@ public class PostViewModel extends ViewModel {
         // itself clears the flag once a load has actually used it.
         paging3PagingSource.setResumeRequest(resumeFeedKey, resumeFromCache, resumeExpectedCount);
         paging3PagingSource.setRefreshPrewarmer(refreshPrewarmer);
+        paging3PagingSource.setPopularGeoFilter(popularGeoFetcher, popularGeoFilter);
         pagingSource = paging3PagingSource;
         return paging3PagingSource;
     }
@@ -619,6 +626,53 @@ public class PostViewModel extends ViewModel {
         PostPagingSource currentSource = pagingSource;
         if (currentSource != null) {
             currentSource.setRefreshPrewarmer(refreshPrewarmer);
+        }
+    }
+
+    /**
+     * Narrow r/popular to {@code geoFilter}'s country, or show Everywhere with null. Call before the
+     * feed is first observed; {@link #changePopularGeoFilter} is for a change after that.
+     *
+     * @return whether the feed is reloading for it: a view model handed back to a new view, with
+     *         the country changed while there was no view to hear it
+     */
+    public boolean setPopularGeoFilter(PopularGeoFetcher fetcher, @Nullable String geoFilter) {
+        boolean changed = !Objects.equals(this.popularGeoFilter, geoFilter);
+        this.popularGeoFetcher = fetcher;
+        this.popularGeoFilter = geoFilter;
+        PostPagingSource currentSource = pagingSource;
+        if (currentSource == null) {
+            return false;
+        }
+        if (!currentSource.hasLoaded()) {
+            // Built before the fragment got here, as with the resume request.
+            currentSource.setPopularGeoFilter(fetcher, geoFilter);
+            return false;
+        }
+        if (changed) {
+            // Its pages are the old country's, and a source never mixes two.
+            cancelResumeRestore();
+            currentSource.invalidate();
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Show r/popular for another country, or Everywhere with null. A different country is a
+     * different listing, so the feed reloads from the top rather than from the resume cache.
+     *
+     * <p>The current source is invalidated rather than a LiveData reposted: Paging builds the next
+     * one from {@link #returnPagingSoruce()} with the new country, and the filter pipeline is not
+     * torn down and rebuilt while the old collection is still cancelling (the race behind issue
+     * #321).
+     */
+    public void changePopularGeoFilter(@Nullable String geoFilter) {
+        this.popularGeoFilter = geoFilter;
+        cancelResumeRestore();
+        PostPagingSource currentSource = pagingSource;
+        if (currentSource != null) {
+            currentSource.invalidate();
         }
     }
 

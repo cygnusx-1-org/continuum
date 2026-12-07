@@ -21,6 +21,10 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
 
     private static final int VIEW_TYPE_ACCOUNT = 1;
     private static final int VIEW_TYPE_MENU_ITEM = 2;
+    /** Add an account, Anonymous, Web login (or Web log out) and Log out. */
+    private static final int LOGGED_IN_MENU_ITEMS = 4;
+    /** Where Web login sits among the menu items that follow the accounts. */
+    private static final int WEB_LOGIN_MENU_ITEM = 2;
 
     private final BaseActivity baseActivity;
     private ArrayList<Account> accounts;
@@ -28,6 +32,8 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
     private final int primaryTextColor;
     private final int primaryIconColor;
     private final boolean isLoggedIn;
+    /** Whether the account has its Web login, which turns Web login into Web log out. */
+    private boolean webLoggedIn;
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
 
     public AccountManagementSectionRecyclerViewAdapter(BaseActivity baseActivity, CustomThemeWrapper customThemeWrapper,
@@ -80,7 +86,16 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
                 } else if (position == offset + 1) {
                     stringId = R.string.anonymous_account;
                     drawableId = R.drawable.ic_anonymous_day_night_24dp;
-                } else if (position == offset + 2) {
+                } else if (position == offset + WEB_LOGIN_MENU_ITEM) {
+                    // The account's own reddit.com sign-in, which Popular by country needs.
+                    if (webLoggedIn) {
+                        stringId = R.string.web_log_out;
+                        drawableId = R.drawable.ic_logout_24dp;
+                    } else {
+                        stringId = R.string.web_login;
+                        drawableId = R.drawable.ic_login_24dp;
+                    }
+                } else if (position == offset + 3) {
                     stringId = R.string.log_out;
                     drawableId = R.drawable.ic_log_out_day_night_24dp;
                 }
@@ -106,9 +121,9 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
     public int getItemCount() {
         if (isLoggedIn) {
             if (accounts != null && !accounts.isEmpty()) {
-                return 3 + accounts.size();
+                return LOGGED_IN_MENU_ITEMS + accounts.size();
             } else {
-                return 3;
+                return LOGGED_IN_MENU_ITEMS;
             }
         } else {
             if (accounts != null && !accounts.isEmpty()) {
@@ -116,6 +131,17 @@ public class AccountManagementSectionRecyclerViewAdapter extends RecyclerView.Ad
             } else {
                 return 1;
             }
+        }
+    }
+
+    public void setWebLoggedIn(boolean webLoggedIn) {
+        if (this.webLoggedIn == webLoggedIn) {
+            // The observer feeding this emits on registration too.
+            return;
+        }
+        this.webLoggedIn = webLoggedIn;
+        if (isLoggedIn) {
+            notifyItemChanged((accounts == null ? 0 : accounts.size()) + WEB_LOGIN_MENU_ITEM);
         }
     }
 
