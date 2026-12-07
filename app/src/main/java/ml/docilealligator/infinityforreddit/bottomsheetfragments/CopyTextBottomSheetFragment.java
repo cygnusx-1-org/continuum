@@ -19,6 +19,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.activities.ViewRedditGalleryActivity;
+import ml.docilealligator.infinityforreddit.customviews.FullHeightAlertDialog;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentCopyTextBottomSheetBinding;
 import ml.docilealligator.infinityforreddit.utils.Utils;
@@ -118,12 +119,12 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
         View layout = inflater.inflate(R.layout.copy_text_material_dialog, null);
         TextView textView = layout.findViewById(R.id.text_view_copy_text_material_dialog);
         textView.setText(text);
-        new MaterialAlertDialogBuilder(activity, R.style.CopyTextMaterialAlertDialogTheme)
+        // Full height so the text selection toolbar always has room above the selection.
+        FullHeightAlertDialog.show(new MaterialAlertDialogBuilder(activity, R.style.CopyTextMaterialAlertDialogTheme)
                 .setTitle(R.string.copy_text)
                 .setView(layout)
                 .setPositiveButton(R.string.copy_all, (dialogInterface, i) -> copyText(activity, text))
-                .setNegativeButton(R.string.cancel, null)
-                .show();
+                .setNegativeButton(R.string.cancel, null));
     }
 
     private static void copyText(@NonNull AppCompatActivity activity, String text) {
