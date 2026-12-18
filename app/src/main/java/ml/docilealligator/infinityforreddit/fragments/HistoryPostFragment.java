@@ -390,6 +390,7 @@ public class HistoryPostFragment extends PostFragmentBase implements FragmentCom
         super.onResume();
         if (mAdapter != null) {
             mAdapter.setCanStartActivity(true);
+            mAdapter.setCanPlayVideo(binding.recyclerViewHistoryPostFragment.hasWindowFocus());
         }
         if (isInLazyMode) {
             resumeLazyMode(false);
@@ -721,6 +722,7 @@ public class HistoryPostFragment extends PostFragmentBase implements FragmentCom
             pauseLazyMode(false);
         }
         if (mAdapter != null) {
+            mAdapter.setCanPlayVideo(false);
             binding.recyclerViewHistoryPostFragment.onWindowVisibilityChanged(View.GONE);
         }
     }
@@ -764,7 +766,7 @@ public class HistoryPostFragment extends PostFragmentBase implements FragmentCom
 
     private void onWindowFocusChanged(boolean hasWindowsFocus) {
         if (mAdapter != null) {
-            mAdapter.setCanPlayVideo(hasWindowsFocus);
+            mAdapter.setCanPlayVideo(hasWindowsFocus && isResumed());
         }
     }
 
