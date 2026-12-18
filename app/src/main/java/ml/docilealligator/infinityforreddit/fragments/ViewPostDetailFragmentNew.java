@@ -1931,6 +1931,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
         super.onResume();
         if (mPostAdapter != null) {
             mPostAdapter.setCanStartActivity(true);
+            mPostAdapter.setCanPlayVideo(binding.postDetailRecyclerViewViewPostDetailFragment.hasWindowFocus());
         }
         if (mCommentsAdapter != null) {
             mCommentsAdapter.setCanStartActivity(true);
@@ -1946,6 +1947,9 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
     @Override
     public void onPause() {
         super.onPause();
+        if (mPostAdapter != null) {
+            mPostAdapter.setCanPlayVideo(false);
+        }
         binding.postDetailRecyclerViewViewPostDetailFragment.onWindowVisibilityChanged(View.GONE);
         binding.getRoot().getViewTreeObserver().removeOnPreDrawListener(searchResultAnchorPreDrawListener);
         // Stop Read Aloud (post or comment) when this post leaves the foreground,
@@ -2378,7 +2382,7 @@ public class ViewPostDetailFragmentNew extends Fragment implements FragmentCommu
 
     private void onWindowFocusChanged(boolean hasWindowsFocus) {
         if (mPostAdapter != null) {
-            mPostAdapter.setCanPlayVideo(hasWindowsFocus);
+            mPostAdapter.setCanPlayVideo(hasWindowsFocus && isResumed());
         }
     }
 
