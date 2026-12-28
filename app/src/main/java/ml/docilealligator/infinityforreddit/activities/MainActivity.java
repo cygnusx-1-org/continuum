@@ -17,7 +17,6 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -37,9 +36,11 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
@@ -67,7 +68,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.android.material.textfield.TextInputEditText;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -80,12 +83,12 @@ import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.RecyclerViewContentScrollingInterface;
 import ml.docilealligator.infinityforreddit.account.Account;
+import ml.docilealligator.infinityforreddit.account.AccountManagement;
 import ml.docilealligator.infinityforreddit.account.AccountScope;
 import ml.docilealligator.infinityforreddit.account.AccountViewModel;
 import ml.docilealligator.infinityforreddit.adapters.SubredditAutocompleteRecyclerViewAdapter;
 import ml.docilealligator.infinityforreddit.adapters.navigationdrawer.NavigationDrawerRecyclerViewMergedAdapter;
 import ml.docilealligator.infinityforreddit.apis.RedditAPI;
-import ml.docilealligator.infinityforreddit.asynctasks.AccountManagement;
 import ml.docilealligator.infinityforreddit.asynctasks.InsertMultireddit;
 import ml.docilealligator.infinityforreddit.asynctasks.InsertSubscribedThings;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.FABMoreOptionsBottomSheetFragment;
@@ -116,6 +119,9 @@ import ml.docilealligator.infinityforreddit.fragments.PostFragment;
 import ml.docilealligator.infinityforreddit.message.FetchMessage;
 import ml.docilealligator.infinityforreddit.message.InboxCount;
 import ml.docilealligator.infinityforreddit.message.ReadMessage;
+import ml.docilealligator.infinityforreddit.moderation.modmail.Conversation;
+import ml.docilealligator.infinityforreddit.moderation.modmail.ModMailNotificationSenderKt;
+import ml.docilealligator.infinityforreddit.moderation.modmail.UnreadModMailFetcherKt;
 import ml.docilealligator.infinityforreddit.multireddit.FetchMyMultiReddits;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
 import ml.docilealligator.infinityforreddit.multireddit.MultiRedditViewModel;
@@ -129,6 +135,7 @@ import ml.docilealligator.infinityforreddit.readpost.ReadPostModification;
 import ml.docilealligator.infinityforreddit.readpost.ReadPostType;
 import ml.docilealligator.infinityforreddit.readpost.ReadPostsUtils;
 import ml.docilealligator.infinityforreddit.recentlyvisited.RecordRecentlyVisited;
+import ml.docilealligator.infinityforreddit.result.APIResult;
 import ml.docilealligator.infinityforreddit.resume.FeedResumeState;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
@@ -146,6 +153,7 @@ import ml.docilealligator.infinityforreddit.user.FetchUserData;
 import ml.docilealligator.infinityforreddit.user.UserData;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.CustomThemeSharedPreferencesUtils;
+import ml.docilealligator.infinityforreddit.utils.NotificationUtils;
 import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesLiveDataKt;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -197,6 +205,9 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     @Inject
     @Named("no_oauth")
     Retrofit mRetrofit;
+    @Inject
+    @Named("oauth_without_authenticator")
+    Retrofit mOauthWithoutAuthenticatorRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
@@ -303,6 +314,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
     private boolean mShowSubscribedSubreddits;
     private int fabOption;
     private ActivityMainBinding binding;
+    @Nullable
+    private AlertDialog subredditOrUserDialog;
 
     @ExperimentalBadgeUtils
     @Override
@@ -594,6 +607,64 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         });
 
         initializeNotificationAndBindView();
+
+        //test();
+    }
+
+    private void test() {
+        mExecutor.execute(() -> {
+            NotificationManagerCompat notificationManager = NotificationUtils.getNotificationManager(this);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notificationManager.areNotificationsEnabled()) {
+                return;
+            }
+
+            try {
+                List<Account> accounts = mRedditDataRoomDatabase.accountDao().getAllAccounts();
+                int color = mCustomThemeWrapper.getColorPrimaryLightTheme();
+                long lastNotificationTime = mSharedPreferences.getLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, -1L);
+                for (int accountIndex = 0; accountIndex < accounts.size(); accountIndex++) {
+                    Account account = accounts.get(accountIndex);
+
+                    String accountName = account.getAccountName();
+
+                    if (account.isMod()) {
+                        List<Conversation> conversations = fetchModMailConversations(account, 1);
+                        if (conversations == null) {
+                            return;
+                        }
+
+                        if (!conversations.isEmpty()) {
+                            ModMailNotificationSenderKt.sendModMailNotifications(
+                                    this, conversations, accountName, notificationManager,
+                                    color, accountIndex, 0
+                            );
+                        }
+                    }
+                }
+
+                long currentTime = Calendar.getInstance().getTimeInMillis();
+                mSharedPreferences.edit().putLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, currentTime).apply();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+    @Nullable
+    private List<Conversation> fetchModMailConversations(Account account, int retryCount) throws IOException {
+        if (retryCount < 0) {
+            return null;
+        }
+
+        APIResult<List<Conversation>> result = UnreadModMailFetcherKt.fetchUnreadModMailForNotification(
+                mOauthWithoutAuthenticatorRetrofit, account.getAccessToken()
+        );
+        if (result instanceof APIResult.Success) {
+            return ((APIResult.Success<List<Conversation>>) result).getData();
+        }
+
+        return null;
     }
 
     @Override
@@ -647,7 +718,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         if (mNewAccountName != null) {
             if (accountName.equals(Account.ANONYMOUS_ACCOUNT) || !accountName.equals(mNewAccountName)) {
                 AccountManagement.switchAccount(mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
-                        mExecutor, new Handler(), mNewAccountName, newAccount -> {
+                        mExecutor, mHandler, mNewAccountName, newAccount -> {
                             EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
                             Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
 
@@ -1196,7 +1267,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             }
                         } else if (stringId == R.string.anonymous_account) {
                             AccountManagement.switchToAnonymousMode(MainActivity.this, mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
-                                    mExecutor, new Handler(), false, () -> {
+                                    mExecutor, mHandler, false, () -> {
                                         Intent anonymousIntent = new Intent(MainActivity.this, MainActivity.class);
                                         startActivity(anonymousIntent);
                                         finish();
@@ -1207,7 +1278,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             WebLogin.logOut(MainActivity.this, mRedditWebTokens, accountName);
                         } else if (stringId == R.string.log_out) {
                             AccountManagement.switchToAnonymousMode(MainActivity.this, mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
-                                    mExecutor, new Handler(), true,
+                                    mExecutor, mHandler, true,
                                     () -> {
                                         Intent logOutIntent = new Intent(MainActivity.this, MainActivity.class);
                                         startActivity(logOutIntent);
@@ -1230,7 +1301,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     @Override
                     public void onAccountClick(@NonNull String accountName) {
                         AccountManagement.switchAccount(mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
-                                mExecutor, new Handler(), accountName, newAccount -> {
+                                mExecutor, mHandler, accountName, newAccount -> {
                             Intent intent = new Intent(MainActivity.this, MainActivity.class);
                             startActivity(intent);
                             finish();
@@ -1552,7 +1623,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             mCurrentAccountSharedPreferences.edit().putLong(SharedPreferencesUtils.SUBSCRIBED_THINGS_SYNC_TIME, System.currentTimeMillis()).apply();
                             InsertSubscribedThings.insertSubscribedThings(
                                     mExecutor,
-                                    new Handler(),
+                                    mHandler,
                                     mRedditDataRoomDatabase,
                                     accountName,
                                     subscribedSubredditData,
@@ -1575,7 +1646,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     new FetchMyMultiReddits.FetchMyMultiRedditsListener() {
                         @Override
                         public void success(ArrayList<MultiReddit> multiReddits) {
-                            InsertMultireddit.insertMultireddits(mExecutor, new Handler(), mRedditDataRoomDatabase,
+                            InsertMultireddit.insertMultireddits(mExecutor, mHandler, mRedditDataRoomDatabase,
                                     multiReddits, accountName, () -> mFetchMultiredditsSuccess = true);
                         }
 
@@ -1599,6 +1670,9 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         public void onFetchUserDataSuccess(UserData userData) {
                             accountName = userData.getName();
                             mFetchUserInfoSuccess = true;
+                            if (adapter != null) {
+                                adapter.setIsMod(userData.isMod());
+                            }
                             // The badge counts the unread listing itself. Reddit's inbox_count is not
                             // usable: it reports 0 for genuinely unread messages, and gets stuck on
                             // items that can't be cleared in-app. See issues #334 and #361.
@@ -2252,24 +2326,31 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             Intent intent = new Intent(MainActivity.this, ViewSubredditDetailActivity.class);
             intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
             startActivity(intent);
+
+            if (subredditOrUserDialog != null) {
+                subredditOrUserDialog.dismiss();
+            }
         });
         recyclerView.setAdapter(adapter);
 
         thingEditText.requestFocus();
-        Utils.showKeyboard(this, new Handler(), thingEditText);
+        Utils.showKeyboard(this, mHandler, thingEditText);
         thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                 startActivity(subredditIntent);
+
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
         });
 
         boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.NSFW_BASE), false);
-        Handler handler = new Handler();
         thingEditText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -2282,7 +2363,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     subredditAutocompleteCall.cancel();
                 }
                 if (autoCompleteRunnable != null) {
-                    handler.removeCallbacks(autoCompleteRunnable);
+                    mHandler.removeCallbacks(autoCompleteRunnable);
                 }
             }
 
@@ -2301,7 +2382,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
                                 subredditAutocompleteCall = null;
                                 if (response.isSuccessful() && !call.isCanceled()) {
-                                    ParseSubredditData.parseSubredditListingData(mExecutor, handler,
+                                    ParseSubredditData.parseSubredditListingData(mExecutor, mHandler,
                                             response.body(), nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
                                                 @Override
                                                 public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
@@ -2323,24 +2404,25 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         });
                     };
 
-                    handler.postDelayed(autoCompleteRunnable, 500);
+                    mHandler.postDelayed(autoCompleteRunnable, 500);
                 }
             }
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_subreddit)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                     startActivity(subredditIntent);
                 })
                 .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();
@@ -2350,31 +2432,36 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, binding.includedAppBar.coordinatorLayoutMainActivity, false);
         TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
         thingEditText.requestFocus();
-        Utils.showKeyboard(this, new Handler(), thingEditText);
+        Utils.showKeyboard(this, mHandler, thingEditText);
         thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                 startActivity(userIntent);
+
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_user)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                     startActivity(userIntent);
                 })
                 .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();

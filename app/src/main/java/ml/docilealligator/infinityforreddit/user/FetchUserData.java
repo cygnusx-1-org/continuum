@@ -187,7 +187,7 @@ public class FetchUserData {
     }
 
     @WorkerThread
-    private static UserData parseUserDataBase(JSONObject userDataJson, boolean parseFullKarma) throws JSONException {
+    static UserData parseUserDataBase(JSONObject userDataJson, boolean parseFullKarma) throws JSONException {
         userDataJson = userDataJson.getJSONObject(JSONUtils.DATA_KEY);
         String userName = userDataJson.getString(JSONUtils.NAME_KEY);
         String iconImageUrl = userDataJson.getString(JSONUtils.ICON_IMG_KEY);

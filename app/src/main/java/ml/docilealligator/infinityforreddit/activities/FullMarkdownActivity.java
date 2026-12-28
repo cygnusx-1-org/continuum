@@ -49,7 +49,7 @@ public class FullMarkdownActivity extends BaseActivity {
 
     public static final String EXTRA_MARKDOWN = "EM";
     public static final String EXTRA_IS_NSFW = "EIN";
-    public static final String EXTRA_SUBMIT_POST = "ESP";
+    public static final String EXTRA_SUBMIT = "ES";
     /** Optional: the subreddit the text is for, whose comment faces the preview then shows. */
     public static final String EXTRA_SUBREDDIT_NAME = "ESN";
     /** Whether the text is a post body rather than a comment; stylesheets can tell them apart. */
@@ -199,7 +199,7 @@ public class FullMarkdownActivity extends BaseActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        if (getIntent().getBooleanExtra(EXTRA_SUBMIT_POST, false)) {
+        if (getIntent().getBooleanExtra(EXTRA_SUBMIT, false)) {
             getMenuInflater().inflate(R.menu.full_markdown_activity, menu);
             applyMenuItemTheme(menu);
         }

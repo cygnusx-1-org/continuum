@@ -245,6 +245,12 @@ public class APIUtils {
     public static final String IS_INTERNAL_KEY = "isInternal";
     public static final String CONVERSATION_IDS_KEY = "conversationIds";
     public static final String NUM_HOURS_KEY = "num_hours";
+    public static final String TYPE_KEY = "type";
+    public static final String TYPE_BANNED = "banned";
+    public static final String BAN_MESSAGE_KEY = "ban_message";
+    public static final String BAN_REASON_KEY = "ban_reason";
+    public static final String NOTE_KEY = "note";
+    public static final String SRNAME_KEY = "srName";
 
     public static Map<String, String> getHttpBasicAuthHeader(Context context) {
         // Ensure we use the application context to avoid potential lifecycle issues with the passed context

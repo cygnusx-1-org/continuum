@@ -1,12 +1,10 @@
-package ml.docilealligator.infinityforreddit.asynctasks;
+package ml.docilealligator.infinityforreddit.account;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import androidx.annotation.Nullable;
 import java.util.concurrent.Executor;
-import ml.docilealligator.infinityforreddit.account.Account;
-import ml.docilealligator.infinityforreddit.account.AccountDao;
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase;
 import ml.docilealligator.infinityforreddit.network.WebLogin;
 import ml.docilealligator.infinityforreddit.network.WebViewRedditWebTokenSource;

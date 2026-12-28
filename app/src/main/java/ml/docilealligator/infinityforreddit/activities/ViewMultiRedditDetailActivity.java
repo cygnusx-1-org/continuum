@@ -18,6 +18,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -99,6 +100,9 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
     // Initial sort carried by an opening deep link (e.g. reddit.com/user/x/m/y/top), as SortType.Type/Time names.
     public static final String EXTRA_INITIAL_SORT_TYPE = "EIST";
     public static final String EXTRA_INITIAL_SORT_TIME = "EISTM";
+    // Upstream's callers still set this, but it is not read: the post type is derived from the
+    // multipath itself (see isAnonymousLocalMulti), which also holds for deep links and resume.
+    public static final String EXTRA_IS_ANONYMOUS_MULTIREDDIT = "EIAM";
 
     private static final String FRAGMENT_OUT_STATE_KEY = "FOSK";
 
@@ -158,6 +162,8 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
     private Call<String> subredditAutocompleteCall;
     private NavigationWrapper navigationWrapper;
     private ActivityViewMultiRedditDetailBinding binding;
+    @Nullable
+    private AlertDialog subredditOrUserDialog;
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
@@ -774,21 +780,28 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
             Intent intent = new Intent(this, ViewSubredditDetailActivity.class);
             intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
             startActivity(intent);
+
+            if (subredditOrUserDialog != null) {
+                subredditOrUserDialog.dismiss();
+            }
         });
         recyclerView.setAdapter(adapter);
-        Utils.showKeyboard(this, new Handler(), thingEditText);
+        Utils.showKeyboard(this, mHandler, thingEditText);
         thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                 startActivity(subredditIntent);
+
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
         });
 
-        Handler handler = new Handler();
         boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean(AccountScope.key(accountName, SharedPreferencesUtils.NSFW_BASE), false);
         thingEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -802,7 +815,7 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
                     subredditAutocompleteCall.cancel();
                 }
                 if (autoCompleteRunnable != null) {
-                    handler.removeCallbacks(autoCompleteRunnable);
+                    mHandler.removeCallbacks(autoCompleteRunnable);
                 }
             }
 
@@ -821,7 +834,7 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
                             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
                                 subredditAutocompleteCall = null;
                                 if (response.isSuccessful()) {
-                                    ParseSubredditData.parseSubredditListingData(mExecutor, handler, response.body(),
+                                    ParseSubredditData.parseSubredditListingData(mExecutor, mHandler, response.body(),
                                             nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
                                                 @Override
                                                 public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
@@ -843,24 +856,25 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
                         });
                     };
 
-                    handler.postDelayed(autoCompleteRunnable, 500);
+                    mHandler.postDelayed(autoCompleteRunnable, 500);
                 }
             }
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_subreddit)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                     startActivity(subredditIntent);
                 })
                 .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();
@@ -870,31 +884,36 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
         View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, binding.getRoot(), false);
         TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
         thingEditText.requestFocus();
-        Utils.showKeyboard(this, new Handler(), thingEditText);
+        Utils.showKeyboard(this, mHandler, thingEditText);
         thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                 startActivity(userIntent);
+
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_user)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString());
+                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, Objects.requireNonNull(thingEditText.getText()).toString().trim());
                     startActivity(userIntent);
                 })
                 .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();
@@ -1001,13 +1020,13 @@ public class ViewMultiRedditDetailActivity extends BaseActivity implements SortT
                     .setPositiveButton(R.string.delete, (dialogInterface, i)
                             -> {
                         if (accountName.equals(Account.ANONYMOUS_ACCOUNT)) {
-                            DeleteMultiredditInDatabase.deleteMultiredditInDatabase(mExecutor, new Handler(), mRedditDataRoomDatabase, accountName, multiPath,
+                            DeleteMultiredditInDatabase.deleteMultiredditInDatabase(mExecutor, mHandler, mRedditDataRoomDatabase, accountName, multiPath,
                                     () -> {
                                         Toast.makeText(this, R.string.delete_multi_reddit_success, Toast.LENGTH_SHORT).show();
                                         finish();
                                     });
                         } else {
-                            DeleteMultiReddit.deleteMultiReddit(mExecutor, new Handler(), mOauthRetrofit, mRedditDataRoomDatabase,
+                            DeleteMultiReddit.deleteMultiReddit(mExecutor, mHandler, mOauthRetrofit, mRedditDataRoomDatabase,
                                     accessToken, accountName, multiPath, new DeleteMultiReddit.DeleteMultiRedditListener() {
                                         @Override
                                         public void success() {

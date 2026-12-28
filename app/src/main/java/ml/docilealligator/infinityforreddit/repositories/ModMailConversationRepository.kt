@@ -1,31 +1,27 @@
 package ml.docilealligator.infinityforreddit.repositories
 
 import android.content.SharedPreferences
-import androidx.paging.LoadState
-import com.google.gson.Gson
-import com.google.gson.GsonBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
+import ml.docilealligator.infinityforreddit.error.LoginRequiredError
 import ml.docilealligator.infinityforreddit.state.DataLoadState
 import ml.docilealligator.infinityforreddit.apis.RedditAPIKt
 import ml.docilealligator.infinityforreddit.moderation.modmail.Conversation
-import ml.docilealligator.infinityforreddit.moderation.modmail.ModAction
-import ml.docilealligator.infinityforreddit.moderation.modmail.ModActionTypeDeserializer
 import ml.docilealligator.infinityforreddit.moderation.modmail.ModMailUser
+import ml.docilealligator.infinityforreddit.moderation.modmail.parseConversations
 import ml.docilealligator.infinityforreddit.utils.APIUtils
-import ml.docilealligator.infinityforreddit.utils.JSONUtils
 import ml.docilealligator.infinityforreddit.viewmodels.ModConversationAction
 import ml.docilealligator.infinityforreddit.viewmodels.ModMailState
 import ml.docilealligator.infinityforreddit.viewmodels.ModUserAction
-import org.json.JSONObject
 import retrofit2.Retrofit
 import kotlin.coroutines.cancellation.CancellationException
 
 class ModMailConversationRepository(
     private val oauthRetrofit: Retrofit,
-    private val accessToken: String,
+    private var accessToken: String?,
     private val sharedPreferences: SharedPreferences,
     private val sort: String
 ) {
@@ -49,36 +45,37 @@ class ModMailConversationRepository(
     private var _conversationMessagesDataLoadState = MutableStateFlow<DataLoadState<Unit>>(DataLoadState.Idle)
     val conversationMessagesDataLoadState = _conversationMessagesDataLoadState.asStateFlow()
 
-    suspend fun initialLoadConversations(state: ModMailState) {
+    suspend fun initialLoadConversations(commaDelimitedSubreddits: String, state: ModMailState) {
         if (_loadState.value == DataLoadState.Idle) {
-            loadConversations(state)
+            loadConversations(commaDelimitedSubreddits, state)
         }
     }
 
-    suspend fun refreshConversations(state: ModMailState) {
+    suspend fun refreshConversations(commaDelimitedSubreddits: String, state: ModMailState) {
         _isRefreshingConversations.value = true
         conversationIds.clear()
         conversationsAfter = null
-        loadConversations(state)
+        loadConversations(commaDelimitedSubreddits, state)
         _isRefreshingConversations.value = false
     }
 
-    suspend fun loadNextPageConversations(state: ModMailState) {
+    suspend fun loadNextPageConversations(commaDelimitedSubreddits: String, state: ModMailState) {
         if (_conversations.value.isNullOrEmpty() || conversationsAfter.isNullOrEmpty()) {
             return
         }
 
         if (_loadState.value != DataLoadState.Loading) {
-            loadConversations(state)
+            loadConversations(commaDelimitedSubreddits, state)
         }
     }
 
-    private suspend fun loadConversations(state: ModMailState) {
+    private suspend fun loadConversations(commaDelimitedSubreddits: String, state: ModMailState) {
         try {
             _loadState.value = DataLoadState.Loading
             val response = oauthRetrofit.create(RedditAPIKt::class.java)
                 .getModMailConversations(
                     APIUtils.getOAuthHeader(accessToken),
+                    commaDelimitedSubreddits,
                     state.rawValue,
                     sort,
                     conversationsAfter
@@ -86,7 +83,9 @@ class ModMailConversationRepository(
 
             if (response.isSuccessful) {
                 response.body()?.let { body ->
-                    val conversations: MutableList<Conversation>? = parseConversations(body)
+                    val conversations: MutableList<Conversation>? = withContext(Dispatchers.Default) {
+                        parseConversations(body)
+                    }
                     conversations?.let {
                         val deduplicatedValue = it.filter { conversation ->
                             conversation.id?.let { id ->
@@ -125,70 +124,42 @@ class ModMailConversationRepository(
         }
     }
 
-    private suspend fun parseConversations(response: String): MutableList<Conversation>? {
-        return withContext(Dispatchers.Default) {
-            val json = JSONObject(response)
-            val conversationIdsArray = json.getJSONArray(JSONUtils.CONVERSATION_IDS_KEY)
-            if (conversationIdsArray.length() == 0) {
-                null
-            } else {
-                val gson = Gson()
-                val conversations: MutableList<Conversation> = mutableListOf()
+    suspend fun refreshMessagesInConversation(conversation: Conversation) {
+        accessToken?.let { accessToken ->
+            conversation.id?.let { id ->
+                if (_conversationMessagesDataLoadState.value !is DataLoadState.Loading) {
+                    _conversationMessagesDataLoadState.value = DataLoadState.Loading
+                }
 
-                for (i in 0 until conversationIdsArray.length()) {
-                    val conversationId = conversationIdsArray.getString(i)
-                    try {
-                        conversations.add(
-                            Conversation.parseConversation(
-                                gson,
-                                json.getJSONObject(JSONUtils.CONVERSATIONS_KEY)
-                                    .getString(conversationId),
-                                json.getJSONObject(JSONUtils.MESSAGES_KEY),
-                                if (json.has(JSONUtils.MOD_ACTIONS_KEY)) json.getJSONObject(
-                                    JSONUtils.MOD_ACTIONS_KEY
-                                ) else null
-                            )
-                        )
-                    } catch (e: kotlinx.coroutines.CancellationException) {
+                try {
+                    val (updatedConversation, modMailUser) = Conversation.fetchConversation(
+                        oauthRetrofit, accessToken, id
+                    )
+
+                    _modMailUser.value = modMailUser
+
+                    updateConversation(conversation, updatedConversation)
+
+                    _conversationMessagesDataLoadState.value = DataLoadState.Success(Unit)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    _conversationMessagesDataLoadState.value = DataLoadState.Error(e.message ?: "Error refreshing the conversation")
+
+                    if (e is CancellationException) {
                         throw e
-                    } catch (ignore: Exception) {
-                        ignore.printStackTrace()
                     }
                 }
-
-                conversations
             }
+        } ?: run {
+            throw LoginRequiredError()
         }
     }
 
-    suspend fun refreshMessagesInConversation(conversation: Conversation) {
-        conversation.id?.let { id ->
-            if (_conversationMessagesDataLoadState.value !is DataLoadState.Loading) {
-                _conversationMessagesDataLoadState.value = DataLoadState.Loading
-            }
-
-            try {
-                val (updatedConversation, modMailUser) = Conversation.fetchConversation(
-                    oauthRetrofit, accessToken, id
-                )
-
-                _modMailUser.value = modMailUser
-
-                updateConversation(conversation, updatedConversation)
-
-                _conversationMessagesDataLoadState.value = DataLoadState.Success(Unit)
-            } catch (e: Exception) {
-                e.printStackTrace()
-                _conversationMessagesDataLoadState.value = DataLoadState.Error(e.message ?: "Error refreshing the conversation")
-
-                if (e is CancellationException) {
-                    throw e
-                }
-            }
-        }
-    }
-
-    val updateConversation: (Conversation, Conversation) -> Unit = { conversation, updatedConversation ->
+    fun updateConversation(
+        conversation: Conversation,
+        updatedConversation: Conversation,
+        updateAuthors: Boolean = true
+    ) {
         conversation.apply {
             if (updatedConversation.id == id) {
                 isAuto = updatedConversation.isAuto
@@ -198,7 +169,9 @@ class ModMailConversationRepository(
                 lastUserUpdate = updatedConversation.lastUserUpdate
                 isInternal = updatedConversation.isInternal
                 lastModUpdate = updatedConversation.lastModUpdate
-                authors = updatedConversation.authors
+                if (updateAuthors) {
+                    authors = updatedConversation.authors
+                }
                 lastUpdated = updatedConversation.lastUpdated
                 legacyFirstMessageId = updatedConversation.legacyFirstMessageId
                 this.state = updatedConversation.state
@@ -215,35 +188,80 @@ class ModMailConversationRepository(
     }
 
     suspend fun sendMessage(conversation: Conversation, content: String, isAuthorHidden: Boolean, isInternal: Boolean) {
-        conversation.id?.let { id ->
-            Conversation.reply(
-                oauthRetrofit, accessToken, id, content, isAuthorHidden, isInternal
-            )
+        accessToken?.let { accessToken ->
+            conversation.id?.let { id ->
+                Conversation.reply(
+                    oauthRetrofit, accessToken, id, content, isAuthorHidden, isInternal
+                )
+            }
+        } ?: run {
+            throw LoginRequiredError()
         }
     }
 
     suspend fun executeModConversationAction(
         conversation: Conversation,
-        modConversationAction: ModConversationAction
+        modConversationAction: ModConversationAction,
+        shouldUpdateState: Boolean
     ) {
-        conversation.id?.let { id ->
-            Conversation.executeAction(
-                oauthRetrofit, accessToken, id, modConversationAction
-            )
+        accessToken?.let { accessToken ->
+            conversation.id?.let { id ->
+                Conversation.executeAction(
+                    oauthRetrofit, accessToken, id, modConversationAction
+                )
+
+                if (shouldUpdateState) {
+                    _conversations.update { items ->
+                        items?.map {
+                            if (it.id == id) {
+                                when (modConversationAction) {
+                                    ModConversationAction.ARCHIVE -> it.copy(isArchived = !it.isArchived)
+                                    ModConversationAction.UNARCHIVE -> it.copy(isArchived = !it.isArchived)
+                                    ModConversationAction.HIGHLIGHT -> it.copy(isHighlighted = it.isHighlighted?.let { !it })
+                                    ModConversationAction.UNHIGHLIGHT -> it.copy(isHighlighted = it.isHighlighted?.let { !it })
+                                    ModConversationAction.READ -> it.copy(isRead = !it.isRead)
+                                    ModConversationAction.UNREAD -> it.copy(isRead = !it.isRead)
+                                }
+                            } else {
+                                it
+                            }
+                        }
+                    }
+                }
+            }
+        } ?: run {
+            throw LoginRequiredError()
         }
+
     }
 
+    // Return true if modMailUser is updated
     suspend fun executeUserAction(
         conversation: Conversation,
         modUserAction: ModUserAction
-    ) {
-        conversation.id?.let { id ->
-            Conversation.executeUserAction(
-                oauthRetrofit, accessToken, id, modUserAction
-            )
-        }
-    }
+    ): Boolean {
+        accessToken?.let { accessToken ->
+            conversation.id?.let { id ->
+                val (updatedConversation, updatedModMailUser) = Conversation.executeUserAction(
+                    oauthRetrofit, accessToken, id, modUserAction
+                )
 
+                updatedConversation?.let {
+                    updateConversation(conversation, it, false)
+                }
+
+                updatedModMailUser?.let {
+                    _modMailUser.value = it
+
+                    return true
+                }
+            }
+        } ?: run {
+            throw LoginRequiredError()
+        }
+
+        return false
+    }
 
     fun resetState() {
         _conversations.value = null
@@ -253,5 +271,9 @@ class ModMailConversationRepository(
         conversationsAfter = null
         conversationIds.clear()
         _conversationMessagesDataLoadState.value = DataLoadState.Idle
+    }
+
+    fun setAccessToken(accessToken: String?) {
+        this.accessToken = accessToken
     }
 }

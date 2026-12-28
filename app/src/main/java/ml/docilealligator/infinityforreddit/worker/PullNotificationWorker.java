@@ -25,14 +25,19 @@ import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.account.Account;
+import ml.docilealligator.infinityforreddit.account.AccountScope;
 import ml.docilealligator.infinityforreddit.activities.InboxActivity;
 import ml.docilealligator.infinityforreddit.activities.LinkResolverActivity;
 import ml.docilealligator.infinityforreddit.apis.RedditAPI;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.database.RedditDataRoomDatabase;
+import ml.docilealligator.infinityforreddit.error.APIError;
 import ml.docilealligator.infinityforreddit.message.FetchMessage;
 import ml.docilealligator.infinityforreddit.message.Message;
 import ml.docilealligator.infinityforreddit.message.ParseMessage;
+import ml.docilealligator.infinityforreddit.moderation.modmail.Conversation;
+import ml.docilealligator.infinityforreddit.moderation.modmail.UnreadModMailFetcherKt;
+import ml.docilealligator.infinityforreddit.result.APIResult;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.JSONUtils;
 import ml.docilealligator.infinityforreddit.utils.NotificationUtils;
@@ -83,143 +88,69 @@ public class PullNotificationWorker extends Worker {
         try {
             List<Account> accounts = mRedditDataRoomDatabase.accountDao().getAllAccounts();
             int color = mCustomThemeWrapper.getColorPrimaryLightTheme();
+            long globalLastNotificationTime = mSharedPreferences.getLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, -1L);
+            boolean anyAccountFailed = false;
             for (int accountIndex = 0; accountIndex < accounts.size(); accountIndex++) {
                 Account account = accounts.get(accountIndex);
 
                 String accountName = account.getAccountName();
 
-                Response<String> response = fetchMessages(account, 1);
+                // Each account keeps its own "notified up to" time. With one shared time, a retry
+                // after a later account failed re-posted every earlier account's notifications,
+                // and a time taken after all the fetches skipped messages that arrived meanwhile.
+                String notificationTimeKey = AccountScope.key(accountName, SharedPreferencesUtils.PULL_NOTIFICATION_TIME);
+                long lastNotificationTime = mSharedPreferences.getLong(notificationTimeKey, globalLastNotificationTime);
+                long fetchTime = Calendar.getInstance().getTimeInMillis();
 
-                if (response != null && response.isSuccessful() && response.body() != null) {
-                    String responseBody = response.body();
-                    JSONArray messageArray = new JSONObject(responseBody).getJSONObject(JSONUtils.DATA_KEY).getJSONArray(JSONUtils.CHILDREN_KEY);
-                    ArrayList<Message> messages = ParseMessage.parseMessages(messageArray, context.getResources().getConfiguration().locale, FetchMessage.MESSAGE_TYPE_NOTIFICATION);
+                try {
+                    Response<String> messageResponse = fetchMessages(account, 1);
 
-                    if (!messages.isEmpty()) {
-                        NotificationCompat.Builder summaryBuilder = NotificationUtils.buildSummaryNotification(context,
-                            notificationManager, accountName,
-                            context.getString(R.string.notification_new_messages, messages.size()),
-                            NotificationUtils.CHANNEL_ID_NEW_MESSAGES, NotificationUtils.CHANNEL_NEW_MESSAGES,
-                            NotificationUtils.getAccountGroupName(accountName), color);
-
-                        NotificationCompat.InboxStyle inboxStyle = new NotificationCompat.InboxStyle();
-
-                        int messageSize = Math.min(messages.size(), 20);
-                        long lastNotificationTime = mSharedPreferences.getLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, -1L);
-                        boolean hasValidMessage = false;
-
-                        long currentTime = Calendar.getInstance().getTimeInMillis();
-                        mSharedPreferences.edit().putLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, currentTime).apply();
-
-                        int pendingIntentFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT;
-
-                        for (int messageIndex = messageSize - 1; messageIndex >= 0; messageIndex--) {
-                            Message message = messages.get(messageIndex);
-
-                            if (message.getTimeUTC() <= lastNotificationTime) {
-                                continue;
-                            }
-
-                            hasValidMessage = true;
-
-                            inboxStyle.addLine(message.getAuthor() + " " + message.getBody());
-
-                            String kind = message.getKind();
-                            String title;
-                            String summary;
-                            if (kind.equals(Message.TYPE_COMMENT) || kind.equals(Message.TYPE_LINK)) {
-                                title = message.getAuthor();
-                                String capitalizedSubject = Utils.capitalizeFirstLetter(message.getSubject());
-                                summary = capitalizedSubject == null ? message.getSubject() : capitalizedSubject;
-                            } else {
-                                title = message.getTitle() == null || message.getTitle().equals("") ? message.getSubject() : message.getTitle();
-                                if (kind.equals(Message.TYPE_ACCOUNT)) {
-                                    summary = context.getString(R.string.notification_summary_account);
-                                } else if (kind.equals(Message.TYPE_MESSAGE)) {
-                                    summary = context.getString(R.string.notification_summary_message);
-                                } else if (kind.equals(Message.TYPE_SUBREDDIT)) {
-                                    summary = context.getString(R.string.notification_summary_subreddit);
-                                } else {
-                                    summary = context.getString(R.string.notification_summary_award);
-                                }
-                            }
-
-                            NotificationCompat.Builder builder = NotificationUtils.buildNotification(notificationManager,
-                                context, title, message.getBody(), summary,
-                                NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
-                                NotificationUtils.CHANNEL_NEW_MESSAGES,
-                                NotificationUtils.getAccountGroupName(accountName), color);
-
-                            if (kind.equals(Message.TYPE_COMMENT)) {
-                                Intent intent = new Intent(context, LinkResolverActivity.class);
-                                Uri uri = Uri.parse(message.getContext());
-                                intent.setData(uri);
-                                intent.putExtra(LinkResolverActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                intent.putExtra(LinkResolverActivity.EXTRA_MESSAGE_FULLNAME, message.getFullname());
-                                PendingIntent pendingIntent = PendingIntent.getActivity(context, accountIndex * 6, intent, pendingIntentFlags);
-                                builder.setContentIntent(pendingIntent);
-                            } else if (kind.equals(Message.TYPE_ACCOUNT)) {
-                                Intent intent = new Intent(context, InboxActivity.class);
-                                intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 1, intent, pendingIntentFlags);
-                                builder.setContentIntent(summaryPendingIntent);
-                            } else if (kind.equals(Message.TYPE_LINK)) {
-                                Intent intent = new Intent(context, LinkResolverActivity.class);
-                                Uri uri = Uri.parse(message.getContext());
-                                intent.setData(uri);
-                                intent.putExtra(LinkResolverActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                intent.putExtra(LinkResolverActivity.EXTRA_MESSAGE_FULLNAME, message.getFullname());
-                                PendingIntent pendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 2, intent, pendingIntentFlags);
-                                builder.setContentIntent(pendingIntent);
-                            } else if (kind.equals(Message.TYPE_MESSAGE)) {
-                                Intent intent = new Intent(context, InboxActivity.class);
-                                intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                intent.putExtra(InboxActivity.EXTRA_VIEW_MESSAGE, true);
-                                PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 3, intent, pendingIntentFlags);
-                                builder.setContentIntent(summaryPendingIntent);
-                            } else if (kind.equals(Message.TYPE_SUBREDDIT)) {
-                                Intent intent = new Intent(context, InboxActivity.class);
-                                intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 4, intent, pendingIntentFlags);
-                                builder.setContentIntent(summaryPendingIntent);
-                            } else {
-                                Intent intent = new Intent(context, InboxActivity.class);
-                                intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                                PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 5, intent, pendingIntentFlags);
-                                builder.setContentIntent(summaryPendingIntent);
-                            }
-                            notificationManager.notify(NotificationUtils.getNotificationIdUnreadMessage(accountIndex, messageIndex), builder.build());
-                        }
-
-                        if (hasValidMessage) {
-                            inboxStyle.setBigContentTitle(context.getString(R.string.notification_new_messages, messages.size())).setSummaryText(accountName);
-
-                            summaryBuilder.setStyle(inboxStyle);
-
-                            Intent summaryIntent = new Intent(context, InboxActivity.class);
-                            summaryIntent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                            PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 6, summaryIntent, pendingIntentFlags);
-                            summaryBuilder.setContentIntent(summaryPendingIntent);
-
-                            notificationManager.notify(NotificationUtils.getSummaryIdUnreadMessage(accountIndex), summaryBuilder.build());
-                        }
-                    } else {
-                        return Result.success();
+                    if (!sendMessageNotifications(messageResponse, accountName, notificationManager,
+                            lastNotificationTime, color, accountIndex)) {
+                        anyAccountFailed = true;
+                        continue;
                     }
-                } else {
-                    return Result.retry();
+                } catch (IOException | JSONException e) {
+                    e.printStackTrace();
+                    anyAccountFailed = true;
+                    continue;
                 }
+
+                mSharedPreferences.edit().putLong(notificationTimeKey, fetchTime).apply();
+
+                /*if (account.isMod()) {
+                    List<Conversation> conversations = fetchModMailConversations(account, 1);
+                    if (conversations == null) {
+                        return Result.retry();
+                    }
+
+                    if (!conversations.isEmpty()) {
+                        ModMailNotificationSenderKt.sendModMailNotifications(
+                                context, conversations, accountName, notificationManager,
+                                color, accountIndex, lastNotificationTime
+                        );
+                    }
+                }*/
             }
-        } catch (IOException | JSONException e) {
+
+            if (anyAccountFailed) {
+                return Result.retry();
+            }
+
+            // Only the starting point for an account that has no time of its own yet.
+            long currentTime = Calendar.getInstance().getTimeInMillis();
+            mSharedPreferences.edit().putLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, currentTime).apply();
+        } catch (Exception e) {
             e.printStackTrace();
 
             return Result.retry();
         }
+
         return Result.success();
     }
 
     @Nullable
-    private Response<String> fetchMessages(Account account, int retryCount) throws IOException, JSONException {
+    private Response<String> fetchMessages(Account account, int retryCount) throws IOException {
         if (retryCount < 0) {
             return null;
         }
@@ -232,15 +163,171 @@ public class PullNotificationWorker extends Worker {
         } else {
             if (response.code() == 401) {
                 String accessToken = refreshAccessToken(account);
-
-                if (!accessToken.equals("")) {
+                if (!accessToken.isEmpty()) {
                     account.setAccessToken(accessToken);
 
                     return fetchMessages(account, retryCount - 1);
                 }
-
             }
             return null;
+        }
+    }
+
+    @Nullable
+    private List<Conversation> fetchModMailConversations(Account account, int retryCount) throws IOException {
+        if (retryCount < 0) {
+            return null;
+        }
+
+        APIResult<List<Conversation>> result = UnreadModMailFetcherKt.fetchUnreadModMailForNotification(
+                mOauthWithoutAuthenticatorRetrofit, account.getAccessToken()
+        );
+        if (result instanceof APIResult.Success) {
+            return ((APIResult.Success<List<Conversation>>) result).getData();
+        } else if (result instanceof APIResult.Error) {
+            if (((APIResult.Error) result).getError() instanceof APIError.ResponseCode) {
+                if (((APIError.ResponseCode) ((APIResult.Error) result).getError()).getCode() == 401) {
+                    String accessToken = refreshAccessToken(account);
+                    if (!accessToken.isEmpty()) {
+                        account.setAccessToken(accessToken);
+                        return fetchModMailConversations(account, retryCount - 1);
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private boolean sendMessageNotifications(
+            @Nullable Response<String> response,
+            String accountName,
+            NotificationManagerCompat notificationManager,
+            long lastNotificationTime,
+            int color,
+            int accountIndex
+    ) throws JSONException {
+        if (response != null && response.isSuccessful() && response.body() != null) {
+            String responseBody = response.body();
+            JSONArray messageArray = new JSONObject(responseBody).getJSONObject(JSONUtils.DATA_KEY).getJSONArray(JSONUtils.CHILDREN_KEY);
+            ArrayList<Message> messages = ParseMessage.parseMessages(messageArray,
+                    context.getResources().getConfiguration().locale, FetchMessage.MESSAGE_TYPE_NOTIFICATION);
+
+            if (!messages.isEmpty()) {
+                NotificationCompat.InboxStyle inboxStyle = new NotificationCompat.InboxStyle();
+
+                int messageSize = Math.min(messages.size(), 20);
+
+                int validMessageCount = 0;
+
+                int pendingIntentFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT;
+                for (int messageIndex = messageSize - 1; messageIndex >= 0; messageIndex--) {
+                    Message message = messages.get(messageIndex);
+                    if (message.getTimeUTC() <= lastNotificationTime) {
+                        continue;
+                    }
+
+                    validMessageCount++;
+
+                    inboxStyle.addLine(message.getAuthor() + " " + message.getBody());
+
+                    String kind = message.getKind();
+                    String title;
+                    String summary;
+                    if (kind.equals(Message.TYPE_COMMENT) || kind.equals(Message.TYPE_LINK)) {
+                        title = message.getAuthor();
+                        String capitalizedSubject = Utils.capitalizeFirstLetter(message.getSubject());
+                        summary = capitalizedSubject == null ? message.getSubject() : capitalizedSubject;
+                    } else {
+                        title = message.getTitle() == null || message.getTitle().isEmpty() ? message.getSubject() : message.getTitle();
+                        if (kind.equals(Message.TYPE_ACCOUNT)) {
+                            summary = context.getString(R.string.notification_summary_account);
+                        } else if (kind.equals(Message.TYPE_MESSAGE)) {
+                            summary = context.getString(R.string.notification_summary_message);
+                        } else if (kind.equals(Message.TYPE_SUBREDDIT)) {
+                            summary = context.getString(R.string.notification_summary_subreddit);
+                        } else {
+                            summary = context.getString(R.string.notification_summary_award);
+                        }
+                    }
+
+                    int notificationId = NotificationUtils.getNotificationIdUnreadMessage(accountIndex, messageIndex);
+
+                    NotificationCompat.Builder builder = NotificationUtils.buildNotification(notificationManager,
+                            context, title, message.getBody(), summary,
+                            NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
+                            NotificationUtils.CHANNEL_NEW_MESSAGES,
+                            NotificationUtils.getAccountGroupName(accountName), color);
+
+                    if (kind.equals(Message.TYPE_COMMENT)) {
+                        Intent intent = new Intent(context, LinkResolverActivity.class);
+                        Uri uri = Uri.parse(message.getContext());
+                        intent.setData(uri);
+                        intent.putExtra(LinkResolverActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        intent.putExtra(LinkResolverActivity.EXTRA_MESSAGE_FULLNAME, message.getFullname());
+                        PendingIntent pendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(pendingIntent);
+                    } else if (kind.equals(Message.TYPE_ACCOUNT)) {
+                        Intent intent = new Intent(context, InboxActivity.class);
+                        intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(summaryPendingIntent);
+                    } else if (kind.equals(Message.TYPE_LINK)) {
+                        Intent intent = new Intent(context, LinkResolverActivity.class);
+                        Uri uri = Uri.parse(message.getContext());
+                        intent.setData(uri);
+                        intent.putExtra(LinkResolverActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        intent.putExtra(LinkResolverActivity.EXTRA_MESSAGE_FULLNAME, message.getFullname());
+                        PendingIntent pendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(pendingIntent);
+                    } else if (kind.equals(Message.TYPE_MESSAGE)) {
+                        Intent intent = new Intent(context, InboxActivity.class);
+                        intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        intent.putExtra(InboxActivity.EXTRA_VIEW_MESSAGE, true);
+                        PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(summaryPendingIntent);
+                    } else if (kind.equals(Message.TYPE_SUBREDDIT)) {
+                        Intent intent = new Intent(context, InboxActivity.class);
+                        intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(summaryPendingIntent);
+                    } else {
+                        Intent intent = new Intent(context, InboxActivity.class);
+                        intent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                        PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, notificationId, intent, pendingIntentFlags);
+                        builder.setContentIntent(summaryPendingIntent);
+                    }
+                    // Tagged with the message: the id comes from the message's place in this
+                    // run's unread list, so without a tag a newer message posted at an index an
+                    // older, still-unread one used last time would replace its notification.
+                    notificationManager.notify(message.getFullname(), notificationId, builder.build());
+                }
+
+                if (validMessageCount > 0) {
+                    NotificationCompat.Builder summaryBuilder = NotificationUtils.buildSummaryNotification(context,
+                            notificationManager, accountName,
+                            context.getString(R.string.notification_new_messages, validMessageCount),
+                            NotificationUtils.CHANNEL_ID_NEW_MESSAGES, NotificationUtils.CHANNEL_NEW_MESSAGES,
+                            NotificationUtils.getAccountGroupName(accountName), color);
+
+                    inboxStyle.setBigContentTitle(context.getString(R.string.notification_new_messages, validMessageCount))
+                            .setSummaryText(accountName);
+
+                    summaryBuilder.setStyle(inboxStyle);
+
+                    int summaryId = NotificationUtils.getSummaryIdUnreadMessage(accountIndex);
+
+                    Intent summaryIntent = new Intent(context, InboxActivity.class);
+                    summaryIntent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+                    PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, summaryId, summaryIntent, pendingIntentFlags);
+                    summaryBuilder.setContentIntent(summaryPendingIntent);
+
+                    notificationManager.notify(summaryId, summaryBuilder.build());
+                }
+            }
+            return true;
+        } else {
+            return false;
         }
     }
 

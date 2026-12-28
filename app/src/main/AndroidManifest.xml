@@ -45,10 +45,23 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:label">
         <activity
+            android:name=".activities.CreateModMailConversationActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainActivity"
+            android:theme="@style/AppTheme.ComposeActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.ModMailSingleConversationActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainActivity"
+            android:theme="@style/AppTheme.ComposeActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.ModMailActivity"
             android:exported="false"
             android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.ComposeActivity" />
+            android:theme="@style/AppTheme.ComposeActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.SetReminderActivity"
             android:exported="false"
@@ -68,7 +81,8 @@
             android:name=".activities.CopyMultiRedditActivity"
             android:exported="false"
             android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.ComposeActivity" />
+            android:theme="@style/AppTheme.ComposeActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.UserMultiRedditsActivity"
             android:exported="false"

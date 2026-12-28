@@ -6,10 +6,14 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.annotations.SerializedName
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
-import ml.docilealligator.infinityforreddit.RedditError
+import ml.docilealligator.infinityforreddit.error.RedditError
 import ml.docilealligator.infinityforreddit.apis.RedditAPIKt
+import ml.docilealligator.infinityforreddit.error.ModMailSendMessageError
+import ml.docilealligator.infinityforreddit.extensions.toEpochMilliForModMail
 import ml.docilealligator.infinityforreddit.utils.APIUtils
 import ml.docilealligator.infinityforreddit.utils.JSONUtils
 import ml.docilealligator.infinityforreddit.viewmodels.ModConversationAction
@@ -18,8 +22,6 @@ import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
 import java.io.IOException
-import java.time.OffsetDateTime
-import java.time.format.DateTimeFormatter
 
 @Parcelize
 data class Conversation(
@@ -56,8 +58,8 @@ data class Conversation(
 ): Parcelable {
     var modMailItems: MutableList<ModMailItem>
         get() = _modMailItems ?: mutableListOf<ModMailItem>().also { _modMailItems = it }
-        set(newMessages) {
-            _modMailItems = newMessages
+        set(newModMailItems) {
+            _modMailItems = newModMailItems
         }
 
     @IgnoredOnParcel
@@ -67,10 +69,7 @@ data class Conversation(
     val lastUpdatedUTC: Long
         get() {
             if (_lastUpdatedUTC == null) {
-                _lastUpdatedUTC = lastUpdated?.let {
-                    val formatter1 = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSxx")
-                    OffsetDateTime.parse(it, formatter1).toInstant().toEpochMilli()
-                } ?: 0
+                _lastUpdatedUTC = lastUpdated?.toEpochMilliForModMail() ?: 0
             }
 
             return _lastUpdatedUTC!!
@@ -85,6 +84,7 @@ data class Conversation(
         }
 
         return other.id == id && other.modMailItems == modMailItems && other.isUpdated == isUpdated
+                && other.isRead == isRead && other.isArchived == isArchived && other.isHighlighted == isHighlighted
     }
 
     companion object {
@@ -123,8 +123,8 @@ data class Conversation(
                                     )
                                 } catch (e: CancellationException) {
                                     throw e
-                                } catch (ignore: Exception) {
-                                    ignore.printStackTrace()
+                                } catch (e: Exception) {
+                                    e.printStackTrace()
                                 }
                             }
                         } else {
@@ -138,27 +138,40 @@ data class Conversation(
             }
         }
 
-        suspend fun fetchConversation(oauthRetrofit: Retrofit, accessToken: String, conversationId: String): Pair<Conversation, ModMailUser> {
+        suspend fun fetchConversation(oauthRetrofit: Retrofit, accessToken: String, conversationId: String): Pair<Conversation, ModMailUser?> {
             val response: Response<String> = oauthRetrofit.create(RedditAPIKt::class.java).getModMailConversation(
                 conversationId, APIUtils.getOAuthHeader(accessToken))
-            if (response.isSuccessful && response.body() != null) {
-                val responseJson = JSONObject(response.body()!!)
-                val gson = GsonBuilder()
-                    .registerTypeAdapter(
-                        ModActionType::class.java,
-                        ModActionTypeDeserializer()
+            val body = response.body()
+            if (response.isSuccessful && body != null) {
+                // Off the main thread: the caller's scope resumes there, and a long thread is a
+                // lot of JSON to walk.
+                return withContext(Dispatchers.Default) {
+                    val responseJson = JSONObject(body)
+                    val gson = GsonBuilder()
+                        .registerTypeAdapter(
+                            ModActionType::class.java,
+                            ModActionTypeDeserializer()
+                        )
+                        .create()
+                    val conversation = parseConversation(
+                        gson, responseJson.getString(JSONUtils.CONVERSATION_KEY),
+                        responseJson.getJSONObject(JSONUtils.MESSAGES_KEY),
+                        if (responseJson.has(JSONUtils.MOD_ACTIONS_KEY)) responseJson.getJSONObject(JSONUtils.MOD_ACTIONS_KEY) else null
                     )
-                    .create()
-                val conversation = parseConversation(
-                    gson, responseJson.getString(JSONUtils.CONVERSATION_KEY),
-                    responseJson.getJSONObject(JSONUtils.MESSAGES_KEY),
-                    if (responseJson.has(JSONUtils.MOD_ACTIONS_KEY)) responseJson.getJSONObject(JSONUtils.MOD_ACTIONS_KEY) else null
-                )
-                val modMailUserResponse = ModMailUser.parseModMailUser(gson, responseJson.getString(JSONUtils.USER_KEY))
-
-                return Pair(conversation, modMailUserResponse)
+                    if (responseJson.getJSONObject(JSONUtils.USER_KEY).length() > 0) {
+                        Pair(conversation, ModMailUser.parseModMailUser(gson, responseJson.getString(JSONUtils.USER_KEY)))
+                    } else {
+                        Pair(conversation, null)
+                    }
+                }
             } else {
-                throw IOException(response.errorBody()?.string())
+                response.errorBody()?.string()?.let { errorBody ->
+                    val redditError: RedditError? = Gson().fromJson(errorBody, RedditError::class.java)
+                    redditError?.let { redditError ->
+                        throw IOException(redditError.reason ?: "None")
+                    }
+                }
+                throw IOException("Response error")
             }
         }
 
@@ -183,9 +196,10 @@ data class Conversation(
             if (!response.isSuccessful) {
                 // The response.body() will be the current conversation object but without the new message. Weird.
                 response.errorBody()?.string().let {
-                    val redditError: RedditError? = Gson().fromJson(it, RedditError::class.java)
-                    redditError?.let { redditError ->
-                        throw IOException(redditError.reason ?: "Could not send message")
+                    val modMailSendMessageError: ModMailSendMessageError? = Gson().fromJson(it,
+                        ModMailSendMessageError::class.java)
+                    modMailSendMessageError?.let { modMailSendMessageError ->
+                        throw IOException(modMailSendMessageError.explanation ?: modMailSendMessageError.reason ?: "None")
                     }
                 }
 
@@ -239,30 +253,41 @@ data class Conversation(
             accessToken: String,
             conversationId: String,
             modUserAction: ModUserAction
-        ) {
-            val response: Response<String> = if (modUserAction is ModUserAction.TEMPBAN) {
-                // Response will be empty
-                oauthRetrofit.create(RedditAPIKt::class.java).tempBanModMailUserAction(
-                    conversationId,
-                    APIUtils.getOAuthHeader(accessToken),
-                    mutableMapOf<String, String>().apply {
-                        this[APIUtils.DURATION_KEY] = modUserAction.duration.toString()
-                    }
-                )
-            } else if (modUserAction is ModUserAction.MUTE) {
-                oauthRetrofit.create(RedditAPIKt::class.java).muteModMailUserAction(
-                    conversationId,
-                    APIUtils.getOAuthHeader(accessToken),
-                    mutableMapOf<String, String>().apply {
-                        this[APIUtils.NUM_HOURS_KEY] = modUserAction.nHours.toString()
-                    }
-                )
-            } else {
-                oauthRetrofit.create(RedditAPIKt::class.java).executeModMailUserAction(
-                    "ModmailConversation_$conversationId",
-                    modUserAction.rawValue,
-                    APIUtils.getOAuthHeader(accessToken)
-                )
+        ): Pair<Conversation?, ModMailUser?> {
+            val response: Response<String> = when (modUserAction) {
+                is ModUserAction.TEMPBAN -> {
+                    // Response will be empty
+                    oauthRetrofit.create(RedditAPIKt::class.java).tempBanModMailUserAction(
+                        modUserAction.subreddit,
+                        APIUtils.getOAuthHeader(accessToken),
+                        mutableMapOf<String, String>().apply {
+                            this[APIUtils.TYPE_KEY] = APIUtils.TYPE_BANNED
+                            this[APIUtils.NAME_KEY] = modUserAction.username
+                            this[APIUtils.DURATION_KEY] = modUserAction.duration.toString()
+                            this[APIUtils.BAN_MESSAGE_KEY] = modUserAction.message
+                            this[APIUtils.BAN_REASON_KEY] = modUserAction.reason
+                            this[APIUtils.NOTE_KEY] = modUserAction.modNote
+                        }
+                    )
+                }
+
+                is ModUserAction.MUTE -> {
+                    oauthRetrofit.create(RedditAPIKt::class.java).muteModMailUserAction(
+                        conversationId,
+                        APIUtils.getOAuthHeader(accessToken),
+                        mutableMapOf<String, String>().apply {
+                            this[APIUtils.NUM_HOURS_KEY] = modUserAction.nHours.toString()
+                        }
+                    )
+                }
+
+                else -> {
+                    oauthRetrofit.create(RedditAPIKt::class.java).executeModMailUserAction(
+                        conversationId,
+                        modUserAction.rawValue,
+                        APIUtils.getOAuthHeader(accessToken)
+                    )
+                }
             }
 
             // The response does not have the updated conversation state.
@@ -270,12 +295,48 @@ data class Conversation(
                 response.errorBody()?.string().let {
                     val redditError: RedditError? = Gson().fromJson(it, RedditError::class.java)
                     redditError?.let { redditError ->
-                        throw IOException(redditError.reason ?: "Failed")
+                        throw IOException(redditError.reason ?: "None")
                     }
                 }
 
-                throw IOException("Failed")
+                throw IOException("Unknown reason")
+            } else {
+                if (modUserAction !is ModUserAction.TEMPBAN && response.body() != null) {
+                    try {
+                        val responseJson = JSONObject(response.body()!!)
+                        val gson = GsonBuilder()
+                            .registerTypeAdapter(
+                                ModActionType::class.java,
+                                ModActionTypeDeserializer()
+                            )
+                            .create()
+
+                        // This conversation will have multiple duplicated authors. Only MUTE will come with a new message in the conversation
+                        val conversation = if (modUserAction is ModUserAction.MUTE) parseConversation(
+                            gson,
+                            responseJson.getString(JSONUtils.CONVERSATIONS_KEY),
+                            responseJson.getJSONObject(JSONUtils.MESSAGES_KEY),
+                            if (responseJson.has(JSONUtils.MOD_ACTIONS_KEY)) responseJson.getJSONObject(
+                                JSONUtils.MOD_ACTIONS_KEY
+                            ) else null
+                        ) else null
+
+                        if (responseJson.getJSONObject(JSONUtils.USER_KEY).length() > 0) {
+                            val modMailUser = ModMailUser.parseModMailUser(gson, responseJson.getString(JSONUtils.USER_KEY))
+
+                            return Pair(conversation, modMailUser)
+                        }
+
+                        return Pair(conversation, null)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
             }
+
+            return Pair(null, null)
         }
     }
 }

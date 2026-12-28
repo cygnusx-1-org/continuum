@@ -16,8 +16,14 @@ interface AccountDaoKt {
     @Insert(onConflict = OnConflictStrategy.Companion.IGNORE)
     suspend fun insertIfNotExists(account: Account)
 
+    @Query("SELECT * FROM accounts WHERE is_current_user = 1 AND username != '.anonymous' LIMIT 1")
+    suspend fun getCurrentAccount(): Account?
+
     @Query("UPDATE accounts SET is_current_user = 0 WHERE is_current_user = 1 AND username != '.anonymous'")
     suspend fun markAllAccountsNonCurrent()
+
+    @Query("UPDATE accounts SET is_current_user = 1 WHERE username = :username")
+    suspend fun markAccountCurrent(username: String)
 
     @Query(
         "UPDATE accounts SET profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl, " +

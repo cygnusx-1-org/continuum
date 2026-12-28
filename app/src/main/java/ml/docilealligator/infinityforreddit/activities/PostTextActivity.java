@@ -577,7 +577,7 @@ public class PostTextActivity extends BaseActivity implements FlairBottomSheetFr
         } else if (itemId == R.id.action_preview_post_text_activity) {
             Intent intent = new Intent(this, FullMarkdownActivity.class);
             intent.putExtra(FullMarkdownActivity.EXTRA_MARKDOWN, binding.postTextContentEditTextPostTextActivity.getText().toString());
-            intent.putExtra(FullMarkdownActivity.EXTRA_SUBMIT_POST, true);
+            intent.putExtra(FullMarkdownActivity.EXTRA_SUBMIT, true);
             intent.putExtra(FullMarkdownActivity.EXTRA_SUBREDDIT_NAME, subredditName);
             intent.putExtra(FullMarkdownActivity.EXTRA_IS_POST, true);
             startActivityForResult(intent, MARKDOWN_PREVIEW_REQUEST_CODE);

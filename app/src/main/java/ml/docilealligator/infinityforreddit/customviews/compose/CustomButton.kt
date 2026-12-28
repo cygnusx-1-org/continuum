@@ -4,10 +4,12 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -244,6 +246,61 @@ fun IconTextRowButton(
             color = textColor,
             fontFamily = fontFamily,
             fontSize = fontSize
+        )
+    }
+}
+
+@Composable
+fun FilledLoadingButton(
+    modifier: Modifier = Modifier,
+    @StringRes stringResId: Int,
+    fontFamily: FontFamily? = LocalTypography.current.fontFamily,
+    fontSize: TextUnit = LocalTypography.current.fontSize.default,
+    isLoading: Boolean,
+    onclick: () -> Unit
+) {
+    Button(
+        modifier = modifier,
+        colors = ButtonDefaults.buttonColors().copy(
+            containerColor = Color(LocalAppTheme.current.colorPrimaryLightTheme),
+            contentColor = Color(LocalAppTheme.current.buttonTextColor)
+        ),
+        onClick = onclick
+    ) {
+        if (isLoading) {
+            CustomCircularWavyProgressIndicator(
+                modifier = Modifier.size(32.dp)
+            )
+        } else {
+            Box(
+                modifier = Modifier.height(32.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    stringResource(stringResId),
+                    fontFamily = fontFamily,
+                    fontSize = fontSize
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun CustomIconButton(
+    modifier: Modifier = Modifier,
+    drawableId: Int,
+    contentDescription: String,
+    onClick: () -> Unit
+) {
+    IconButton(
+        onClick = onClick
+    ) {
+        Icon(
+            modifier = modifier,
+            painter = painterResource(drawableId),
+            contentDescription = contentDescription,
+            tint = Color(LocalAppTheme.current.primaryIconColor)
         )
     }
 }
