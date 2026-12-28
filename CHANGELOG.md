@@ -2,6 +2,15 @@
 
 ---
 
+8.4.1.1 / 2026-12-28
+=============
+Note v8a is the 64-bit build, and should be considered the default choice.
+
+* Updated to 8.4.1
+* Implemented Add ability to copy usernames #496
+* Fixed Error Playing the video. Tap to retry. #508
+* Implemented Add Country Selection (Geo Filter) to the Popular Feed #510
+
 8.4.0.2 / 2026-11-25
 =============
 Note v8a is the 64-bit build, and should be considered the default choice.
