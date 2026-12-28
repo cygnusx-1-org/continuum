@@ -309,6 +309,7 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         super.onResume();
         if (mAdapter != null) {
             mAdapter.setCanStartActivity(true);
+            mAdapter.setCanPlayVideo(binding.recyclerViewPostFragment.hasWindowFocus());
         }
         if (isInLazyMode) {
             resumeLazyMode(false);
@@ -2577,6 +2578,7 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
             pauseLazyMode(false);
         }
         if (mAdapter != null) {
+            mAdapter.setCanPlayVideo(false);
             binding.recyclerViewPostFragment.onWindowVisibilityChanged(View.GONE);
         }
     }
@@ -2595,7 +2597,7 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
 
     private void onWindowFocusChanged(boolean hasWindowsFocus) {
         if (mAdapter != null) {
-            mAdapter.setCanPlayVideo(hasWindowsFocus);
+            mAdapter.setCanPlayVideo(hasWindowsFocus && isResumed());
         }
     }
 
