@@ -265,6 +265,50 @@ public class APIUtils {
         return params;
     }
 
+    /**
+     * The app's built-in client identity, independent of any API Keys override.
+     *
+     * Reddit's edge WAF blocks JSON detail endpoints (post comments, user about) for overridden
+     * first-party client identities while leaving the built-in identity alone. The anonymous
+     * account's requests to those endpoints fall back to this identity. See
+     * AnonymousAccessTokenInterceptor.
+     */
+    public static String getDefaultClientId(Context context) {
+        return context.getString(R.string.default_client_id);
+    }
+
+    /**
+     * Whether the user has overridden the built-in client identity on the API Keys screen.
+     *
+     * If they have, Reddit may refuse the overridden identity on some endpoints even when the
+     * rest of the API works. The anonymous account falls back to the built-in identity for
+     * those endpoints.
+     */
+    public static boolean isClientIdOverridden(Context context) {
+        Context appContext = context.getApplicationContext();
+        SharedPreferences sharedPreferences = appContext.getSharedPreferences(
+                SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE, Context.MODE_PRIVATE);
+        if (!areOverridesEnabled(sharedPreferences)) {
+            return false;
+        }
+        String clientId = sharedPreferences.getString(SharedPreferencesUtils.CLIENT_ID_PREF_KEY, null);
+        return clientId != null && !clientId.isEmpty() && !clientId.equals(getDefaultClientId(appContext));
+    }
+
+    /**
+     * Basic auth header for the built-in client identity, used to mint the fallback anonymous
+     * token for blocked detail endpoints.
+     */
+    public static Map<String, String> getDefaultHttpBasicAuthHeader(Context context) {
+        Map<String, String> params = new HashMap<>();
+        String credentials = String.format("%s:%s", getDefaultClientId(context), "");
+        String auth = "Basic " + Base64.encodeToString(credentials.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+        params.put(APIUtils.AUTHORIZATION_KEY, auth);
+        params.put(APIUtils.USER_AGENT_KEY, APIUtils.DEFAULT_USER_AGENT);
+
+        return params;
+    }
+
     public static Map<String, String> getOAuthHeader(@Nullable String accessToken) {
         Map<String, String> params = new HashMap<>();
         params.put(APIUtils.AUTHORIZATION_KEY, APIUtils.AUTHORIZATION_BASE + accessToken);
